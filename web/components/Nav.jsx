@@ -1,36 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useStore, store } from '../lib/store';
-import { VARSITY_MENU } from '../lib/categories';
-
-const DESIGN = '/design-your-own/varsity-jackets';
-
-export const MENUS = [
-  { label: 'Varsity Jackets', href: '/varsity-jackets', items: VARSITY_MENU },
-  {
-    label: 'Other Styles',
-    items: [
-      ['Bomber Jackets', '/bomber-jackets'],
-      ['Puffer Jackets', '/puffer-jackets'],
-      ['Denim Jackets', '/denim-jackets'],
-    ],
-  },
-  { label: 'Design Your Own', items: [['Letterman Jacket', DESIGN]] },
-  { label: 'Bulk Orders', href: '/bulk-orders' },
-  {
-    label: 'Support',
-    items: [
-      ['Size Guide', '/size-guide'],
-      ['Materials & Colors', '/materials-colors'],
-      ['Embroidery & Patches', '/patches-embroidery'],
-      ['How to Customize', '/how-to-customize'],
-      ['FAQs', '/faqs'],
-      ['Photo Gallery', '/customer-photos'],
-      ['Track Your Order', '/track-order'],
-      ['Contact Us', '/contact-us'],
-    ],
-  },
-];
+import { MENUS, DESIGN } from '../lib/menus';
 
 const canHover = () => matchMedia('(hover: hover) and (min-width: 1081px)').matches;
 
@@ -81,7 +52,7 @@ export default function Nav({ variant = 'home', current }) {
           {MENUS.map((m) => {
             const items = m.items || [];
             const isOpen = items.length > 0 && menu === m.label;
-            const active = m.href === current || items.some(([, href]) => href === current);
+            const active = !!current && (m.href === current || items.some(([, href]) => href === current));
             const toggle = () => setMenu(isOpen && !canHover() ? null : m.label);
             return (
               <div

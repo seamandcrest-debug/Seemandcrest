@@ -1,6 +1,7 @@
 import Nav from '../components/Nav';
 import Hero from '../components/Hero';
 import Types from '../components/Types';
+import ShopByType from '../components/ShopByType';
 import Products from '../components/Products';
 import Trust from '../components/Trust';
 import HowItWorks from '../components/HowItWorks';
@@ -20,6 +21,7 @@ export default function Home() {
       <main>
         <Hero />
         <Trust />
+        <ShopByType />
         <Types />
         <Products />
         <HowItWorks />
