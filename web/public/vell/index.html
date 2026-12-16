@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VELL — Create a Character</title>
+<title>Design Your Varsity Jacket — Seam &amp; Crest</title>
+<meta name="description" content="Design your own varsity jacket: materials, sleeves, collar, pockets, knit, lining, colours, chenille letters, names, patches and size — priced live.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Syne:wght@700;800&family=Graduate&family=Courgette&family=Merienda+One&family=Satisfy&family=Lobster+Two:wght@700&family=Pinyon+Script&family=Yellowtail&family=Kaushan+Script&family=Bungee&family=Pacifico&family=Oswald:wght@600&family=Rye&family=Alfa+Slab+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --glass:rgba(38,36,40,.30);
@@ -36,16 +37,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linec
 #stage>*{position:absolute}
 
 /* model */
-#modelWrap{left:800px;top:72px;width:440px;height:663px;margin-left:-220px;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.65,0,.2,1)}
+#modelWrap{left:800px;top:84px;width:560px;height:650px;margin-left:-280px;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.65,0,.2,1)}
 #modelWrap.full{transform:none}
-#modelWrap.mid{transform:translateY(345px) scale(1.5)}
-#modelWrap.portrait{transform:translateY(940px) scale(2.4)}
-#shadow{position:absolute;left:50%;bottom:-6px;width:300px;height:34px;margin-left:-150px;background:radial-gradient(closest-side,rgba(30,28,26,.55),rgba(30,28,26,0));filter:blur(4px)}
-#modelInner{position:absolute;inset:0;transform:translate3d(var(--mx),0,0) scaleX(var(--build,1)) scaleY(var(--height,1));transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+#modelWrap.mid{transform:translateY(232px) scale(1.4)}
+#shadow{position:absolute;left:50%;bottom:2px;width:360px;height:34px;margin-left:-180px;background:radial-gradient(closest-side,rgba(30,28,26,.55),rgba(30,28,26,0));filter:blur(4px)}
+#modelInner{position:absolute;inset:0;overflow:hidden;transform:translate3d(var(--mx),0,0);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 #breath{position:absolute;inset:0;transform-origin:50% 100%;animation:breath 5.5s ease-in-out infinite}
 @keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.006)}}
-#figs{position:absolute;inset:0}
-.fig{position:absolute;inset:0;background-position:center bottom;background-size:contain;background-repeat:no-repeat;filter:var(--real,none)}
+#figs{position:absolute;inset:0;--tex:.8}
+.fig{position:absolute;inset:0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(6px 10px 7px rgba(22,18,16,.28))}
 .fig.in{clip-path:inset(0 0 100% 0);animation:wipe 1.05s cubic-bezier(.7,0,.25,1) forwards}
 @keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 #scan{position:absolute;left:-10%;right:-10%;top:0;height:2px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#fff 25%,#fff 75%,transparent);box-shadow:0 0 22px 6px rgba(255,255,255,.55),0 0 60px 18px rgba(214,226,255,.35)}
@@ -53,19 +54,22 @@ svg.i{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linec
 @keyframes scan{0%{top:0;opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
 #hotspots{position:absolute;inset:0;transition:opacity .3s}
 #modelWrap:not(.full) #hotspots{opacity:0;pointer-events:none}
-.hs{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid #fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s}
+.hs{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid #fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .25s,background .25s}
 .hs::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff}
 .hs::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #fff;animation:ping 2.4s infinite}
+.hs.on{background:rgba(255,255,255,.55)}
+.hs.on::after{background:#222}
 @keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .hs:hover{transform:scale(1.18)}
 .hs .tip{position:absolute;left:34px;top:50%;transform:translate(-6px,-50%);opacity:0;white-space:nowrap;background:rgba(30,30,34,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13px;pointer-events:none;transition:opacity .25s,transform .25s;color:var(--ink-2)}
+.hs.l .tip{left:auto;right:34px;transform:translate(6px,-50%)}
 .hs .tip b{color:#fff;font-weight:600}
 .hs:hover .tip{opacity:1;transform:translate(0,-50%)}
 
 /* top */
-#logo{left:30px;top:22px;display:flex;align-items:baseline;gap:18px}
-#logo b{font:800 46px/1 Syne,sans-serif;letter-spacing:-.02em}
-#logo span{font-size:15px;letter-spacing:.06em}
+#logo{left:30px;top:18px;display:flex;flex-direction:column;gap:6px;color:#fff;text-decoration:none}
+#logo b{font:800 30px/1 Syne,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+#logo span{font-size:13px;letter-spacing:.16em;color:var(--ink-2)}
 #tabs{left:410px;top:22px;width:720px;height:54px;border-radius:30px;padding:4px;display:flex}
 #tabs button{flex:1;height:44px;border-radius:24px;font-size:16px;letter-spacing:.05em;color:var(--ink-2);position:relative;z-index:1;transition:color .3s}
 #tabs button.on{color:#fff}
@@ -77,35 +81,47 @@ svg.i{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linec
 .badge.has{transform:scale(1)}
 .badge.bump{animation:bump .45s}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
-#more{right:28px;top:84px;width:210px;padding:8px;transform-origin:top right;transform:scale(.9);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s;z-index:40}
+#more{right:28px;top:84px;width:220px;padding:8px;transform-origin:top right;transform:scale(.9);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s;z-index:40}
 #more.open{transform:none;opacity:1;pointer-events:auto}
 #more button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:12px;font-size:15px}
 #more button:hover{background:var(--glass-2)}
 
+/* cart */
+#cartP{right:28px;top:84px;width:390px;padding:16px 18px 18px;display:flex;flex-direction:column;transform-origin:top right;transform:scale(.92);opacity:0;pointer-events:none;transition:transform .3s,opacity .3s;z-index:45}
+#cartP.open{transform:none;opacity:1;pointer-events:auto}
+.cl{overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:8px;max-height:380px}
+.cl::-webkit-scrollbar{display:none}
+.ci{display:flex;gap:12px;align-items:center;padding:8px;border-radius:14px;background:var(--glass-2);border:1px solid var(--line)}
+.ci .th2{width:52px;height:64px;border-radius:10px;background:rgba(255,255,255,.14) center/contain no-repeat;flex:none}
+.ci .tx{flex:1;font-size:14px;line-height:1.35;min-width:0}
+.ci .tx small{display:block;color:var(--ink-3);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci .x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:16px;flex:none}
+.ci .x:hover{background:#fff;color:#222}
+
 /* profile */
-#profile{left:24px;top:96px;width:476px;height:124px;display:flex;align-items:center;gap:20px;padding:0 16px}
-#ava{width:98px;height:98px;border-radius:18px;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 18px rgba(255,255,255,.35);background-repeat:no-repeat;flex:none}
+#profile{left:24px;top:96px;width:476px;height:124px;display:flex;align-items:center;gap:18px;padding:0 16px}
+#ava{width:98px;height:98px;border-radius:18px;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 18px rgba(255,255,255,.35);background:rgba(255,255,255,.12) center/86% no-repeat;flex:none}
 .pname{display:flex;align-items:center;gap:8px}
-#pName{font-size:28px;font-weight:400;padding:0 2px;border-radius:8px;outline:none;white-space:nowrap}
+#pName{font-size:28px;font-weight:400;padding:0 2px;border-radius:8px;outline:none;white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis}
 #pName.editing{box-shadow:0 0 0 1px #fff;background:rgba(255,255,255,.14);padding:0 6px}
 .rb38{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background .25s}
 #pEdit:hover{background:var(--glass-2)}
 #pShuf.glass{position:relative;width:38px;height:38px;border-radius:50%;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-.meta{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink-2);margin-top:8px}
+.meta{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink-2);margin-top:8px;white-space:nowrap}
 .dv{width:1px;height:16px;background:var(--line)}
 .wx{position:relative;display:flex;align-items:center;gap:6px;cursor:default}
+.wx #pPrice{color:#fff;font-weight:600}
 .wtip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);opacity:0;white-space:nowrap;font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(30,30,34,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);transition:opacity .25s,transform .25s;pointer-events:none;color:#fff}
 .wx:hover .wtip{opacity:1;transform:translate(-50%,0)}
 
 /* side */
-#side{left:24px;top:236px;width:172px;height:470px;padding:10px;display:flex;flex-direction:column;gap:2px;transition:transform .6s cubic-bezier(.7,0,.2,1)}
-#side .sb{height:54px;flex:none;border-radius:16px;font-size:16px;display:flex;align-items:center;gap:14px;padding:0 14px;color:var(--ink-2);position:relative;z-index:1;transition:color .25s}
+#side{left:24px;top:234px;width:172px;height:472px;padding:10px;display:flex;flex-direction:column;gap:2px;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+#side .sb{height:54px;flex:none;border-radius:16px;font-size:15px;display:flex;align-items:center;gap:12px;padding:0 12px;color:var(--ink-2);position:relative;z-index:1;transition:color .25s,box-shadow .2s}
 #side .sb:hover,#side .sb.on{color:#fff}
+#side .sb.roul{box-shadow:0 0 0 1px rgba(255,255,255,.7)}
 #sideInd{position:absolute;left:10px;width:152px;height:54px;border-radius:16px;transition:top .45s cubic-bezier(.7,0,.2,1)}
-#rand{left:24px;top:722px;width:220px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+#rand{left:24px;top:720px;width:220px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 #rand svg{transition:transform .8s cubic-bezier(.7,0,.2,1)}
-body.notstyle #side{transform:translateX(-240px)}
-body.notstyle #rand{transform:translateX(-280px)}
 
 /* panel */
 #panel{left:1112px;top:96px;width:464px;height:680px;padding:22px 18px 18px;overflow:hidden}
@@ -115,28 +131,25 @@ body.notstyle #rand{transform:translateX(-280px)}
 h3{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;flex:none}
 h3 small{font-size:12px;color:var(--ink-3);text-transform:none;letter-spacing:0}
 .cats{display:flex;justify-content:space-between;flex:none}
-.cat{width:58px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink-2)}
+.cat{width:70px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink-2)}
 .cat .t{width:48px;height:48px;border-radius:14px;background:var(--glass-2);border:1px solid var(--line);display:grid;place-items:center;transition:box-shadow .3s}
 .cat .t svg{width:24px;height:24px}
 .cat.on{color:#fff}
 .cat.on .t{box-shadow:var(--glow)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:296px;margin-top:16px;align-content:start;flex:none}
-.card{position:relative;height:142px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .3s}
-.card .im{position:absolute;inset:0 -20%;background-position:center top;background-size:auto 104%;background-repeat:no-repeat;transition:transform .4s}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;align-content:start;flex:none}
+.card{position:relative;height:112px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06));overflow:hidden;transition:transform .3s,box-shadow .3s,opacity .3s}
+.card .im{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;transition:transform .4s}
 .card:hover{transform:translateY(-3px)}
 .card:hover .im{transform:scale(1.06)}
-.card .nm{position:absolute;left:6px;right:6px;bottom:6px;font-size:11px;background:rgba(30,30,34,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:10px;padding:3px 6px;text-align:center;transform:translateY(160%);transition:transform .3s}
-.card:hover .nm{transform:none}
+.card .nm{position:absolute;left:6px;right:6px;bottom:6px;font-size:12px;background:rgba(30,30,34,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:10px;padding:4px 8px;display:flex;justify-content:space-between;gap:4px;white-space:nowrap}
+.card .nm i{font-style:normal;color:var(--ink-2)}
 .card.on,.card.roul{box-shadow:0 0 0 1px rgba(255,255,255,.85),0 0 18px rgba(255,255,255,.35),0 0 0 3px rgba(255,255,255,.25)}
 .card.out{opacity:0;transform:scale(.85)}
-.card .fv{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:rgba(30,30,34,.55);display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
-.card .fv svg{width:13px;height:13px}
-.card .fv svg path{fill:#fff}
-.card.fav .fv{transform:scale(1)}
 .acc{margin-top:auto;display:flex;flex-direction:column;gap:7px;padding-top:14px;flex:none}
-.row{border-radius:12px;background:var(--glass-2);border:1px solid var(--line)}
+.row{border-radius:12px;background:var(--glass-2);border:1px solid var(--line);flex:none}
 .rh{width:100%;height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
-.rh .cnt{font-size:12px;color:var(--ink-3);margin-left:6px;letter-spacing:0}
+.rh>span{display:flex;align-items:center}
+.rh .cnt{font-size:12px;color:var(--ink-3);margin-left:6px;letter-spacing:0;text-transform:none}
 .rh svg{width:18px;height:18px;transition:transform .4s cubic-bezier(.7,0,.2,1)}
 .row.open .rh svg{transform:rotate(180deg)}
 .rbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.7,0,.2,1)}
@@ -146,9 +159,9 @@ h3 small{font-size:12px;color:var(--ink-3);text-transform:none;letter-spacing:0}
 .it:last-child{padding-bottom:12px}
 .it .pc{font-size:12px;color:var(--ink-3);flex:1}
 .it .pr{font-weight:600}
-.add{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;font-size:15px;transition:background .25s,color .25s;flex:none}
-.add.in{background:#fff;color:#222}
 .empty{padding:2px 14px 12px;font-size:13px;color:var(--ink-3)}
+.cdot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line-strong);display:inline-block;margin-right:10px;flex:none}
+.cname{font-size:12px;color:var(--ink-2);text-transform:none;letter-spacing:0;margin-left:auto;margin-right:10px}
 
 /* controls in views */
 .sl{margin-top:14px;flex:none}
@@ -160,29 +173,55 @@ input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.4);background-clip:padding-box;box-shadow:0 0 12px rgba(255,255,255,.6);margin-top:-9px}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p),rgba(255,255,255,.28) var(--p))}
 input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.4);background-clip:padding-box;box-shadow:0 0 12px rgba(255,255,255,.6)}
-.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;flex:none}
-.opt{border-radius:12px;padding:9px 14px;font-size:14px;background:var(--glass-2);border:1px solid var(--line);transition:box-shadow .3s}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;flex:none}
+.opt{border-radius:12px;padding:9px 14px;font-size:14px;background:var(--glass-2);border:1px solid var(--line);transition:box-shadow .3s,opacity .3s}
 .opt.on{box-shadow:var(--glow)}
-.lbl{font-size:13px;color:var(--ink-3);margin-top:18px;flex:none}
+.opt i{font-style:normal;color:var(--ink-3);margin-left:6px;font-size:12px}
+.opt.on i{color:var(--ink-2)}
+.opt .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:1px;box-shadow:0 0 8px #fff}
+.opts.fonts .opt{font-size:17px;padding:7px 12px}
+.lbl{font-size:13px;color:var(--ink-3);margin-top:18px;flex:none;display:flex;justify-content:space-between}
+.lbl b{font-weight:400;color:var(--ink-2)}
 .sws{display:flex;gap:10px;flex:none}
-.sw{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);transition:box-shadow .25s}
+.sws.wrap{flex-wrap:wrap;gap:8px;margin-top:10px}
+.sws.wrap .sw{width:27px;height:27px}
+.rbody .sws.wrap{padding:0 14px 14px;margin-top:2px}
+.sw{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);transition:box-shadow .25s,transform .2s}
+.sw:hover{transform:scale(1.12)}
 .sw.on{box-shadow:0 0 0 3px #fff}
-#helix{display:block;margin:4px auto 10px;flex:none}
 .dr{display:flex;justify-content:space-between;font-size:15px;padding:11px 0;border-bottom:1px solid var(--line);flex:none}
 .dr span{color:var(--ink-2)}
+.dr b{font-weight:500}
 .ob{width:100%;height:46px;border-radius:14px;border:1.5px solid #fff;font-size:15px;margin-top:auto;flex:none;transition:background .25s,color .25s}
 .ob:hover{background:#fff;color:#222}
-#radar{display:block;margin:10px auto 0;flex:none}
-.story{border-radius:16px;background:var(--glass-2);border:1px solid var(--line);padding:18px;font-size:16px;line-height:1.6;min-height:280px;flex:none}
-.caret{display:inline-block;width:2px;height:1.1em;background:#fff;vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-#v-story .ob{margin-top:16px}
+.ob.sm{width:auto;height:40px;padding:0 16px;margin-top:0;font-size:14px}
+.ob.ghost{border-color:var(--line);color:var(--ink-2)}
+.inp{width:100%;height:44px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);color:#fff;font:400 15px Figtree,sans-serif;padding:0 14px;outline:none;margin-top:10px;transition:box-shadow .25s;flex:none}
+.inp:focus{box-shadow:var(--glow)}
+.inp::placeholder{color:var(--ink-3)}
+textarea.inp{height:80px;padding:10px 14px;resize:none;line-height:1.45}
+.syms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;flex:none}
+.sym{height:72px;border-radius:12px;border:1px solid var(--line);background:var(--glass-2) center/64% no-repeat;transition:box-shadow .3s,transform .3s}
+.sym:hover{transform:translateY(-2px)}
+.sym.on{box-shadow:var(--glow)}
+.upl{display:flex;gap:12px;align-items:center;margin-top:12px;flex:none}
+.upl .pv{width:72px;height:72px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.12) center/contain no-repeat;flex:none}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 10px;font-size:15px;flex:none;color:var(--ink-2)}
+.tot b{font:700 28px Syne,sans-serif;color:#fff}
+.note{font-size:12px;color:var(--ink-3);margin-top:10px;line-height:1.5;flex:none}
+.note a{color:#fff}
+.mt{margin-top:14px}
+.err{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-top:18px;flex:none}
+.hdr .lbl{margin-top:0}
 
 /* bottom */
 #ctrl{left:504px;top:742px;width:592px;height:54px;border-radius:18px;display:flex;padding:4px;gap:4px}
-#ctrl .cb{flex:1;height:44px;border-radius:14px;font-size:17px;display:flex;align-items:center;justify-content:center;gap:12px;transition:opacity .3s,background .25s}
+#ctrl .cb{flex:1;height:44px;border-radius:14px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .3s,background .25s,box-shadow .3s}
 #ctrl .cb:disabled{opacity:.4;cursor:default}
-#ctrl #pose{box-shadow:var(--glow)}
+#ctrl #view{box-shadow:var(--glow)}
+#ctrl #zoom.on{box-shadow:var(--glow)}
 #real{left:24px;top:796px;width:452px;height:88px;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between}
 .rtop{display:flex;align-items:center;gap:14px}
 .rtop .t{font-size:16px;line-height:18px}
@@ -201,7 +240,7 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px
 #ddList button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:10px;font-size:14px}
 #ddList button:hover,#ddList button.on{background:var(--glass-2)}
 .thumbs{display:flex;gap:10px}
-.th{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background-repeat:no-repeat;transition:transform .25s,box-shadow .3s,filter .9s;flex:none}
+.th{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.14) 50% 50%/cover no-repeat;transition:transform .25s,box-shadow .3s,filter .9s;flex:none}
 .th i{position:absolute;inset:0;mix-blend-mode:soft-light}
 .th:hover{transform:translateY(-3px)}
 .th.on{box-shadow:var(--glow)}
@@ -217,13 +256,15 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px
 #lib h3{margin-bottom:12px}
 .lr{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
 .lr::-webkit-scrollbar{display:none}
-.ls{flex:none;width:72px;height:104px;border-radius:12px;border:1px solid var(--line);background-color:rgba(255,255,255,.12);background-position:center top;background-size:cover;background-repeat:no-repeat}
+.ls{position:relative;flex:none;width:72px;height:104px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.12) center/88% no-repeat}
+.ls .x{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(30,30,34,.6);font-size:12px;line-height:20px;opacity:0;transition:opacity .2s}
+.ls:hover .x{opacity:1}
 .ls.pending{visibility:hidden}
 .ls.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
 .lempty{font-size:14px;color:var(--ink-3);padding-top:28px}
-.flyer{z-index:60;background-position:center bottom;background-size:cover;background-repeat:no-repeat;pointer-events:none;transition:left .8s cubic-bezier(.7,0,.2,1),top .8s cubic-bezier(.7,0,.2,1),width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1)}
-#toast{left:800px;top:96px;transform:translate(-50%,-20px);opacity:0;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:30px;font-size:15px;pointer-events:none;z-index:70;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .35s}
+.flyer{z-index:60;background:center/contain no-repeat;pointer-events:none;transition:left .8s cubic-bezier(.7,0,.2,1),top .8s cubic-bezier(.7,0,.2,1),width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),opacity .8s}
+#toast{left:800px;top:96px;transform:translate(-50%,-20px);opacity:0;display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:30px;font-size:15px;pointer-events:none;z-index:70;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .35s;white-space:nowrap}
 #toast.show{transform:translate(-50%,0);opacity:1}
 #toast svg{width:18px;height:18px}
 </style>
@@ -240,65 +281,67 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px
     <div id="modelInner"><div id="breath"><div id="figs"></div><div id="scan"></div><div id="hotspots"></div></div></div>
   </div>
 
-  <div id="logo"><b>VELL</b><span>CREATE A VELL</span></div>
+  <a id="logo" href="/"><b>SEAM &amp; CREST</b><span>DESIGN YOUR VARSITY</span></a>
   <div id="tabs" class="glass"><span id="tabInd" class="pill-on"></span></div>
   <div id="icons"></div>
   <div id="more" class="glass">
-    <button data-m="Share link copied">Share look</button>
-    <button data-m="Exported 4K render">Export render</button>
-    <button data-m="Duplicated as new VELL">Duplicate</button>
-    <button data-m="Settings saved">Settings</button>
+    <button data-m="share">Share design link</button>
+    <button data-m="export">Download image</button>
+    <button data-m="dup">Duplicate to library</button>
+    <button data-m="guide">Size guide</button>
+  </div>
+  <div id="cartP" class="glass">
+    <h3>Cart<small id="cartNote">0 jackets</small></h3>
+    <div class="cl" id="cartList"></div>
+    <div class="tot"><span>Total</span><b id="cartTot">$0</b></div>
+    <button class="ob" id="checkout">Request order</button>
+    <p class="note">Opens an email with your full spec. We reply with a proof and confirm before anything is cut.</p>
   </div>
 
   <div id="profile" class="glass">
     <div id="ava"></div>
     <div>
       <div class="pname">
-        <span id="pName">Han Seo-yeon</span>
-        <button id="pEdit" class="rb38" aria-label="Edit name"></button>
-        <button id="pShuf" class="glass rb38" aria-label="Shuffle identity"></button>
+        <span id="pName">Jacket #1</span>
+        <button id="pEdit" class="rb38" aria-label="Rename jacket"></button>
+        <button id="pShuf" class="glass rb38" aria-label="Shuffle team colours"></button>
       </div>
       <div class="meta">
-        <span id="pAge">23</span><span class="dv"></span>
-        <span id="pCity">Seoul, KR</span><span class="dv"></span>
-        <span class="wx"><span id="pCloud"></span><span id="pTemp">14°C</span><span class="wtip">Overcast · soft daylight</span></span>
+        <span id="pMat"></span><span class="dv"></span>
+        <span id="pSize"></span><span class="dv"></span>
+        <span class="wx"><span id="pTag"></span><span id="pPrice"></span><span class="wtip" id="pTip"></span></span>
       </div>
     </div>
   </div>
 
   <div id="side" class="glass"><span id="sideInd" class="pill-on"></span></div>
-  <button id="rand" class="glass"><span id="randIc"></span>Randomize VELL</button>
+  <button id="rand" class="glass"><span id="randIc"></span>Randomize jacket</button>
 
   <div id="panel" class="glass">
-    <div class="view" id="v-outfits">
-      <h3>Outfits<small id="lookCount">8 looks</small></h3>
-      <div class="cats" id="cats"></div>
-      <div class="grid" id="grid"></div>
-      <div class="acc" id="acc"></div>
-    </div>
-    <div class="view" id="v-tune"></div>
-    <div class="view" id="v-dna"></div>
-    <div class="view" id="v-body"></div>
-    <div class="view" id="v-pers"></div>
-    <div class="view" id="v-story"></div>
+    <div class="view" id="v-mat"></div>
+    <div class="view" id="v-style"></div>
+    <div class="view" id="v-colors"></div>
+    <div class="view" id="v-designs"></div>
+    <div class="view" id="v-size"></div>
   </div>
 
   <div id="lib" class="glass">
     <h3>Library<small id="libNote">0 saved</small></h3>
-    <div class="lr" id="libRow"><div class="lempty" id="libEmpty">Save a look to start your library.</div></div>
+    <div class="lr" id="libRow"></div>
   </div>
 
   <div id="ctrl" class="glass">
     <button class="cb" id="undo"></button>
     <button class="cb" id="redo"></button>
-    <button class="cb" id="pose"></button>
+    <button class="cb" id="view"></button>
+    <button class="cb" id="zoom"></button>
     <button class="cb" id="reset"></button>
   </div>
 
   <div id="real" class="glass">
-    <div class="rtop"><span class="t">Realism</span></div>
-    <div class="rmid"><input type="range" id="realIn" min="0" max="100" value="75"><b id="realVal">75%</b></div>
-    <div class="rends"><span>Stylized</span><span>Hyper Realistic</span></div>
+    <div class="rtop"><span class="t">Material detail</span></div>
+    <div class="rmid"><input type="range" id="realIn" min="0" max="100" value="80"><b id="realVal">80%</b></div>
+    <div class="rends"><span>Flat</span><span>Photo real</span></div>
   </div>
 
   <div id="filt" class="glass">
@@ -311,10 +354,11 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px
     <button class="nx" id="nx" aria-label="More filters">›</button>
   </div>
 
-  <div id="save" class="glass"><button id="saveBtn">SAVE TO LIBRARY</button></div>
+  <div id="save" class="glass"><button id="saveBtn">SAVE DESIGN</button></div>
 
   <div id="toast" class="glass"><span id="toastIc"></span><span id="toastMsg"></span></div>
 </div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
 
 <script>
 (() => {
@@ -322,31 +366,102 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px
 const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
 const H = (file, w) => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(CDN + file) + '&w=' + w + '&q=85';
 const BG = 'hf_20261112_034551_6394b127-5366-40a8-9c82-3c416f1161f1.png';
+const MAIL = 'hello@atelier7.com';
+const STORE = 'sc-varsity-designer-v1';
 
-const P = (n, c, p) => ({ n, c, p });
-const LOOKS = [
-  { n: 'Denim Maxi', cat: 'everyday', f: 'hf_20261112_034542_a6430ecf-9862-412c-8ef6-5745115bd78c.png',
-    g: { tops: [P('Ribbed crop tank', 'Charcoal', 38)], bottoms: [P('Washed denim maxi skirt', 'Light wash', 96)], full: [], shoes: [P('Knee-high leather boots', 'Black', 210)], acc: [P('Leather belt', 'Black', 42), P('Gold hoops', '14k', 64)] } },
-  { n: 'Cloud Set', cat: 'everyday', f: 'hf_20261112_034738_73282737-acc8-41e9-a822-96c663e27b6c.png',
-    g: { tops: [P('Half-zip sweatshirt', 'Oat', 74)], bottoms: [P('Wide sweatpants', 'Oat', 68)], full: [], shoes: [P('Chunky sneakers', 'White', 120)], acc: [P('Gold hoops', '14k', 64)] } },
-  { n: 'Library Knit', cat: 'everyday', f: 'hf_20261112_034742_9a8a92fd-79ae-4163-9ffa-14ae2a68717f.png',
-    g: { tops: [P('Cable-knit cardigan', 'Cream', 112), P('Cotton tee', 'White', 24)], bottoms: [P('Pleated wide trousers', 'Heather grey', 98)], full: [], shoes: [P('Penny loafers', 'Brown', 150)], acc: [] } },
-  { n: 'Lilac Run', cat: 'athletic', f: 'hf_20261112_034735_4e352e03-ad2b-44d1-9fcf-4b5b9454dc55.png',
-    g: { tops: [P('Zip training jacket', 'Lilac', 88), P('Sports crop top', 'Lilac', 44)], bottoms: [P('High-rise leggings', 'Lilac', 72)], full: [], shoes: [P('Running sneakers', 'White', 140)], acc: [] } },
-  { n: 'Satin Night', cat: 'sleep', f: 'hf_20261112_034738_aeb8ea57-6399-4f3c-b54a-4a57d0bd971e.png',
-    g: { tops: [P('Satin pyjama shirt', 'Powder blue', 66)], bottoms: [P('Satin pyjama trousers', 'Powder blue', 58)], full: [], shoes: [P('Fluffy slippers', 'Ivory', 34)], acc: [] } },
-  { n: 'Night Suit', cat: 'formal', f: 'hf_20261112_034736_aace5c5f-8c14-4b00-83ba-744dbad2e337.png',
-    g: { tops: [P('Oversized blazer', 'Black', 240), P('Silk camisole', 'Ivory', 82)], bottoms: [P('Straight suit trousers', 'Black', 160)], full: [], shoes: [P('Pointed heels', 'Black', 190)], acc: [] } },
-  { n: 'Sage Slip', cat: 'party', f: 'hf_20261112_034735_3d9fb69e-b4e0-49f7-a2d4-e592bd616c27.png',
-    g: { tops: [], bottoms: [], full: [P('Satin slip midi dress', 'Sage', 180)], shoes: [P('Strappy sandals', 'Silver', 130)], acc: [P('Fine chain necklace', 'Silver', 56)] } },
-  { n: 'Bomber Cargo', cat: 'street', f: 'hf_20261112_034740_3e3c5ad7-689b-46a2-8e09-c7d36a569b9c.png',
-    g: { tops: [P('Leather bomber', 'Black', 260), P('Crop tee', 'White', 22)], bottoms: [P('Parachute cargo pants', 'Khaki', 94)], full: [], shoes: [P('Platform sneakers', 'Black', 150)], acc: [] } },
+/* ---------- catalogue: options, rules and prices mirror clothoo.com/design-your-own/varsity-jackets ---------- */
+const CN = {
+  '#ffffff': 'White', '#fffed0': 'Cream', '#d1c4a4': 'Beige', '#eaa794': 'Salmon', '#000000': 'Black', '#565656': 'Dark Grey',
+  '#99999a': 'Light Grey', '#174633': 'Forest Green', '#44883e': 'Kelly Green', '#a9ab94': 'Grey Green', '#44d62c': 'Fluorescent Green',
+  '#4f583d': 'Olive', '#152347': 'Navy Blue', '#1a4096': 'Royal Blue', '#83c2e7': 'Sky Blue', '#005355': 'Teal Blue',
+  '#3aa9b2': 'Light Aqua', '#3b275b': 'Dark Purple', '#c1a7e2': 'Lavender', '#dd1d58': 'Hot Pink', '#fed0e4': 'Baby Pink',
+  '#601f2a': 'Dark Maroon', '#a01526': 'Light Maroon', '#e00000': 'Red', '#e95926': 'Orange', '#ffb81c': 'Athletic Gold',
+  '#b7923e': 'Old Gold', '#eadc32': 'Yellow', '#c5b783': 'Vegas Gold', '#72290f': 'Dark Tan', '#9b7f6f': 'Light Brown',
+  '#a0522d': 'Tan', '#a45248': 'Rust Tan', '#81533f': 'Dark Brown', '#9f885e': 'Camel Brown', '#c4c6c6': 'Silver',
+};
+const ALL = Object.keys(CN);
+const hx = (s) => s.split(' ').map((c) => '#' + c);
+const MAT = {
+  'Melton Wool': { cat: 'wool', body: 70, sleeve: 50, raglan: 60, fx: 'felt', colors: hx('ffffff fffed0 d1c4a4 000000 565656 99999a 174633 44883e 4f583d 152347 1a4096 83c2e7 005355 3b275b dd1d58 fed0e4 601f2a a01526 e00000 e95926 ffb81c b7923e eadc32 81533f 9f885e') },
+  'Cowhide Leather': { cat: 'leather', body: 240, sleeve: 100, raglan: 130, fx: 'grain', colors: hx('ffffff fffed0 d1c4a4 eaa794 000000 565656 99999a 174633 44883e 4f583d 152347 1a4096 83c2e7 005355 3aa9b2 3b275b c1a7e2 dd1d58 fed0e4 601f2a a01526 e00000 e95926 ffb81c b7923e eadc32 c5b783 9b7f6f a0522d 81533f 9f885e') },
+  'Sheep Leather': { cat: 'leather', body: 280, sleeve: 240, raglan: 260, fx: 'lamb', colors: hx('ffffff d1c4a4 000000 565656 99999a 174633 4f583d 152347 1a4096 3aa9b2 dd1d58 fed0e4 601f2a e00000 e95926 ffb81c b7923e eadc32 9b7f6f a0522d 81533f') },
+  'Faux Leather': { cat: 'leather', body: 180, sleeve: 80, raglan: 100, fx: 'faux', colors: hx('ffffff fffed0 d1c4a4 000000 565656 99999a 174633 44883e 152347 1a4096 83c2e7 dd1d58 fed0e4 601f2a e00000 e95926 ffb81c') },
+  'Cotton Fleece': { cat: 'cotton', body: 50, sleeve: 50, raglan: 60, fx: 'fleece', colors: hx('ffffff fffed0 d1c4a4 000000 565656 99999a 174633 44883e 4f583d 152347 1a4096 83c2e7 005355 3aa9b2 3b275b dd1d58 fed0e4 601f2a a01526 e00000 e95926 ffb81c b7923e eadc32 81533f') },
+  'Polyester Satin': { cat: 'synthetic', body: 50, sleeve: 50, raglan: 60, fx: 'satin', colors: hx('ffffff fffed0 000000 565656 99999a 174633 44883e a9ab94 44d62c 4f583d 152347 1a4096 83c2e7 005355 3aa9b2 3b275b c1a7e2 dd1d58 fed0e4 601f2a a01526 e00000 e95926 ffb81c b7923e eadc32 9b7f6f a45248 81533f') },
+  'Cotton Twill': { cat: 'cotton', body: 50, sleeve: 50, raglan: 60, fx: 'twill', colors: hx('ffffff d1c4a4 000000 565656 99999a 174633 44883e 4f583d 152347 1a4096 83c2e7 005355 3aa9b2 3b275b dd1d58 fed0e4 601f2a a01526 e00000 e95926 ffb81c b7923e eadc32 81533f 9f885e') },
+  'Softshell': { cat: 'synthetic', body: 60, sleeve: 60, raglan: 60, fx: 'soft', colors: hx('ffffff 000000 565656 99999a 174633 44883e 4f583d 152347 1a4096 83c2e7 3aa9b2 3b275b dd1d58 fed0e4 601f2a e00000 e95926 ffb81c b7923e eadc32 81533f') },
+  'Nylon': { cat: 'synthetic', body: 60, sleeve: 60, raglan: 60, fx: 'nylon', colors: hx('ffffff 000000 99999a 4f583d 152347 1a4096 3aa9b2 601f2a e00000 e95926 ffb81c eadc32 81533f') },
+};
+const SHORT = { 'Melton Wool': 'Wool', 'Cowhide Leather': 'Cowhide', 'Sheep Leather': 'Sheepskin', 'Faux Leather': 'Faux leather', 'Cotton Fleece': 'Fleece', 'Polyester Satin': 'Satin', 'Cotton Twill': 'Twill', Softshell: 'Softshell', Nylon: 'Nylon' };
+const SLEEVES_FOR = (b) => (b === 'Melton Wool' ? ['Melton Wool', 'Faux Leather', 'Cowhide Leather', 'Sheep Leather'] : [b]);
+const BASE = 30;
+const PR = {
+  closure: { Button: 0, Zipper: 20 }, flap: 50,
+  collar: { 'Classic Standup Collar': 0, 'Overlap Standup Collar': 0, 'Pro (Shirt) Collar': 40, Hood: 70, 'Zippered Hood': 90, 'Classic Band Collar': 15, 'Band Collar': 40, 'Band Collar with Stripe': 50 },
+  cuff: { 'Classic Knit Cuff': 0, 'Pro Cuff': 40 },
+  pockets: { 'Slash Pockets': 0, 'Flap Pockets': 20, 'Snap Pockets': 20, 'Straight Pockets': 20, 'Welt Pockets': 20, 'Zipper Pockets': 20 },
+  lining: { Quilted: 0, 'Polyester Satin': 60, Cotton: 0 },
+  inserts: { None: 0, Single: 30, Double: 30 },
+  sleeveStripe: 60, piping: 40, shoulderPiping: 30, chestPocket: 40, zipout: 0,
+};
+const KNITS = ['Plain Knit', 'Single Line Knit', 'Single Line with Border Knit', 'Two Lines Knit', 'Two Lines with Border Knit'];
+const LINING_COLORS = {
+  Quilted: hx('ffffff 000000 1a4096 fed0e4 e00000 e95926 ffb81c eadc32'),
+  Cotton: hx('ffffff 000000'),
+  'Polyester Satin': hx('ffffff fffed0 000000 565656 99999a 174633 44883e 4f583d 152347 1a4096 83c2e7 005355 3aa9b2 3b275b c1a7e2 dd1d58 fed0e4 601f2a a01526 e00000 e95926 ffb81c b7923e eadc32'),
+};
+const FONTS = [
+  ['Arial', 'Arial, Helvetica, sans-serif', 0.56, ''], ['Ballpark', "'Yellowtail', cursive", 0.48, 'Yellowtail'],
+  ['Baseball', "'Kaushan Script', cursive", 0.55, 'Kaushan Script'], ['Courgette', "'Courgette', cursive", 0.55, 'Courgette'],
+  ['Graduate', "'Graduate', serif", 0.7, 'Graduate'], ['Merienda One', "'Merienda One', cursive", 0.62, 'Merienda One'],
+  ['Satisfy', "'Satisfy', cursive", 0.46, 'Satisfy'], ['Superstar', "'Bungee', sans-serif", 0.74, 'Bungee'],
+  ['Metroscript', "'Pacifico', cursive", 0.6, 'Pacifico'], ['Dense', "'Oswald', sans-serif", 0.46, 'Oswald:wght@600'],
+  ['Decorative', "'Rye', serif", 0.72, 'Rye'], ['Varsity', "'Alfa Slab One', serif", 0.7, 'Alfa Slab One'],
+  ['Lobster Two', "'Lobster Two', cursive", 0.5, 'Lobster Two:wght@700'], ['Pinyon Script', "'Pinyon Script', cursive", 0.5, 'Pinyon Script'],
+  ['Times New Roman', "'Times New Roman', Times, serif", 0.52, ''],
 ];
-const IMGS = LOOKS.map((l) => { const im = new Image(); im.src = H(l.f, 1000); return im; });
-
-const GROUPS = [['tops', 'Tops'], ['bottoms', 'Bottoms'], ['full', 'Full body'], ['shoes', 'Shoes'], ['acc', 'Accessories']];
-const HOT = { tops: [60, 24], full: [60, 38], bottoms: [38, 47], shoes: [40, 95], acc: [56, 14] };
-
+const FONT = Object.fromEntries(FONTS.map(([n, f, w, g]) => [n, { f, w, g }]));
+const SIZES = [
+  ['XXS', [18, 24, 16, 6, 23], [46, 61, 41, 15, 58.5], 0], ['XS', [20, 24.5, 17, 6.25, 24], [51, 62, 43, 16, 61], 0],
+  ['S', [22, 25, 18, 6.5, 25], [56, 63.5, 46, 16.5, 63.5], 0], ['M', [24, 25.5, 19, 6.75, 26.5], [61, 65, 48, 17, 67], 0],
+  ['M/Tall', [24, 27, 19, 6.75, 28], [61, 68.5, 48, 17, 71], 20], ['L', [26, 26, 20, 7, 27.5], [66, 66, 51, 18, 70], 30],
+  ['L/Tall', [26, 27.5, 20, 7, 29], [66, 70, 51, 18, 74], 40], ['XL', [28, 26.5, 21, 7.25, 28.5], [71, 67.5, 53, 18.5, 72.5], 50],
+  ['XL/Tall', [28, 28, 21, 7.25, 30], [71, 71, 53.5, 18.5, 76], 60], ['2XL', [30, 27, 22, 7.5, 29.5], [76, 68.5, 56, 19, 75], 70],
+  ['2XL/Tall', [30, 28.5, 22, 7.5, 31], [76, 72.5, 56, 19, 79], 80], ['3XL', [32, 27.5, 23, 7.75, 30.5], [81.5, 70, 58.5, 19.5, 77.5], 120],
+  ['4XL', [34, 28, 24, 8, 31.5], [86.5, 71, 61, 20.5, 80], 140], ['5XL', [36, 28.5, 25, 8.25, 32.5], [91.5, 72.5, 63.5, 21, 82.5], 160],
+  ['6XL', [38, 29, 26, 8.5, 33.5], [96.5, 73.5, 66, 21.5, 85], 180],
+].map(([n, i, c, p]) => ({ n, in: i, cm: c, p }));
+const MEAS = [['chest', 'A · Chest (laid flat)', 16, 46], ['sleeve', 'B · Sleeve length', 20, 36], ['across', 'C · Across shoulder', 14, 32], ['half', 'D · Half shoulder', 5, 10], ['back', 'E · Back length', 20, 40]];
+const PLACES = {
+  front_center: { n: 'Front Center', p: 90, v: 'front', modes: ['name'], max: 14, g: { x: 250, y: 152, w: 120, h: 28, arc: 1 } },
+  left_chest: { n: 'Left Chest', p: 50, v: 'front', modes: ['name', 'letters', 'symbol', 'upload'], max: 3, g: { x: 302, y: 206, w: 80, h: 88 } },
+  right_chest: { n: 'Right Chest', p: 50, v: 'front', modes: ['name', 'letters', 'symbol', 'upload'], max: 3, g: { x: 198, y: 206, w: 80, h: 88 } },
+  left_pocket: { n: 'Left Pocket', p: 40, v: 'front', modes: ['letters', 'symbol', 'upload'], max: 2, g: { x: 300, y: 424, w: 56, h: 44 } },
+  right_pocket: { n: 'Right Pocket', p: 40, v: 'front', modes: ['letters', 'symbol', 'upload'], max: 2, g: { x: 200, y: 424, w: 56, h: 44 } },
+  left_sleeve: { n: 'Left Sleeve', p: 40, v: 'front', modes: ['name', 'letters', 'symbol', 'upload'], max: 3, g: { x: 374, y: 238, w: 54, h: 74, rot: -6 } },
+  right_sleeve: { n: 'Right Sleeve', p: 40, v: 'front', modes: ['name', 'letters', 'symbol', 'upload'], max: 3, g: { x: 126, y: 238, w: 54, h: 74, rot: 6 } },
+  back_top: { n: 'Back Top', p: 50, v: 'back', modes: ['name'], max: 22, g: { x: 250, y: 150, w: 230, h: 40, arc: 1 } },
+  back_middle: { n: 'Back Middle', p: 90, v: 'back', modes: ['name', 'letters', 'symbol', 'upload'], max: 10, g: { x: 250, y: 282, w: 170, h: 150 } },
+  back_bottom: { n: 'Back Bottom', p: 50, v: 'back', modes: ['name'], max: 22, g: { x: 250, y: 420, w: 200, h: 34, arc: -1 } },
+};
+const MODES = { name: 'Name', letters: 'Letters', symbol: 'Symbol', upload: 'Upload' };
+const SYMTYPES = [['badges', 'Badges'], ['editable', 'Editable Badges'], ['flags', 'Flags'], ['mascots', 'Mascots']];
+const SYMS = {
+  badges: [['shield', 'Shield'], ['circle', 'Circle'], ['star', 'Star'], ['diamond', 'Diamond'], ['chevron', 'Chevron'], ['hex', 'Hexagon']],
+  editable: [['crest', 'Crest'], ['banner', 'Banner'], ['shieldtext', 'Team shield'], ['pennant', 'Pennant']],
+  flags: [['usa', 'USA'], ['canada', 'Canada'], ['uk', 'UK'], ['pakistan', 'Pakistan'], ['germany', 'Germany'], ['france', 'France'], ['italy', 'Italy'], ['japan', 'Japan']],
+  mascots: [['paw', 'Paw'], ['bolt', 'Bolt'], ['crown', 'Crown'], ['wing', 'Wing'], ['flame', 'Flame'], ['anchor', 'Anchor']],
+};
+const PRESETS = [
+  ['Classic Black', { body: '#000000', sleeves: '#ffffff', knitBase: '#000000', knitLines: '#ffffff', knitBorder: '#ffffff', pockets: '#ffffff', buttons: '#ffffff' }],
+  ['Navy & Gold', { body: '#152347', sleeves: '#ffb81c', knitBase: '#152347', knitLines: '#ffb81c', knitBorder: '#ffffff', pockets: '#ffb81c', buttons: '#ffb81c' }],
+  ['Maroon & Cream', { body: '#601f2a', sleeves: '#fffed0', knitBase: '#601f2a', knitLines: '#fffed0', knitBorder: '#b7923e', pockets: '#fffed0', buttons: '#fffed0' }],
+  ['Royal & White', { body: '#1a4096', sleeves: '#ffffff', knitBase: '#1a4096', knitLines: '#ffffff', knitBorder: '#e00000', pockets: '#ffffff', buttons: '#ffffff' }],
+  ['Forest & Gold', { body: '#174633', sleeves: '#b7923e', knitBase: '#174633', knitLines: '#b7923e', knitBorder: '#ffffff', pockets: '#b7923e', buttons: '#b7923e' }],
+  ['Red & Black', { body: '#e00000', sleeves: '#000000', knitBase: '#000000', knitLines: '#e00000', knitBorder: '#ffffff', pockets: '#000000', buttons: '#000000' }],
+  ['Grey & Navy', { body: '#99999a', sleeves: '#152347', knitBase: '#152347', knitLines: '#99999a', knitBorder: '#ffffff', pockets: '#152347', buttons: '#152347' }],
+  ['Purple & Gold', { body: '#3b275b', sleeves: '#ffb81c', knitBase: '#3b275b', knitLines: '#ffb81c', knitBorder: '#ffffff', pockets: '#ffb81c', buttons: '#ffb81c' }],
+];
 const FILTERS = [
   { n: 'Daylight', f: 'none', t: 'transparent' },
   { n: 'Soft Film', f: 'contrast(.92) saturate(.85) brightness(1.06)', t: 'linear-gradient(180deg, rgba(255,226,214,.35), rgba(180,200,220,.35))' },
@@ -356,15 +471,494 @@ const FILTERS = [
   { n: 'Golden Hour', f: 'saturate(1.1) brightness(1.02)', t: 'linear-gradient(180deg, rgba(255,180,90,.6), rgba(255,140,80,.4))' },
 ];
 
-const IDS = [
-  ['Han Seo-yeon', 23, 'Seoul, KR', 14],
-  ['Kim Ha-eun', 22, 'Busan, KR', 17],
-  ['Yoon Ji-woo', 25, 'Seoul, KR', 12],
-  ['Park Min-ji', 24, 'Incheon, KR', 13],
-  ['Lee Soo-ah', 21, 'Daegu, KR', 15],
-];
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const R1 = (n) => Math.round(n * 10) / 10;
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const toHex = (a) => '#' + a.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const shade = (h, a) => toHex(rgb(h).map((v) => v + a));
+const lum = (h) => { const [r, g, b] = rgb(h); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+const nearest = (h, list) => {
+  if (list.includes(h)) return h;
+  const a = rgb(h);
+  let best = list[0], bd = Infinity;
+  for (const c of list) { const b = rgb(c), d = (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2; if (d < bd) { bd = d; best = c; } }
+  return best;
+};
+const pick = (a) => a[Math.random() * a.length | 0];
+const money = (n) => '$' + n.toLocaleString('en-US');
+const svgURL = (s) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29');
 
-/* icons */
+/* ---------- state ---------- */
+function pd() {
+  return {
+    mode: '',
+    name: { text: '', font: 'Baseball', fill: '#ffffff', stroke: '#000000', appearance: 'Straight', scale: 100 },
+    letters: { text: '', font: 'Varsity', treatment: 'Felt Patch', appearance: 'Straight', fill: '#ffffff', border: '#000000', outer: '#ffffff', scale: 100 },
+    symbol: { type: 'badges', id: 'shield', c1: '#ffb81c', c2: '#152347', c3: '#ffffff', t1: 'EST', t2: '27' },
+    upload: { img: '', raw: '', bg: false, scale: 100 },
+  };
+}
+function DEF() {
+  const d = {};
+  for (const k in PLACES) d[k] = pd();
+  d.left_chest.mode = 'letters';
+  Object.assign(d.left_chest.letters, { text: 'S', border: '#152347' });
+  return {
+    name: 'Jacket #1', body: 'Melton Wool', sleeves: 'Cowhide Leather', sleeveStyle: 'Set-In',
+    collar: 'Classic Standup Collar', pockets: 'Slash Pockets', knit: 'Two Lines Knit', cuff: 'Classic Knit Cuff',
+    closure: 'Button', flap: false, lining: 'Quilted', zipout: false, chestPocket: false, inserts: 'None',
+    sleeveStripe: false, pocketPiping: false, shoulderPiping: false,
+    c: {
+      body: '#152347', sleeves: '#ffffff', buttons: '#ffffff', zip: '#c4c6c6', pockets: '#ffffff', lining: '#000000',
+      knitBase: '#152347', knitLines: '#ffffff', knitBorder: '#ffb81c', collarOut: '#ffffff', collarIn: '#152347',
+      hoodOut: '#152347', hoodIn: '#ffffff', bandBase: '#152347', bandStripe: '#ffffff', inserts: '#ffffff', stripe: '#ffffff', piping: '#ffffff',
+    },
+    d, size: '', unit: 'in', custom: { chest: 24, sleeve: 25.5, across: 19, half: 6.75, back: 26.5 }, note: '', grade: 0, detail: 80,
+  };
+}
+function merge(src) {
+  const s = DEF();
+  if (!src || typeof src !== 'object') return s;
+  for (const k in s) {
+    if (!(k in src)) continue;
+    if (k === 'c' || k === 'custom') Object.assign(s[k], src[k]);
+    else if (k === 'd') for (const p in s.d) { const x = src.d && src.d[p]; if (x) { s.d[p].mode = x.mode || ''; for (const m of ['name', 'letters', 'symbol', 'upload']) Object.assign(s.d[p][m], x[m] || {}); } }
+    else s[k] = src[k];
+  }
+  if (!MAT[s.body]) s.body = 'Melton Wool';
+  if (!MAT[s.sleeves]) s.sleeves = s.body;
+  fix(s);
+  return s;
+}
+let S = DEF();
+let HIST = [], hi = 0;
+let camView = 'front', zoomed = false;
+let tab = 'MATERIALS', sideItem = 'Collar', matCat = 'all', accOpen = null, colOpen = 'body', selPlace = 'left_chest';
+let thumbStart = 0;
+let LIB = [], FAVS = [], CART = [];
+
+const active = (pl) => !!pl && (
+  pl.mode === 'name' ? !!pl.name.text.trim()
+    : pl.mode === 'letters' ? !!pl.letters.text.trim()
+      : pl.mode === 'symbol' ? !!pl.symbol.id
+        : pl.mode === 'upload' ? !!pl.upload.img : false);
+const pocketColors = (s) => { const a = MAT[s.body].colors, b = MAT[s.sleeves].colors; return ALL.filter((c) => a.includes(c) || b.includes(c)); };
+const FIELDS = [
+  ['body', 'Body', (s) => MAT[s.body].colors],
+  ['sleeves', 'Sleeves', (s) => MAT[s.sleeves].colors],
+  ['buttons', 'Buttons', () => ALL, (s) => s.closure === 'Button' || s.flap || s.pockets === 'Flap Pockets' || s.pockets === 'Snap Pockets'],
+  ['zip', 'Zipper', () => ALL, (s) => s.closure === 'Zipper' || s.flap || s.collar === 'Zippered Hood' || s.pockets === 'Zipper Pockets' || s.zipout],
+  ['pockets', 'Pockets', pocketColors],
+  ['lining', 'Inside Lining', (s) => LINING_COLORS[s.lining]],
+  ['knitBase', 'Knit Base', () => ALL],
+  ['knitLines', 'Knit Lines', () => ALL, (s) => s.knit !== 'Plain Knit'],
+  ['knitBorder', 'Knit Border', () => ALL, (s) => /Border/.test(s.knit)],
+  ['collarOut', 'Collar Outside', (s) => MAT[s.sleeves].colors, (s) => s.collar === 'Pro (Shirt) Collar'],
+  ['collarIn', 'Collar Inside', () => ALL, (s) => s.collar === 'Pro (Shirt) Collar'],
+  ['hoodOut', 'Hood Outside', (s) => MAT[s.body].colors, (s) => /Hood/.test(s.collar)],
+  ['hoodIn', 'Hood Inside', () => ALL, (s) => /Hood/.test(s.collar)],
+  ['bandBase', 'Band Collar Base', (s) => MAT[s.body].colors, (s) => /^Band Collar/.test(s.collar)],
+  ['bandStripe', 'Band Collar Stripe', () => ALL, (s) => s.collar === 'Band Collar with Stripe'],
+  ['inserts', 'Shoulder Inserts', (s) => MAT[s.sleeves].colors, (s) => s.inserts !== 'None'],
+  ['stripe', 'Sleeves Stripe', () => ALL, (s) => s.sleeveStripe],
+  ['piping', 'Piping', () => ALL, (s) => s.pocketPiping || s.shoulderPiping],
+];
+function fix(s) {
+  const notes = [];
+  const allowed = SLEEVES_FOR(s.body);
+  if (!allowed.includes(s.sleeves)) { s.sleeves = allowed[0]; notes.push(`Sleeves set to ${s.sleeves}: only Melton Wool bodies take a different sleeve`); }
+  if (s.body === 'Polyester Satin' && s.flap) { s.flap = false; notes.push('Flap is not available on Polyester Satin'); }
+  for (const [k, label, list, show] of FIELDS) {
+    const L = list(s);
+    if (!L.includes(s.c[k])) {
+      const n = nearest(s.c[k], L);
+      if (!show || show(s)) notes.push(`${label} colour changed to ${CN[n]}: ${CN[s.c[k]]} isn't made in that material`);
+      s.c[k] = n;
+    }
+  }
+  return notes;
+}
+function sizeCost(s) {
+  if (!s.size) return 0;
+  if (s.size !== 'Custom') return (SIZES.find((z) => z.n === s.size) || { p: 0 }).p;
+  const m = s.custom;
+  for (const z of SIZES) if (z.in[0] >= m.chest && z.in[4] >= m.back) return z.p;
+  const big = SIZES[SIZES.length - 1];
+  return big.p + Math.ceil(Math.max(m.chest - big.in[0], m.back - big.in[4]));
+}
+const sleeveCost = (s, mat = s.sleeves, style = s.sleeveStyle) => (style === 'Raglan' ? MAT[mat].raglan : MAT[mat].sleeve);
+function price(s = S) {
+  const items = [];
+  const add = (g, label, amt) => items.push({ g, label, amt });
+  add('mat', 'Varsity base', BASE);
+  add('mat', `Body · ${s.body}`, MAT[s.body].body);
+  add('mat', `Sleeves · ${s.sleeves} (${s.sleeveStyle})`, sleeveCost(s));
+  add('style', `Collar · ${s.collar}`, PR.collar[s.collar]);
+  add('style', `Pockets · ${s.pockets}`, PR.pockets[s.pockets]);
+  add('style', `Knit · ${s.knit}`, 0);
+  add('style', `Cuffs · ${s.cuff}`, PR.cuff[s.cuff]);
+  add('style', `Closure · ${s.closure}`, PR.closure[s.closure]);
+  if (s.flap) add('style', 'Flap (zip + buttons)', PR.flap);
+  add('style', `Lining · ${s.lining}`, PR.lining[s.lining]);
+  if (s.zipout) add('style', '½ zip-out lining', PR.zipout);
+  if (s.chestPocket) add('style', 'Chest pocket', PR.chestPocket);
+  if (s.pocketPiping) add('style', 'Pockets piping', PR.piping);
+  if (s.inserts !== 'None') add('style', `Shoulder inserts · ${s.inserts}`, PR.inserts[s.inserts]);
+  if (s.shoulderPiping) add('style', 'Shoulder piping', PR.shoulderPiping);
+  if (s.sleeveStripe) add('style', 'Sleeves stripe', PR.sleeveStripe);
+  for (const k in PLACES) if (active(s.d[k])) add('des', `${PLACES[k].n} · ${MODES[s.d[k].mode]}`, PLACES[k].p);
+  if (s.size) add('size', `Size · ${s.size === 'Custom' ? 'Custom measurements' : s.size}`, sizeCost(s));
+  const sum = (g) => items.filter((i) => !g || i.g === g).reduce((a, i) => a + i.amt, 0);
+  return { items, total: sum(), sum };
+}
+function describe(pl) {
+  if (pl.mode === 'name') return `“${pl.name.text}”`;
+  if (pl.mode === 'letters') return `Letters “${pl.letters.text}”`;
+  if (pl.mode === 'symbol') { const f = (SYMS[pl.symbol.type] || []).find((x) => x[0] === pl.symbol.id); return f ? f[1] : 'Symbol'; }
+  if (pl.mode === 'upload') return 'Your artwork';
+  return '';
+}
+
+/* ---------- jacket renderer ---------- */
+const VB = [40, 0, 420, 525];
+const G = {
+  bodyF: 'M204 78 Q250 104 296 78 L362 108 Q352 162 340 220 L344 468 L156 468 L160 220 Q148 162 138 108 Z',
+  bodyB: 'M204 74 Q250 84 296 74 L362 108 Q352 162 340 220 L344 468 L156 468 L160 220 Q148 162 138 108 Z',
+  bodyRF: 'M206 80 Q250 104 294 80 Q322 150 340 220 L344 468 L156 468 L160 220 Q178 150 206 80 Z',
+  bodyRB: 'M206 76 Q250 86 294 76 Q322 150 340 220 L344 468 L156 468 L160 220 Q178 150 206 76 Z',
+  sl: 'M138 108 Q112 116 102 152 L78 436 L126 446 L152 270 L160 220 Q148 162 138 108 Z',
+  slR: 'M206 80 Q172 92 138 108 Q112 116 102 152 L78 436 L126 446 L152 270 L160 220 Q178 150 206 80 Z',
+  slRB: 'M206 76 Q172 90 138 108 Q112 116 102 152 L78 436 L126 446 L152 270 L160 220 Q178 150 206 76 Z',
+  cuffT: [[78, 436], [126, 446]], cuffB: [[75, 482], [123, 490]],
+  waistT: [[156, 468], [250, 474], [344, 468]], waistB: [[160, 506], [250, 512], [340, 506]],
+};
+const FX = {
+  felt: { f: 'felt', op: 0.78 }, grain: { f: 'grain', op: 0.9, sheen: 0.62 }, lamb: { f: 'lamb', op: 0.72, sheen: 0.5 },
+  faux: { f: 'lamb', op: 0.42, sheen: 0.72 }, fleece: { f: 'fleece', op: 0.82 }, satin: { sheen: 1, satin: 1 },
+  twill: { pat: 'twill', op: 0.9 }, soft: { f: 'fine', op: 0.55, sheen: 0.24 }, nylon: { pat: 'rip', op: 0.7, sheen: 0.58 },
+};
+const KNIT_BANDS = {
+  'Plain Knit': [],
+  'Single Line Knit': [[0.42, 0.58, 'l']],
+  'Single Line with Border Knit': [[0.33, 0.42, 'b'], [0.42, 0.58, 'l'], [0.58, 0.67, 'b']],
+  'Two Lines Knit': [[0.24, 0.38, 'l'], [0.56, 0.7, 'l']],
+  'Two Lines with Border Knit': [[0.17, 0.24, 'b'], [0.24, 0.38, 'l'], [0.38, 0.45, 'b'], [0.49, 0.56, 'b'], [0.56, 0.7, 'l'], [0.7, 0.77, 'b']],
+};
+let uid = 0;
+const mir = (d) => { let x = true; return d.replace(/[A-Za-z]|-?\d*\.?\d+/g, (t) => { if (/[A-Za-z]/.test(t)) { x = true; return t; } const v = x ? R1(500 - parseFloat(t)) : t; x = !x; return String(v); }); };
+const MX = (pts) => pts.map(([x, y]) => [500 - x, y]);
+const poly = (pts) => 'M' + pts.map((q) => R1(q[0]) + ' ' + R1(q[1])).join(' L') + ' Z';
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const band = (top, bot, t1 = 0, t2 = 1) => poly([...top.map((q, i) => lerp(q, bot[i], t1)), ...top.map((q, i) => lerp(q, bot[i], t2)).reverse()]);
+const line = (d, c, w, extra = '', cap = 'round') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${cap}"${extra}/>`;
+const stitchCol = (c) => (lum(c) > 0.55 ? shade(c, -70) : shade(c, 80));
+const stitch = (d, c) => line(d, stitchCol(c), 1.05, ' stroke-dasharray="2.4 2.1" stroke-opacity=".72"');
+
+function defs(p) {
+  const nf = (id, f, o, k, seed) => {
+    const ic = R1(0.5 - k * 0.5);
+    return `<filter id="${p}-${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="${o}" seed="${seed}"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="${k}" intercept="${ic}"/><feFuncG type="linear" slope="${k}" intercept="${ic}"/><feFuncB type="linear" slope="${k}" intercept="${ic}"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feComposite in2="SourceAlpha" operator="in"/></filter>`;
+  };
+  const lf = (id, f, ss) => `<filter id="${p}-${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="3" seed="4"/><feDiffuseLighting surfaceScale="${ss}" lighting-color="#fff" diffuseConstant="1"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting><feComponentTransfer><feFuncR type="linear" slope="1.4" intercept="-.58"/><feFuncG type="linear" slope="1.4" intercept="-.58"/><feFuncB type="linear" slope="1.4" intercept="-.58"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feComposite in2="SourceAlpha" operator="in"/></filter>`;
+  const lg = (id, stops, v) => `<linearGradient id="${p}-${id}" x1="0" y1="0" x2="${v ? 0 : 1}" y2="${v ? 1 : 0}">${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+  const W = '#fff', K = '#000';
+  return `<defs>${nf('felt', 0.95, 3, 2.4, 7)}${nf('fleece', 0.42, 2, 1.7, 3)}${nf('fine', 1.8, 1, 1.4, 5)}${lf('grain', 0.6, 2.2)}${lf('lamb', 1.1, 1.2)}
+<filter id="${p}-chen" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="${p}-ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.1" flood-color="#000" flood-opacity=".45"/></filter>
+<pattern id="${p}-twill" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="5" height="5" fill="#808080"/><rect width="2" height="5" fill="#ababab"/><rect x="2.8" width=".8" height="5" fill="#555"/></pattern>
+<pattern id="${p}-rip" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#808080"/><path d="M0 .5H12M.5 0V12" stroke="#b0b0b0" stroke-width="1"/></pattern>
+<pattern id="${p}-rib" width="2.6" height="8" patternUnits="userSpaceOnUse"><rect width="1.15" height="8" fill="rgba(0,0,0,.32)"/><rect x="1.35" width=".65" height="8" fill="rgba(255,255,255,.24)"/></pattern>
+<filter id="${p}-ao" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<pattern id="${p}-quilt" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="rgba(0,0,0,.32)" stroke-width="1.8"/><path d="M1.6 1.6H22M1.6 1.6V22" stroke="rgba(255,255,255,.14)" stroke-width="1"/></pattern>
+<pattern id="${p}-emb" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="1.4" height="3" fill="rgba(0,0,0,.22)"/></pattern>
+${lg('shb', [[0, W, 0.26], [0.22, W, 0.05], [0.58, K, 0.08], [1, K, 0.42]])}${lg('shs', [[0, W, 0.32], [0.34, W, 0.02], [1, K, 0.4]])}${lg('shp', [[0, K, 0.1], [0.4, K, 0.02], [1, K, 0.24]])}${lg('shw', [[0, W, 0.16], [0.45, K, 0.02], [1, K, 0.22]])}
+${lg('hl', [[0, W, 0.2], [0.34, W, 0]], 1)}${lg('form', [[0, W, 0.2], [0.42, K, 0], [1, K, 0.28]], 1)}${lg('knitsh', [[0, K, 0.22], [0.45, K, 0], [1, K, 0.32]], 1)}${lg('hoodsh', [[0, K, 0.55], [0.7, K, 0.06]], 1)}
+${lg('sheenb', [[0, W, 0], [0.22, W, 0.5], [0.34, W, 0], [0.62, W, 0], [0.74, W, 0.3], [0.86, W, 0]])}${lg('sheens', [[0, W, 0], [0.3, W, 0.55], [0.46, W, 0]])}
+${lg('satinb', [[0, W, 0], [0.14, W, 0.7], [0.24, W, 0], [0.42, W, 0.25], [0.5, W, 0], [0.68, W, 0.55], [0.8, W, 0], [1, W, 0.2]])}${lg('satins', [[0, W, 0], [0.25, W, 0.75], [0.4, W, 0], [0.7, W, 0.35], [0.85, W, 0]])}
+${lg('metal', [[0, W, 0.9], [0.45, W, 0.1], [0.55, K, 0.2], [1, W, 0.5]], 1)}</defs>`;
+}
+const KIND = { b: ['shb', 'sheenb', 'satinb', 1], s: ['shs', 'sheens', 'satins', 0], p: ['shp', 'sheens', 'satins', 0], w: ['shw', 'sheenb', 'satinb', 1] };
+function fab(d, col, mat, p, kind = 'b') {
+  const fx = FX[MAT[mat].fx], [sh, sn, st, hl] = KIND[kind];
+  let h = `<path d="${d}" fill="${col}"/>`;
+  if (fx.f) h += `<path d="${d}" fill="#000" filter="url(#${p}-${fx.f})" style="mix-blend-mode:overlay;opacity:calc(var(--tex,1)*${fx.op})"/>`;
+  if (fx.pat) h += `<path d="${d}" fill="url(#${p}-${fx.pat})" style="mix-blend-mode:overlay;opacity:calc(var(--tex,1)*${fx.op})"/>`;
+  if (lum(col) < 0.12 && (fx.f || fx.pat)) h += `<path d="${d}" fill="#000" filter="url(#${p}-${fx.f || 'fine'})" style="mix-blend-mode:screen;opacity:calc(var(--tex,1)*.12)"/>`;
+  if (fx.sheen) h += `<path d="${d}" fill="url(#${p}-${fx.satin ? st : sn})" style="opacity:calc(var(--tex,1)*${fx.sheen})"/>`;
+  h += `<path d="${d}" fill="url(#${p}-${sh})"/>`;
+  h += `<path d="${d}" fill="url(#${p}-form)"/>`;
+  if (hl) h += `<path d="${d}" fill="url(#${p}-hl)"/>`;
+  return h;
+}
+function contact(p, back) {
+  const arm = back ? 'M158 160 Q148 230 156 310' : 'M156 168 Q146 230 154 320';
+  const neck = back ? 'M196 86 Q250 74 304 86' : 'M188 118 Q250 104 312 118';
+  return [arm, mir(arm), neck].map((d) => `<path d="${d}" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" filter="url(#${p}-ao)" opacity=".3"/>`).join('');
+}
+function knit(top, bot, s, p, dk = 0) {
+  const c = s.c, d = band(top, bot);
+  let h = `<path d="${d}" fill="${shade(c.knitBase, dk)}"/>`;
+  for (const [a, b, t] of KNIT_BANDS[s.knit]) h += `<path d="${band(top, bot, a, b)}" fill="${shade(t === 'l' ? c.knitLines : c.knitBorder, dk)}"/>`;
+  return h + `<path d="${d}" fill="url(#${p}-rib)" style="opacity:calc(.35 + var(--tex,1)*.65)"/><path d="${d}" fill="url(#${p}-knitsh)"/>`;
+}
+const sox = (y) => 102 + (y - 152) * (78 - 102) / (436 - 152);
+const six = (y) => (y < 270 ? 160 + (y - 220) * (152 - 160) / 50 : 152 + (y - 270) * (126 - 152) / (446 - 270));
+const sleeveBand = (y1, y2) => [[sox(y1), y1], [six(y1 + 8), y1 + 8], [six(y2 + 8), y2 + 8], [sox(y2), y2]];
+function sleeve(s, p, d, m) {
+  const c = s.c, M = (x) => (m ? mir(x) : x), MP = (x) => (m ? MX(x) : x);
+  let h = fab(d, c.sleeves, s.sleeves, p, 's');
+  h += ['M98 300 Q114 308 136 302', 'M92 362 Q108 368 130 362'].map((x) => line(M(x), 'rgba(0,0,0,.16)', 2.6) + line(M(x), 'rgba(255,255,255,.06)', 1.6, ' transform="translate(0 2)"')).join('');
+  if (s.sleeveStripe) h += [[368, 379], [388, 399]].map(([a, b]) => `<path d="${poly(MP(sleeveBand(a, b)))}" fill="${c.stripe}"/>`).join('');
+  const T = MP(G.cuffT), B = MP(G.cuffB);
+  if (s.cuff === 'Pro Cuff') {
+    const mt = T.map((q, i) => lerp(q, B[i], 0.55));
+    h += fab(band(T, mt), c.sleeves, s.sleeves, p, 'p') + stitch(poly(T.map((q, i) => lerp(q, B[i], 0.08))).replace(' Z', ''), c.sleeves) + knit(mt, B, { ...s, knit: 'Plain Knit' }, p);
+  } else h += knit(T, B, s, p);
+  return h;
+}
+function folds(back) {
+  const f = (d) => line(d, 'rgba(0,0,0,.16)', 3) + line(d, 'rgba(255,255,255,.06)', 2, ' transform="translate(1.6 1.6)"');
+  const list = back ? ['M168 240 Q186 256 190 282', 'M172 430 Q196 448 222 452'] : ['M166 236 Q180 252 182 276', 'M168 420 Q190 440 212 446', 'M194 300 Q198 330 196 360'];
+  return list.map((d) => f(d) + f(mir(d))).join('');
+}
+function seams(s, back) {
+  const c = s.c, rag = s.sleeveStyle === 'Raglan';
+  const n = back ? 76 : 80;
+  const seam = rag ? `M206 ${n} Q178 150 160 220` : 'M138 108 Q148 162 160 220';
+  let h = [seam, mir(seam)].map((d) => line(d, 'rgba(0,0,0,.28)', 1.2) + stitch(d, rag ? c.sleeves : c.body)).join('');
+  h += stitch('M158 463 L342 463', c.body);
+  if (s.shoulderPiping) { const d = rag ? seam : `M${back ? '204 74' : '204 78'} L138 108`; h += line(d, c.piping, 2.6) + line(mir(d), c.piping, 2.6); }
+  return h;
+}
+function inserts(s, p, back) {
+  if (s.inserts === 'None') return '';
+  const rag = s.sleeveStyle === 'Raglan', ny = back ? 76 : 78;
+  const A = rag ? [206, ny + 2] : [204, ny], B = rag ? [160, 220] : [138, 108];
+  const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy);
+  const nx = rag ? -dy / L : -dy / L * -1, nyv = rag ? dx / L : dx / L * -1;
+  const strip = (o1, o2) => [[A[0] + nx * o1, A[1] + nyv * o1], [B[0] + nx * o1, B[1] + nyv * o1], [B[0] + nx * o2, B[1] + nyv * o2], [A[0] + nx * o2, A[1] + nyv * o2]];
+  const bands = s.inserts === 'Single' ? [[2, 13]] : [[1.5, 6.5], [10, 15]];
+  return bands.map(([a, b]) => { const q = strip(rag ? -a : a, rag ? -b : b); return fab(poly(q), s.c.inserts, s.sleeves, p, 'p') + fab(poly(MX(q)), s.c.inserts, s.sleeves, p, 'p'); }).join('');
+}
+function snap(x, y, col, p, r = 6.4) {
+  return `<ellipse cx="${x}" cy="${y + 1.6}" rx="${r}" ry="${r * 0.8}" fill="rgba(0,0,0,.3)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${p}-metal)" opacity=".5"/><circle cx="${x}" cy="${y}" r="${r * 0.5}" fill="none" stroke="${shade(col, -70)}" stroke-opacity=".5" stroke-width="1.1"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.32}" r="${r * 0.22}" fill="#fff" opacity=".7"/>`;
+}
+const SNAPS = [128, 186, 244, 302, 360, 418];
+function zipper(d, s, p, w = 7) { return line(d, shade(s.c.body, -45), w) + line(d, s.c.zip, w * 0.52, ' stroke-dasharray="1.6 1.4"', 'butt'); }
+function pull(x, y, rot, s, p) { return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-3.2" y="0" width="6.4" height="15" rx="2.4" fill="${s.c.zip}"/><rect x="-3.2" y="0" width="6.4" height="15" rx="2.4" fill="url(#${p}-metal)" opacity=".55"/><rect x="-1.2" y="9" width="2.4" height="4" rx="1" fill="rgba(0,0,0,.35)"/></g>`; }
+function closure(s, p) {
+  const c = s.c;
+  if (s.flap) {
+    return zipper('M250 101 L250 468', s, p, 6) + fab('M246 101 L263 103 L263 468 L246 468 Z', c.body, s.body, p, 'p') + line('M246 102 L246 468', 'rgba(0,0,0,.35)', 1.4) + stitch('M259 106 L259 464', c.body) + SNAPS.map((y) => snap(254.5, y, c.buttons, p)).join('');
+  }
+  if (s.closure === 'Zipper') return zipper('M250 101 L250 468', s, p) + pull(250, 103, 0, s, p);
+  return line('M250 101 L250 468', 'rgba(0,0,0,.32)', 1.2) + SNAPS.map((y) => snap(250, y, c.buttons, p)).join('');
+}
+function pocket(s, p, m) {
+  const c = s.c, M = (d) => (m ? mir(d) : d), pc = c.pockets, pip = s.pocketPiping ? c.piping : '';
+  const welt = (d) => fab(M(d), pc, s.sleeves, p, 'p') + stitch(M(d).replace(' Z', ''), pc);
+  const open = (d) => line(M(d), 'rgba(0,0,0,.45)', 1.6);
+  const pp = (d) => (pip ? line(M(d), pip, 2.6) : '');
+  switch (s.pockets) {
+    case 'Flap Pockets': return open('M170 330 L218 330') + welt('M168 326 L220 326 L220 350 Q194 360 168 350 Z') + pp('M168 350 Q194 360 220 350') + snap(m ? 306 : 194, 349, c.buttons, p, 4.6);
+    case 'Snap Pockets': return open('M170 330 L218 330') + welt('M168 326 L220 326 L216 350 L194 358 L172 350 Z') + pp('M172 350 L194 358 L216 350') + snap(m ? 306 : 194, 350, c.buttons, p, 4.2);
+    case 'Straight Pockets': return welt('M186 302 L200 302 L200 394 L186 394 Z') + open('M200 303 L200 393') + pp('M186 302 L186 394') + pp('M200 302 L200 394');
+    case 'Welt Pockets': return welt('M166 344 L222 344 L222 356 L166 356 Z') + open('M167 344 L221 344') + pp('M166 344 L222 344') + pp('M166 356 L222 356');
+    case 'Zipper Pockets': return zipper(M('M178 302 L202 394'), s, p, 6) + pull(m ? 322 : 178, 302, m ? 14.6 : -14.6, s, p);
+    default: return welt('M172 300 L186 296 L210 392 L196 396 Z') + open('M186 297 L210 392') + pp('M172 301 L196 395') + pp('M186 296 L210 391');
+  }
+}
+function chestPocket(s, p) {
+  if (!s.chestPocket) return '';
+  const d = 'M180 168 L222 162 L223 173 L181 179 Z';
+  return fab(d, s.c.pockets, s.sleeves, p, 'p') + line('M181 168 L222 162', 'rgba(0,0,0,.45)', 1.4) + (s.pocketPiping ? line('M180 179 L223 173', s.c.piping, 2.4) : '') + stitch('M180 168 L222 162 L223 173 L181 179', s.c.pockets);
+}
+const COL = {
+  standT: [[198, 52], [222, 68], [246, 78]], standB: [[204, 80], [226, 93], [248, 102]],
+  bandT: [[202, 64], [224, 78], [246, 88]],
+  backT: [[200, 54], [250, 42], [300, 54]], backB: [[204, 78], [250, 66], [296, 78]],
+  bBackT: [[202, 64], [250, 54], [298, 64]],
+};
+function collarBack(s, p) {
+  const c = s.c;
+  switch (s.collar) {
+    case 'Classic Standup Collar': case 'Overlap Standup Collar': return knit(COL.backT, COL.backB, s, p, -28);
+    case 'Classic Band Collar': return knit(COL.bBackT, COL.backB, s, p, -28);
+    case 'Band Collar': case 'Band Collar with Stripe': return fab(band(COL.bBackT, COL.backB), shade(c.bandBase, -22), s.body, p, 'p');
+    case 'Pro (Shirt) Collar': return `<path d="${band([[200, 58], [250, 46], [300, 58]], COL.backB)}" fill="${shade(c.collarIn, -10)}"/><path d="${band([[200, 58], [250, 46], [300, 58]], COL.backB)}" fill="url(#${p}-knitsh)"/>`;
+    default: return '';
+  }
+}
+function collarFront(s, p) {
+  const c = s.c;
+  const edge = (T, B) => line(poly([...T, ...B.slice().reverse()]).replace(' Z', ''), 'rgba(0,0,0,.22)', 1);
+  switch (s.collar) {
+    case 'Classic Standup Collar': return [false, true].map((m) => { const T = m ? MX(COL.standT) : COL.standT, B = m ? MX(COL.standB) : COL.standB; return knit(T, B, s, p) + edge(T, B); }).join('');
+    case 'Overlap Standup Collar': {
+      const RT = [[302, 52], [278, 68], [254, 78], [238, 82]], RB = [[296, 80], [274, 93], [252, 102], [240, 106]];
+      return knit(COL.standT, COL.standB, s, p) + `<path d="${band(RT, RB)}" fill="rgba(0,0,0,.3)" transform="translate(-2 2)"/>` + knit(RT, RB, s, p) + edge(RT, RB) + snap(246, 94, c.buttons, p, 3.6);
+    }
+    case 'Classic Band Collar': return [false, true].map((m) => { const T = m ? MX(COL.bandT) : COL.bandT, B = m ? MX(COL.standB) : COL.standB; return knit(T, B, s, p) + edge(T, B); }).join('');
+    case 'Band Collar': case 'Band Collar with Stripe': return [false, true].map((m) => {
+      const T = m ? MX(COL.bandT) : COL.bandT, B = m ? MX(COL.standB) : COL.standB;
+      return fab(band(T, B), c.bandBase, s.body, p, 'p') + (s.collar === 'Band Collar with Stripe' ? `<path d="${band(T, B, 0.38, 0.62)}" fill="${c.bandStripe}"/>` : '') + stitch(poly(T.map((q, i) => lerp(q, B[i], 0.1))).replace(/ L[^L]*Z$/, ''), c.bandBase) + edge(T, B);
+    }).join('');
+    case 'Pro (Shirt) Collar': {
+      const d = 'M206 74 Q228 90 248 104 L222 138 Q196 114 182 92 Q190 80 206 74 Z', sd = 'M209 79 Q229 93 243 104 L222 132 Q199 112 187 93';
+      return [d, mir(d)].map((x, i) => `<path d="${x}" fill="rgba(0,0,0,.28)" transform="translate(0 2.5)"/>` + fab(x, c.collarOut, s.sleeves, p, 'p') + stitch(i ? mir(sd) : sd, c.collarOut)).join('');
+    }
+    default: return '';
+  }
+}
+function hoodFront(s, p) {
+  const c = s.c;
+  const out = 'M176 100 Q150 28 250 14 Q350 28 324 100 Q250 74 176 100 Z', inn = 'M204 92 Q194 40 250 32 Q306 40 296 92 Q250 78 204 92 Z';
+  let h = fab(out, c.hoodOut, s.body, p, 'b') + `<path d="${inn}" fill="${c.hoodIn}"/><path d="${inn}" fill="url(#${p}-hoodsh)"/>`;
+  if (s.collar === 'Zippered Hood') h += zipper('M204 92 Q194 40 250 32 Q306 40 296 92', s, p, 5);
+  else h += line('M236 100 L232 156', shade(c.hoodIn, -14), 2.6) + line('M264 100 L268 156', shade(c.hoodIn, -14), 2.6) + `<rect x="229.5" y="154" width="5" height="10" rx="1.6" fill="${c.zip}"/><rect x="265.5" y="154" width="5" height="10" rx="1.6" fill="${c.zip}"/>`;
+  return h;
+}
+function hoodBack(s, p) {
+  const d = 'M184 70 Q186 16 250 10 Q314 16 316 70 Q320 124 250 150 Q180 124 184 70 Z';
+  return `<path d="${d}" fill="rgba(0,0,0,.28)" transform="translate(0 4)"/>` + fab(d, s.c.hoodOut, s.body, p, 'b') + line('M250 12 Q252 80 250 148', 'rgba(0,0,0,.25)', 1.2) + stitch('M246 14 Q248 80 246 146', s.c.hoodOut) + stitch('M254 14 Q256 80 254 146', s.c.hoodOut);
+}
+function collarBackView(s, p) {
+  const c = s.c, T = [[198, 50], [250, 40], [302, 50]], B = [[202, 78], [250, 70], [298, 78]], BT = [[200, 62], [250, 54], [300, 62]];
+  switch (s.collar) {
+    case 'Classic Standup Collar': case 'Overlap Standup Collar': return knit(T, B, s, p);
+    case 'Classic Band Collar': return knit(BT, B, s, p);
+    case 'Band Collar': case 'Band Collar with Stripe': return fab(band(BT, B), c.bandBase, s.body, p, 'p') + (s.collar === 'Band Collar with Stripe' ? `<path d="${band(BT, B, 0.38, 0.62)}" fill="${c.bandStripe}"/>` : '');
+    case 'Pro (Shirt) Collar': { const d = 'M194 56 Q250 44 306 56 L312 90 Q250 80 188 90 Z'; return `<path d="${d}" fill="rgba(0,0,0,.28)" transform="translate(0 3)"/>` + fab(d, c.collarOut, s.sleeves, p, 'p') + stitch('M192 85 Q250 75 308 85', c.collarOut); }
+    default: return '';
+  }
+}
+function insideBody(s, p, bodyD) {
+  const c = s.c, L = c.lining;
+  let h = `<path d="${bodyD}" fill="${L}"/>`;
+  if (s.lining === 'Quilted') h += `<path d="${bodyD}" fill="url(#${p}-quilt)"/>`;
+  else if (s.lining === 'Polyester Satin') h += `<path d="${bodyD}" fill="url(#${p}-satinb)" style="opacity:calc(var(--tex,1)*.8)"/>`;
+  else h += `<path d="${bodyD}" fill="#000" filter="url(#${p}-fine)" style="mix-blend-mode:overlay;opacity:calc(var(--tex,1)*.45)"/>`;
+  h += `<path d="${bodyD}" fill="url(#${p}-shb)"/>`;
+  if (s.zipout) { const d = 'M186 130 Q250 120 314 130 L316 300 Q250 308 184 300 Z'; h += line(d, shade(L, -40), 6) + line(d, c.zip, 3, ' stroke-dasharray="1.6 1.4"', 'butt') + pull(314, 132, -8, s, p); }
+  h += `<rect x="234" y="96" width="32" height="17" rx="2" fill="#f4efe6"/><text x="250" y="107.6" font-size="6.4" text-anchor="middle" font-family="Syne, Arial, sans-serif" font-weight="800" fill="#1d1b1a">S&amp;C</text>`;
+  const panel = 'M204 78 Q212 86 216 100 L210 468 L156 468 L160 220 Q148 162 138 108 Z', facing = 'M216 100 L210 468 L197 468 L205 100 Z';
+  return h + [panel, mir(panel)].map((d) => `<path d="${d}" fill="rgba(0,0,0,.3)" transform="translate(${d === panel ? 3 : -3} 0)"/>` + fab(d, c.body, s.body, p, 'b')).join('') + [facing, mir(facing)].map((d) => `<path d="${d}" fill="${shade(c.body, -14)}"/>` + stitch(d.replace(' Z', ''), c.body)).join('');
+}
+let arcN = 0;
+function nameSVG(p, n, g) {
+  const t = n.text.trim();
+  if (!t) return '';
+  const F = FONT[n.font] || FONT.Baseball, arc = g.arc && n.appearance === 'Arched';
+  const k = Math.max(0.4, Math.min(1.7, (n.scale || 100) / 100));
+  const fs = R1(Math.min(g.h * (arc ? 1.15 : 1), (arc ? g.w * 1.15 : g.w) / Math.max(1, t.length * F.w)) * k);
+  const st = `font-family="${F.f}" font-size="${fs}" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${R1(Math.max(1, fs * 0.12))}" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" filter="url(#${p}-ds)"`;
+  if (arc) {
+    const id = `${p}a${++arcN}`, hw = g.w / 2;
+    const d = g.arc > 0 ? `M${g.x - hw} ${R1(g.y + fs * 0.5)} Q${g.x} ${R1(g.y - g.h * 1.1)} ${g.x + hw} ${R1(g.y + fs * 0.5)}` : `M${g.x - hw} ${R1(g.y - fs * 0.3)} Q${g.x} ${R1(g.y + g.h * 1.2)} ${g.x + hw} ${R1(g.y - fs * 0.3)}`;
+    return `<defs><path id="${id}" d="${d}"/></defs><text ${st}><textPath href="#${id}" startOffset="50%">${esc(t)}</textPath></text>`;
+  }
+  return `<text x="${g.x}" y="${R1(g.y + fs * 0.34)}" ${st}>${esc(t)}</text>`;
+}
+function lettersSVG(p, L, g) {
+  const t = L.text.trim();
+  if (!t) return '';
+  const F = FONT[L.font] || FONT.Varsity, ch = [...t], stag = L.appearance === 'Staggered' && ch.length > 1;
+  const k = Math.max(0.4, Math.min(1.7, (L.scale || 100) / 100));
+  const fs = R1(Math.min(g.h * (stag ? 0.8 : 0.98), g.w / Math.max(1, ch.length * F.w * 1.1)) * k);
+  const a = stag ? fs * 0.12 : 0;
+  let prev = 0;
+  const spans = ch.map((c, i) => { const o = stag ? (i % 2 ? a : -a) : 0, dy = R1(o - prev); prev = o; return `<tspan dy="${dy}">${esc(c)}</tspan>`; }).join('');
+  const base = `x="${g.x}" y="${R1(g.y + fs * 0.36)}" font-family="${F.f}" font-size="${fs}" text-anchor="middle" stroke-linejoin="round"`;
+  const felt = L.treatment === 'Felt Patch';
+  let h = `<g filter="url(#${p}-ds)"><text ${base} fill="${L.outer}" stroke="${L.outer}" stroke-width="${R1(fs * 0.4)}">${spans}</text><text ${base} fill="${L.border}" stroke="${L.border}" stroke-width="${R1(fs * 0.2)}">${spans}</text></g>`;
+  h += `<text ${base} fill="${L.fill}"${felt ? ` filter="url(#${p}-chen)"` : ''}>${spans}</text>`;
+  h += felt ? `<text ${base} fill="#000" filter="url(#${p}-felt)" style="mix-blend-mode:overlay;opacity:.7">${spans}</text>` : `<text ${base} fill="url(#${p}-emb)">${spans}</text><text ${base} fill="none" stroke="${stitchCol(L.fill)}" stroke-opacity=".5" stroke-width=".7" stroke-dasharray="1.6 1.2">${spans}</text>`;
+  return h;
+}
+const starD = (cx, cy, R, r, n = 5) => 'M' + Array.from({ length: n * 2 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / n, q = i % 2 ? r : R; return R1(cx + Math.cos(a) * q) + ' ' + R1(cy + Math.sin(a) * q); }).join(' L') + ' Z';
+const SHIELD = 'M50 4 L90 16 L90 46 C90 72 72 88 50 96 C28 88 10 72 10 46 L10 16 Z';
+function symSVG(y, p) {
+  const { c1, c2, c3 } = y;
+  const sh = (d) => `<path d="${d}" fill="${c1}" stroke="${c3}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="${d}" fill="none" stroke="${c2}" stroke-width="3.6" stroke-linejoin="round"/>`;
+  const tf = (t, w, max) => R1(Math.min(max, w / Math.max(1, [...t].length * 0.68)));
+  const txt = (t, x, yy, fs, col) => (t ? `<text x="${x}" y="${R1(yy + fs * 0.36)}" font-family="'Graduate', serif" font-size="${fs}" text-anchor="middle" fill="${col}">${esc(t)}</text>` : '');
+  const t1 = y.t1 || '', t2 = y.t2 || '';
+  const clip = (inner) => { const id = `${p}f${++arcN}`; return `<clipPath id="${id}"><rect x="4" y="20" width="92" height="60" rx="3"/></clipPath><rect x="2" y="18" width="96" height="64" rx="5" fill="#fff"/><g clip-path="url(#${id})">${inner}</g><rect x="4" y="20" width="92" height="60" rx="3" fill="none" stroke="rgba(0,0,0,.18)"/>`; };
+  switch (y.id) {
+    case 'shield': return sh(SHIELD) + `<path d="M28 40 L50 56 L72 40" fill="none" stroke="${c2}" stroke-width="6" stroke-linejoin="round"/>`;
+    case 'circle': return `<circle cx="50" cy="50" r="46" fill="${c3}"/><circle cx="50" cy="50" r="40" fill="${c2}"/><circle cx="50" cy="50" r="32" fill="${c1}"/><path d="${starD(50, 50, 18, 7.5)}" fill="${c2}"/>`;
+    case 'star': return sh(starD(50, 53, 47, 20));
+    case 'diamond': return sh('M50 4 L94 50 L50 96 L6 50 Z') + `<path d="M50 24 L74 50 L50 76 L26 50 Z" fill="none" stroke="${c2}" stroke-width="3"/>`;
+    case 'chevron': return [0, 1, 2].map((i) => sh(`M10 ${18 + i * 24} L50 ${42 + i * 24} L90 ${18 + i * 24} L90 ${32 + i * 24} L50 ${56 + i * 24} L10 ${32 + i * 24} Z`)).join('');
+    case 'hex': return sh('M50 4 L90 27 L90 73 L50 96 L10 73 L10 27 Z') + `<path d="${starD(50, 51, 22, 9)}" fill="${c2}"/>`;
+    case 'crest': { const id = `${p}c${++arcN}`; return `<defs><path id="${id}" d="M19 52 A31 31 0 0 1 81 52"/></defs><circle cx="50" cy="50" r="47" fill="${c3}"/><circle cx="50" cy="50" r="42" fill="${c2}"/><circle cx="50" cy="50" r="27" fill="${c1}"/><text font-family="'Graduate', serif" font-size="${tf(t1, 64, 10.5)}" fill="${c3}" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${esc(t1)}</textPath></text>${txt(t2, 50, 52, tf(t2, 42, 24), c2)}`; }
+    case 'banner': return `<path d="M4 40 L20 36 L20 66 L4 70 L11 55 Z" fill="${shade(c1, -40)}" stroke="${c3}" stroke-width="3"/><path d="M96 40 L80 36 L80 66 L96 70 L89 55 Z" fill="${shade(c1, -40)}" stroke="${c3}" stroke-width="3"/>` + sh('M16 30 Q50 22 84 30 L84 62 Q50 54 16 62 Z') + txt(t1, 50, 44, tf(t1, 60, 16), c3);
+    case 'shieldtext': return sh(SHIELD) + txt(t1, 50, 30, tf(t1, 56, 11), c3) + txt(t2, 50, 60, tf(t2, 50, 30), c2);
+    case 'pennant': return `<path d="M8 14 L8 92" stroke="${c3}" stroke-width="5" stroke-linecap="round"/>` + sh('M12 22 L94 50 L12 78 Z') + (t1 ? `<text x="42" y="${R1(50 + tf(t1, 52, 15) * 0.36)}" font-family="'Graduate', serif" font-size="${tf(t1, 52, 15)}" text-anchor="middle" fill="${c3}">${esc(t1)}</text>` : '');
+    case 'usa': return clip(Array.from({ length: 13 }, (_, i) => `<rect x="0" y="${R1(20 + i * 60 / 13)}" width="100" height="${R1(60 / 13 + 0.2)}" fill="${i % 2 ? '#fff' : '#b22234'}"/>`).join('') + '<rect x="0" y="20" width="44" height="32.3" fill="#3c3b6e"/>' + Array.from({ length: 20 }, (_, i) => `<circle cx="${7 + (i % 5) * 8}" cy="${25 + (i / 5 | 0) * 7}" r="1.4" fill="#fff"/>`).join(''));
+    case 'canada': return clip('<rect x="0" y="20" width="100" height="60" fill="#fff"/><rect x="0" y="20" width="25" height="60" fill="#d52b1e"/><rect x="75" y="20" width="25" height="60" fill="#d52b1e"/><path d="M50 30 L54 40 L60 37 L58 48 L66 44 L64 52 L70 54 L60 60 L62 66 L52 64 L52 72 L48 72 L48 64 L38 66 L40 60 L30 54 L36 52 L34 44 L42 48 L40 37 L46 40 Z" fill="#d52b1e"/>');
+    case 'uk': return clip('<rect x="0" y="20" width="100" height="60" fill="#012169"/><path d="M0 20 L100 80 M100 20 L0 80" stroke="#fff" stroke-width="12"/><path d="M0 20 L100 80 M100 20 L0 80" stroke="#c8102e" stroke-width="4"/><rect x="42" y="20" width="16" height="60" fill="#fff"/><rect x="0" y="42" width="100" height="16" fill="#fff"/><rect x="45" y="20" width="10" height="60" fill="#c8102e"/><rect x="0" y="45" width="100" height="10" fill="#c8102e"/>');
+    case 'pakistan': return clip(`<rect x="0" y="20" width="25" height="60" fill="#fff"/><rect x="25" y="20" width="75" height="60" fill="#01411c"/><circle cx="62" cy="50" r="17" fill="#fff"/><circle cx="67" cy="45.5" r="15" fill="#01411c"/><path d="${starD(72, 42, 6, 2.5)}" fill="#fff" transform="rotate(20 72 42)"/>`);
+    case 'germany': return clip('<rect x="0" y="20" width="100" height="20" fill="#000"/><rect x="0" y="40" width="100" height="20" fill="#dd0000"/><rect x="0" y="60" width="100" height="20" fill="#ffce00"/>');
+    case 'france': return clip('<rect x="0" y="20" width="34" height="60" fill="#0055a4"/><rect x="33" y="20" width="34" height="60" fill="#fff"/><rect x="66" y="20" width="34" height="60" fill="#ef4135"/>');
+    case 'italy': return clip('<rect x="0" y="20" width="34" height="60" fill="#009246"/><rect x="33" y="20" width="34" height="60" fill="#fff"/><rect x="66" y="20" width="34" height="60" fill="#ce2b37"/>');
+    case 'japan': return clip('<rect x="0" y="20" width="100" height="60" fill="#fff"/><circle cx="50" cy="50" r="17" fill="#bc002d"/>');
+    case 'paw': return sh('M50 52 C66 52 80 66 78 80 C76 92 62 90 50 88 C38 90 24 92 22 80 C20 66 34 52 50 52 Z') + [[22, 42], [39, 24], [61, 24], [78, 42]].map(([x, yy]) => sh(`M${x} ${yy - 12} C${x + 9} ${yy - 12} ${x + 9} ${yy + 12} ${x} ${yy + 12} C${x - 9} ${yy + 12} ${x - 9} ${yy - 12} ${x} ${yy - 12} Z`)).join('');
+    case 'bolt': return sh('M58 4 L22 54 L46 54 L38 96 L80 40 L55 40 Z');
+    case 'crown': return sh('M10 74 L16 28 L36 50 L50 16 L64 50 L84 28 L90 74 Z') + sh('M12 80 L88 80 L88 92 L12 92 Z') + [[16, 26], [50, 14], [84, 26]].map(([x, yy]) => `<circle cx="${x}" cy="${yy}" r="5" fill="${c2}" stroke="${c3}" stroke-width="2"/>`).join('');
+    case 'wing': return sh('M8 72 C30 30 60 16 94 14 C84 24 80 30 70 34 C80 34 86 36 92 38 C80 46 72 48 62 48 C70 50 76 54 82 58 C66 64 54 64 44 62 C36 70 24 74 8 72 Z');
+    case 'flame': return sh('M50 96 C26 96 16 78 20 60 C24 44 36 38 34 18 C48 26 58 40 56 54 C62 48 64 40 62 32 C76 44 84 60 80 74 C76 88 66 96 50 96 Z') + `<path d="M50 90 C40 90 36 82 38 74 C40 66 46 64 46 56 C54 62 58 70 56 78 C60 76 62 72 62 68 C68 74 68 90 50 90 Z" fill="${c2}"/>`;
+    case 'anchor': return sh('M46 26 L54 26 L54 40 L70 40 L70 48 L54 48 L54 82 C66 80 76 72 80 60 L72 60 L84 46 L94 60 L88 60 C84 78 68 92 50 92 C32 92 16 78 12 60 L6 60 L16 46 L28 60 L20 60 C24 72 34 80 46 82 L46 48 L30 48 L30 40 L46 40 Z') + `<circle cx="50" cy="16" r="9" fill="none" stroke="${c3}" stroke-width="9"/><circle cx="50" cy="16" r="9" fill="none" stroke="${c1}" stroke-width="4"/>`;
+    default: return '';
+  }
+}
+function des(p, pl, g) {
+  const { x, y, w, h } = g;
+  let out = '';
+  if (pl.mode === 'name') out = nameSVG(p, pl.name, g);
+  else if (pl.mode === 'letters') out = lettersSVG(p, pl.letters, g);
+  else if (pl.mode === 'symbol') { const z = Math.min(w, h); out = `<g transform="translate(${R1(x - z / 2)} ${R1(y - z / 2)}) scale(${R1(z) / 100})" filter="url(#${p}-ds)">${symSVG(pl.symbol, p)}</g>`; }
+  else if (pl.mode === 'upload' && pl.upload.img) { const k = pl.upload.scale / 100, ww = w * k, hh = h * k; out = `<image href="${pl.upload.img}" x="${R1(x - ww / 2)}" y="${R1(y - hh / 2)}" width="${R1(ww)}" height="${R1(hh)}" preserveAspectRatio="xMidYMid meet" filter="url(#${p}-ds)"/>`; }
+  return g.rot && out ? `<g transform="rotate(${g.rot} ${x} ${y})">${out}</g>` : out;
+}
+function jacket(s, view, p) {
+  const c = s.c, rag = s.sleeveStyle === 'Raglan', hood = /Hood/.test(s.collar);
+  const back = view === 'back', inside = view === 'inside';
+  const sleeveD = back ? (rag ? G.slRB : G.sl) : (rag ? G.slR : G.sl);
+  const bodyD = back ? (rag ? G.bodyRB : G.bodyB) : (rag ? G.bodyRF : G.bodyF);
+  let h = '';
+  if (!back) {
+    if (hood) h += hoodFront(s, p);
+    else h += `<path d="M204 78 Q250 64 296 78 Q250 104 204 78 Z" fill="${shade(c.lining, -18)}"/>` + collarBack(s, p);
+  }
+  const sleeves = sleeve(s, p, sleeveD, false) + sleeve(s, p, mir(sleeveD), true);
+  const body = inside ? insideBody(s, p, bodyD) : fab(bodyD, c.body, s.body, p, 'b') + folds(back);
+  h += rag ? body + sleeves : sleeves + body;
+  if (!inside) h += contact(p, back) + inserts(s, p, back) + seams(s, back);
+  if (inside) h += knit([[156, 468], [208, 470]], [[160, 506], [210, 508]], s, p) + knit(MX([[156, 468], [208, 470]]), MX([[160, 506], [210, 508]]), s, p);
+  else h += knit(G.waistT, G.waistB, s, p);
+  if (!back && !inside) h += pocket(s, p, false) + pocket(s, p, true) + chestPocket(s, p) + closure(s, p);
+  if (back) h += hood ? hoodBack(s, p) : collarBackView(s, p);
+  else h += collarFront(s, p);
+  if (!inside) for (const k in PLACES) if (PLACES[k].v === view && active(s.d[k])) h += des(p, s.d[k], PLACES[k].g);
+  return h;
+}
+function jacketSVG(s, view = 'front', vb = VB, extra = '') {
+  const p = 'j' + (++uid).toString(36);
+  const ratio = extra.includes('preserveAspectRatio') ? '' : ' preserveAspectRatio="xMidYMax meet"';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}"${ratio}${extra}>${defs(p)}${jacket(s, view, p)}</svg>`;
+}
+function swatchSVG(mat, col) {
+  const p = 'w' + (++uid).toString(36), d = 'M0 0 L150 0 L150 112 L0 112 Z';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 112" preserveAspectRatio="xMidYMid slice">${defs(p)}${fab(d, col, mat, p, 'w')}<path d="M0 70 Q70 52 150 78" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="7"/><path d="M0 72 Q70 54 150 80" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3" transform="translate(0 6)"/></svg>`;
+}
+const symURL = (y) => svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112">${symSVG(y, 's' + (++uid).toString(36))}</svg>`);
+
+/* ---------- icons ---------- */
 const ic = (d, s = 22, sw = 1.6) => `<svg class="i" viewBox="0 0 24 24" style="width:${s}px;height:${s}px;stroke-width:${sw}"><path d="${d}"/></svg>`;
 const I = {
   cart: ic('M3 4h2l2.4 11h10.2l2.4-8H6.4 M9.5 20h.01 M17 20h.01'),
@@ -373,424 +967,622 @@ const I = {
   more: ic('M5 12h.01 M12 12h.01 M19 12h.01', 22, 3),
   pencil: ic('M4 20h4L19 9l-4-4L4 16v4z M14 6l4 4', 18),
   shuffle: ic('M3 7h4l10 10h4 M18 14l3 3-3 3 M3 17h4l2.5-2.5 M14.5 9.5L17 7h4 M18 4l3 3-3 3', 18),
-  cloud: ic('M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 11.1 3.5 3.5 0 0 0 7 18z', 18),
-  face: ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M9 10h.01 M15 10h.01 M8.5 14.5a5 5 0 0 0 7 0'),
-  hair: ic('M5 20c0-9 3-15 7-15s7 6 7 15 M8.5 20c0-6 1.5-10 3.5-10s3.5 4 3.5 10'),
-  makeup: ic('M9 21V11h6v10z M10 11V6l4-3v8'),
-  body: ic('M12 2.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M6 10h12 M12 10v5 M12 15l-3 6.5 M12 15l3 6.5'),
-  tee: ic('M8 4L3 7l2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z'),
-  accs: ic('M6 9l3-5h6l3 5-6 11z M6 9h12'),
-  tattoo: ic('M4 20l6-6 M10 14l7-7 3 3-7 7z M14 5l5 5'),
-  details: ic('M12 3v4 M12 17v4 M3 12h4 M17 12h4 M6 6l2.5 2.5 M15.5 15.5L18 18 M6 18l2.5-2.5 M15.5 8.5L18 6'),
+  tag: ic('M3 12V4h8l10 10-8 8z M7.5 7.5h.01', 18),
+  collar: ic('M7 4l5 4 5-4 M7 4L4 9l4 2.5 M17 4l3 5-4 2.5 M12 8v12'),
+  pocket: ic('M5 5h14v9a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z M5 9.5h14'),
+  knit: ic('M3 8c3-3 6 3 9 0s6-3 9 0 M3 13c3-3 6 3 9 0s6-3 9 0 M3 18c3-3 6 3 9 0s6-3 9 0'),
+  cuff: ic('M8 3L6 15h12L16 3 M6 15v5h12v-5 M6 17.5h12'),
+  zip: ic('M12 3v18 M10 6h4 M10 9h4 M10 12h4 M10 15h4 M9 18h6'),
+  lining: ic('M6 4h12v16H6z M6 4l12 16 M18 4L6 20'),
+  shoulder: ic('M3 15l6-9h6l6 9 M8.5 7.5L11 12 M15.5 7.5L13 12'),
+  sleeve: ic('M10 3L4 7l2 14h4l1-12 M5.4 15h4.6 M14 4h6 M14 8h6'),
   grid: ic('M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z', 24),
-  teeC: ic('M8 4L3 7l2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z', 24),
-  bolt: ic('M13 3L5 14h6l-1 7 8-11h-6z', 24),
-  moon: ic('M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z', 24),
-  tie: ic('M10 3h4l-1 3 2 10-3 3-3-3 2-10z', 24),
-  dress: ic('M9 3h6l-1 5 4 13H6l4-13z', 24),
-  hoodie: ic('M8 4a4 4 0 0 0 8 0l4 3v13H4V7z M10 12h4', 24),
+  wool: ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M5 9c4 0 9 3 12 9 M8 4.5c3 2 6 7 6 15 M3.5 13c4-1 9 1 12 6', 24),
+  leather: ic('M6 4c2 1 4 1 6 0s4-1 6 0c-1 3 1 5 3 6-2 1-3 3-2 6-2-1-4 0-5 3-1-2-3-2-4-2s-3 0-4 2c-1-3-3-4-5-3 1-3 0-5-2-6 2-1 4-3 3-6z', 24),
+  cotton: ic('M12 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M7.5 10a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M16.5 10a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M12 14.5v6', 24),
+  synth: ic('M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z', 24),
   undo: ic('M9 14L4 9l5-5 M4 9h10a6 6 0 0 1 0 12h-3'),
   redo: ic('M15 14l5-5-5-5 M20 9H10a6 6 0 0 0 0 12h3'),
-  pose: ic('M4 8V4h4 M16 4h4v4 M20 16v4h-4 M8 20H4v-4 M12 8a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z M9.5 16c0-2 1-3 2.5-3s2.5 1 2.5 3'),
+  view: ic('M12 4c4.4 0 7 3.6 7 8s-2.6 8-7 8-7-3.6-7-8 2.6-8 7-8z M12 4c-2 2-3 5-3 8s1 6 3 8 M5 12h14'),
+  zoom: ic('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4 M11 8v6 M8 11h6'),
   reset: ic('M4 12a8 8 0 1 0 2.3-5.7 M4 4v4h4'),
   rand: ic('M20 12a8 8 0 0 1-14 5.3 M4 12a8 8 0 0 1 14-5.3 M18 3v4h-4 M6 21v-4h4'),
   check: ic('M5 12l5 5L20 7', 18),
   chev: ic('M6 9l6 6 6-6', 18),
 };
 
-/* dom */
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
-const stage = $('#stage'), modelWrap = $('#modelWrap'), modelInner = $('#modelInner'), figs = $('#figs');
-const scan = $('#scan'), hot = $('#hotspots'), grid = $('#grid'), acc = $('#acc');
-const bgEl = $('#bg'), gradeEl = $('#grade'), tintEl = $('#tint');
-const nameEl = $('#pName');
-
+/* ---------- dom + stage ---------- */
+const stage = $('#stage'), modelWrap = $('#modelWrap'), figs = $('#figs'), scan = $('#scan'), hot = $('#hotspots');
+const bgEl = $('#bg'), gradeEl = $('#grade'), tintEl = $('#tint'), nameEl = $('#pName');
+const V = { mat: $('#v-mat'), style: $('#v-style'), colors: $('#v-colors'), designs: $('#v-designs'), size: $('#v-size') };
 function fit() { stage.style.setProperty('--s', Math.min(innerWidth / 1600, innerHeight / 900)); }
 fit();
 addEventListener('resize', () => { fit(); posInd(); });
-
 addEventListener('pointermove', (e) => {
-  const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-  const r = document.documentElement.style;
+  const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5, r = document.documentElement.style;
   r.setProperty('--bx', (-x * 22) + 'px');
   r.setProperty('--by', (-y * 12) + 'px');
   r.setProperty('--mx', (x * 10) + 'px');
 });
-
 bgEl.style.backgroundImage = `url("${H(BG, 2400)}")`;
 
-/* state */
-const DEF = { look: 0, grade: 0, real: 75, height: 168, build: 50 };
-let S = { ...DEF };
-let HIST = [{ ...DEF }], hi = 0;
-let framing = 'full';
-const favs = new Set(), cart = new Set();
-const lib = [];
-let idk = 0;
-let tab = 'STYLE', styleView = 'outfits', sideItem = 'Outfits';
-let cat = 'all', openRow = null, thumbStart = 0;
-
-/* toast */
 const toastEl = $('#toast');
 $('#toastIc').innerHTML = I.check;
 let toastT;
-function toast(m) {
+function toast(m, ms = 2200) {
   $('#toastMsg').textContent = m;
   toastEl.classList.remove('show');
   void toastEl.offsetWidth;
   toastEl.classList.add('show');
   clearTimeout(toastT);
-  toastT = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  toastT = setTimeout(() => toastEl.classList.remove('show'), ms);
 }
-
-/* ranges */
 function setP(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); }
 function setRange(el, v) { el.value = v; setP(el); }
 document.addEventListener('input', (e) => { if (e.target.type === 'range') setP(e.target); });
-const sliderHTML = (id, label, min, max, val, suf = '') =>
-  `<div class="sl"><div class="sll"><span>${label}</span><b id="${id}V">${val}${suf}</b></div><input type="range" id="${id}" min="${min}" max="${max}" value="${val}"></div>`;
-function initRanges(root) { root.querySelectorAll('input[type=range]').forEach(setP); }
+const initRanges = (root) => root.querySelectorAll('input[type=range]').forEach(setP);
 
-/* icons + badges */
-$('#icons').innerHTML = [['cart', I.cart], ['heart', I.heart], ['bag', I.bag], ['more', I.more]]
-  .map(([id, svg]) => `<button class="ib glass" id="b-${id}" aria-label="${id}">${svg}${id !== 'more' ? `<span class="badge" id="n-${id}">0</span>` : ''}</button>`).join('');
-function setBadge(id, n) {
+$('#icons').innerHTML = [['cart', I.cart, 'Cart'], ['heart', I.heart, 'Favourite this design'], ['bag', I.bag, 'Library'], ['more', I.more, 'More']]
+  .map(([id, svg, l]) => `<button class="ib glass" id="b-${id}" aria-label="${l}" title="${l}">${svg}${id !== 'more' ? `<span class="badge" id="n-${id}">0</span>` : ''}</button>`).join('');
+function setBadge(id, n, bump = true) {
   const b = $('#n-' + id);
   b.textContent = n;
   b.classList.toggle('has', n > 0);
   b.classList.remove('bump');
   void b.offsetWidth;
-  if (n > 0) b.classList.add('bump');
-}
-$('#b-more').onclick = (e) => { e.stopPropagation(); $('#more').classList.toggle('open'); };
-$$('#more button').forEach((b) => { b.onclick = () => { $('#more').classList.remove('open'); toast(b.dataset.m); }; });
-/* tabs */
-const TABS = ['DNA', 'BODY', 'STYLE', 'PERSONALITY', 'STORY'];
-$('#tabs').insertAdjacentHTML('beforeend', TABS.map((t) => `<button data-t="${t}">${t}</button>`).join(''));
-$$('#tabs button').forEach((b) => { b.onclick = () => setTab(b.dataset.t); });
-function moveTabInd() {
-  const b = $(`#tabs button[data-t="${tab}"]`), ind = $('#tabInd');
-  ind.style.left = b.offsetLeft + 'px';
-  ind.style.width = b.offsetWidth + 'px';
-}
-function showView(v) {
-  $$('.view').forEach((el) => el.classList.toggle('on', el.id === 'v-' + v));
-  dnaOn = v === 'dna';
-}
-function setTab(t) {
-  tab = t;
-  $$('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
-  moveTabInd();
-  document.body.classList.toggle('notstyle', t !== 'STYLE');
-  const v = { DNA: 'dna', BODY: 'body', STYLE: styleView, PERSONALITY: 'pers', STORY: 'story' }[t];
-  showView(v);
-  if (t === 'STORY') typeStory(traits);
+  if (n > 0 && bump) b.classList.add('bump');
 }
 
-/* side */
-const SIDE = [['Face', I.face], ['Hair', I.hair], ['Makeup', I.makeup], ['Body', I.body], ['Outfits', I.tee], ['Accessories', I.accs], ['Tattoos', I.tattoo], ['Details', I.details]];
-$('#side').insertAdjacentHTML('beforeend', SIDE.map(([n, svg]) => `<button class="sb" data-s="${n}">${svg}${n}</button>`).join(''));
-$$('#side .sb').forEach((b) => { b.onclick = () => setSide(b.dataset.s); });
-function moveSideInd() {
-  const b = $(`#side .sb[data-s="${sideItem}"]`);
-  $('#sideInd').style.top = b.offsetTop + 'px';
+/* render jacket on stage */
+let tok = 0;
+function restartScan() { scan.classList.remove('go'); void scan.offsetWidth; scan.classList.add('go'); }
+function showJacket(anim = true) {
+  ++tok;
+  const f = document.createElement('div');
+  f.className = 'fig' + (anim ? ' in' : '');
+  f.innerHTML = jacketSVG(S, camView);
+  figs.appendChild(f);
+  const dropOlder = () => { let q = f.previousElementSibling; while (q) { const prev = q.previousElementSibling; q.remove(); q = prev; } };
+  if (anim) { restartScan(); f.addEventListener('animationend', () => { dropOlder(); f.classList.remove('in'); }, { once: true }); }
+  else dropOlder();
+  renderHot();
 }
-function setSide(n) {
-  sideItem = n;
-  $$('#side .sb').forEach((b) => b.classList.toggle('on', b.dataset.s === n));
-  moveSideInd();
-  if (n === 'Outfits') styleView = 'outfits';
-  else if (n === 'Body') styleView = 'body';
-  else { styleView = 'tune'; renderTune(n); }
-  if (tab === 'STYLE') showView(styleView);
+function toWrap(x, y) {
+  const [vx, vy, vw, vh] = VB;
+  const boxW = 560, boxH = 650, k = Math.min(boxW / vw, boxH / vh);
+  const px = (boxW - vw * k) / 2 + (x - vx) * k;
+  const py = (boxH - vh * k) + (y - vy) * k;
+  return [R1(px / boxW * 100), R1(py / boxH * 100)];
 }
-function posInd() { moveTabInd(); moveSideInd(); }
-
-/* profile */
-$('#pEdit').innerHTML = I.pencil;
-$('#pShuf').innerHTML = I.shuffle;
-$('#pCloud').innerHTML = I.cloud;
-function face(el, i, size) {
-  const k = size / 360;
-  el.style.backgroundImage = `url("${IMGS[i].src}")`;
-  el.style.backgroundSize = `${1360 * k}px ${2048 * k}px`;
-  el.style.backgroundPosition = `${-500 * k}px ${-46 * k}px`;
-}
-function startEdit() {
-  nameEl.contentEditable = 'true';
-  nameEl.classList.add('editing');
-  nameEl.focus();
-  const r = document.createRange();
-  r.selectNodeContents(nameEl);
-  const s = getSelection();
-  s.removeAllRanges();
-  s.addRange(r);
-}
-function endEdit() {
-  nameEl.contentEditable = 'false';
-  nameEl.classList.remove('editing');
-  getSelection().removeAllRanges();
-  toast('Name updated');
-}
-$('#pEdit').onclick = () => (nameEl.isContentEditable ? endEdit() : startEdit());
-let shufRot = 0, scrT;
-const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-function shuffleId() {
-  idk = (idk + 1) % IDS.length;
-  shufRot += 180;
-  $('#pShuf').style.transform = `rotate(${shufRot}deg)`;
-  const [nm, age, city, temp] = IDS[idk];
-  let f = 0;
-  clearInterval(scrT);
-  scrT = setInterval(() => {
-    f++;
-    if (f >= 14) { clearInterval(scrT); nameEl.textContent = nm; return; }
-    nameEl.textContent = nm.split('').map((c) => (c === ' ' || c === '-' ? c : LETTERS[Math.random() * LETTERS.length | 0])).join('');
-  }, 40);
-  $('#pAge').textContent = age;
-  $('#pCity').textContent = city;
-  $('#pTemp').textContent = temp + '°C';
-  $('#dSeed').textContent = `VL-0${400 + idk * 37}-KR`;
-  $('#dAge').textContent = age;
-}
-$('#pShuf').onclick = shuffleId;
-
-/* outfits: chips, grid, accordion, hotspots */
-const CATS = [['all', 'All', I.grid], ['everyday', 'Everyday', I.teeC], ['athletic', 'Athletic', I.bolt], ['sleep', 'Sleep', I.moon], ['formal', 'Formal', I.tie], ['party', 'Party', I.dress], ['street', 'Street', I.hoodie]];
-$('#cats').innerHTML = CATS.map(([id, n, svg]) => `<button class="cat${id === 'all' ? ' on' : ''}" data-c="${id}"><span class="t">${svg}</span>${n}</button>`).join('');
-$$('#cats .cat').forEach((b) => { b.onclick = () => setCat(b.dataset.c); });
-
-grid.innerHTML = LOOKS.map((l, i) =>
-  `<button class="card" data-i="${i}"><span class="im" style="background-image:url('${H(l.f, 360)}')"></span><span class="fv">${I.heart}</span><span class="nm">${l.n}</span></button>`).join('');
-const cards = $$('#grid .card');
-cards.forEach((c) => {
-  c.onclick = () => pickLook(+c.dataset.i);
-  c.ondblclick = () => toggleFav(+c.dataset.i);
-});
-
-function setCat(c) {
-  cat = c;
-  $$('#cats .cat').forEach((b) => b.classList.toggle('on', b.dataset.c === c));
-  let vis = 0;
-  cards.forEach((el) => {
-    const m = c === 'all' || LOOKS[+el.dataset.i].cat === c;
-    clearTimeout(el._t);
-    if (m) {
-      el.style.display = '';
-      el.classList.remove('out');
-      el.animate([{ opacity: 0, transform: 'translateY(14px) scale(.96)' }, { opacity: 1, transform: 'none' }],
-        { duration: 500, delay: vis * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-      vis++;
-    } else {
-      el.classList.add('out');
-      el._t = setTimeout(() => { el.style.display = 'none'; }, 300);
-    }
-  });
-  $('#lookCount').textContent = `${vis} look${vis === 1 ? '' : 's'}`;
-}
-
-function toggleFav(i) {
-  if (favs.has(i)) favs.delete(i); else favs.add(i);
-  setBadge('heart', favs.size);
-  updFavs();
-}
-function updFavs() {
-  cards.forEach((c) => c.classList.toggle('fav', favs.has(+c.dataset.i)));
-  $('#b-heart').classList.toggle('fav', favs.has(S.look));
-}
-
-function renderAcc() {
-  const l = LOOKS[S.look];
-  acc.innerHTML = GROUPS.map(([k, t]) => {
-    const items = l.g[k] || [];
-    const body = items.length
-      ? items.map((p, j) => {
-        const key = `${S.look}-${k}-${j}`;
-        const inC = cart.has(key);
-        return `<div class="it"><span class="pn">${p.n}</span><span class="pc">${p.c}</span><span class="pr">$${p.p}</span><button class="add${inC ? ' in' : ''}" data-key="${key}">${inC ? '✓' : '+'}</button></div>`;
-      }).join('')
-      : '<div class="empty">Nothing in this look</div>';
-    return `<div class="row${openRow === k ? ' open' : ''}" data-k="${k}"><button class="rh"><span>${t}<span class="cnt">· ${items.length}</span></span>${I.chev}</button><div class="rbody"><div>${body}</div></div></div>`;
-  }).join('');
-}
-acc.addEventListener('click', (e) => {
-  const add = e.target.closest('.add');
-  if (add) {
-    const key = add.dataset.key;
-    if (cart.has(key)) { cart.delete(key); add.classList.remove('in'); add.textContent = '+'; }
-    else { cart.add(key); add.classList.add('in'); add.textContent = '✓'; toast('Added to cart'); }
-    setBadge('cart', cart.size);
-    return;
-  }
-  const rh = e.target.closest('.rh');
-  if (rh) {
-    const k = rh.parentElement.dataset.k;
-    openRow = openRow === k ? null : k;
-    $$('#acc .row').forEach((r) => r.classList.toggle('open', r.dataset.k === openRow));
-  }
-});
-
 function renderHot() {
-  const l = LOOKS[S.look];
-  hot.innerHTML = Object.entries(HOT).filter(([k]) => (l.g[k] || []).length).map(([k, [x, y]]) => {
-    const p = l.g[k][0];
-    return `<button class="hs" data-k="${k}" style="left:${x}%;top:${y}%"><span class="tip"><b>${p.n}</b> · ${p.c} · $${p.p}</span></button>`;
+  if (camView === 'inside') { hot.innerHTML = ''; return; }
+  hot.innerHTML = Object.entries(PLACES).filter(([, P]) => P.v === camView).map(([k, P]) => {
+    const pl = S.d[k], on = active(pl), [lx, ly] = toWrap(P.g.x, P.g.y + (on ? 0 : 0));
+    return `<button class="hs${on ? ' on' : ''}${P.g.x > 250 ? ' l' : ''}" data-pl="${k}" style="left:${lx}%;top:${ly}%" aria-label="${P.n}"><span class="tip"><b>${P.n}</b> · ${on ? esc(describe(pl)) + ' · ' + money(P.p) : 'Add a design · +' + money(P.p)}</span></button>`;
   }).join('');
 }
 hot.addEventListener('click', (e) => {
   const h = e.target.closest('.hs');
   if (!h) return;
-  if (tab !== 'STYLE') setTab('STYLE');
-  if (styleView !== 'outfits') setSide('Outfits');
-  openRow = h.dataset.k;
-  $$('#acc .row').forEach((r) => r.classList.toggle('open', r.dataset.k === openRow));
+  selPlace = h.dataset.pl;
+  setTab('DESIGNS');
 });
 
-/* look swap */
-let tok = 0;
-function restartScan() {
-  scan.classList.remove('go');
-  void scan.offsetWidth;
-  scan.classList.add('go');
+/* minis: avatar, filter thumbs, library */
+let miniT;
+function updMinis() {
+  clearTimeout(miniT);
+  miniT = setTimeout(() => {
+    $('#ava').style.backgroundImage = `url("${svgURL(jacketSVG(S, 'front'))}")`;
+    renderThumbs();
+  }, 140);
 }
-function rescan() { restartScan(); }
-async function showLook(i, anim = true) {
-  cards.forEach((c) => c.classList.toggle('on', +c.dataset.i === i));
-  const my = ++tok;
-  if (anim) {
-    try { await IMGS[i].decode(); } catch (e) { /* show anyway */ }
-    if (my !== tok) return;
-  }
-  const f = document.createElement('div');
-  f.className = 'fig' + (anim ? ' in' : '');
-  f.style.backgroundImage = `url("${IMGS[i].src}")`;
-  figs.appendChild(f);
-  const dropOlder = () => {
-    let p = f.previousElementSibling;
-    while (p) { const prev = p.previousElementSibling; p.remove(); p = prev; }
-  };
-  if (anim) {
-    restartScan();
-    f.addEventListener('animationend', () => { dropOlder(); f.classList.remove('in'); }, { once: true });
-  } else {
-    dropOlder();
-  }
-  renderAcc();
-  renderHot();
-  updFavs();
-  updFaces();
-}
-function updFaces() {
-  face($('#ava'), S.look, 98);
-  renderThumbs();
+function refreshMeta() {
+  const pr = price();
+  $('#pMat').textContent = S.body === S.sleeves ? SHORT[S.body] : `${SHORT[S.body]} · ${SHORT[S.sleeves]}`;
+  $('#pSize').textContent = S.size ? (S.size === 'Custom' ? 'Custom fit' : 'Size ' + S.size) : 'No size yet';
+  $('#pPrice').textContent = money(pr.total);
+  $('#pTip').textContent = `Materials ${money(pr.sum('mat'))} · Style ${money(pr.sum('style'))} · Designs ${money(pr.sum('des'))} · Size ${money(pr.sum('size'))}`;
+  if (nameEl.textContent !== S.name && !nameEl.isContentEditable) nameEl.textContent = S.name;
+  $('#b-heart').classList.toggle('fav', FAVS.includes(dKey()));
+  const acc = $('#acc');
+  if (acc) acc.innerHTML = accHTML();
+  const cb = $('#addCart');
+  if (cb) cb.textContent = `Add to cart · ${money(pr.total)}`;
+  const tt = $('#sizeTot');
+  if (tt) tt.textContent = money(pr.total);
 }
 
-/* history */
+/* ---------- history + change pipeline ---------- */
 const undoBtn = $('#undo'), redoBtn = $('#redo');
 undoBtn.innerHTML = I.undo + 'Undo';
 redoBtn.innerHTML = I.redo + 'Redo';
 $('#reset').innerHTML = I.reset + 'Reset';
-function updUndo() {
-  undoBtn.disabled = hi <= 0;
-  redoBtn.disabled = hi >= HIST.length - 1;
-}
+function updUndo() { undoBtn.disabled = hi <= 0; redoBtn.disabled = hi >= HIST.length - 1; }
 function commit() {
   HIST = HIST.slice(0, hi + 1);
-  HIST.push({ ...S });
+  HIST.push(clone(S));
+  if (HIST.length > 80) HIST.shift();
   hi = HIST.length - 1;
   updUndo();
+  persist();
 }
-function applyAll(prevLook) {
-  if (S.look !== prevLook) showLook(S.look);
-  else cards.forEach((c) => c.classList.toggle('on', +c.dataset.i === S.look));
-  applyGrade();
-  applyReal();
-  applyBody();
+function refresh() { refreshMeta(); renderView(); updMinis(); }
+function change(fn, { anim = true, quiet = false } = {}) {
+  const before = JSON.stringify(S);
+  fn(S);
+  const notes = fix(S);
+  if (JSON.stringify(S) === before) return false;
+  showJacket(anim);
+  commit();
+  refresh();
+  if (notes.length && !quiet) toast(notes[0], 3200);
+  return true;
+}
+let liveT;
+function live(fn) {
+  fn(S);
+  fix(S);
+  showJacket(false);
+  refreshMeta();
+  updMinis();
+  clearTimeout(liveT);
+  liveT = setTimeout(commit, 600);
 }
 function applySnap(s) {
-  const prev = S.look;
-  S = { ...s };
-  applyAll(prev);
+  S = clone(s);
+  showJacket(true);
+  applyGrade();
+  applyReal();
+  refresh();
   updUndo();
+  persist();
 }
 function undo() { if (hi > 0) { hi--; applySnap(HIST[hi]); } }
 function redo() { if (hi < HIST.length - 1) { hi++; applySnap(HIST[hi]); } }
 undoBtn.onclick = undo;
 redoBtn.onclick = redo;
 
-function pickLook(i) {
-  if (i === S.look) return;
-  S.look = i;
-  showLook(i);
-  commit();
+/* ---------- persistence ---------- */
+let persT;
+function persist() {
+  clearTimeout(persT);
+  persT = setTimeout(() => {
+    try { localStorage.setItem(STORE, JSON.stringify({ S, lib: LIB, favs: FAVS, cart: CART })); }
+    catch (e) { toast('Browser storage is full — remove some saved designs'); }
+  }, 300);
+}
+const dKey = (s = S) => JSON.stringify({ ...s, name: '', grade: 0, detail: 0, note: '' });
+function load() {
+  try {
+    const j = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (j) {
+      if (j.S) S = merge(j.S);
+      LIB = (j.lib || []).map(merge);
+      FAVS = Array.isArray(j.favs) ? j.favs : [];
+      CART = Array.isArray(j.cart) ? j.cart : [];
+    }
+  } catch (e) { /* corrupt storage: start fresh */ }
+  const m = location.hash.match(/#d=([^&]+)/);
+  if (m) {
+    try { S = merge(JSON.parse(decodeURIComponent(escape(atob(m[1]))))); setTimeout(() => toast('Shared design loaded'), 600); }
+    catch (e) { setTimeout(() => toast('That share link is broken'), 600); }
+  }
 }
 
-/* framing */
-const FRL = { full: 'Full', mid: 'Mid', portrait: 'Portrait' };
-const FR = ['full', 'mid', 'portrait'];
-function setFraming(f) {
-  framing = f;
-  modelWrap.className = f;
-  $('#pose').innerHTML = I.pose + FRL[f];
-  $$('[data-frame]').forEach((b) => b.classList.toggle('on', b.dataset.frame === f));
+/* ---------- tabs + side ---------- */
+const TABS = ['MATERIALS', 'STYLE', 'COLORS', 'DESIGNS', 'SIZE'];
+const TABVIEW = { MATERIALS: 'mat', STYLE: 'style', COLORS: 'colors', DESIGNS: 'designs', SIZE: 'size' };
+$('#tabs').insertAdjacentHTML('beforeend', TABS.map((t) => `<button data-t="${t}">${t}</button>`).join(''));
+$$('#tabs button').forEach((b) => { b.onclick = () => setTab(b.dataset.t); });
+function moveTabInd() { const b = $(`#tabs button[data-t="${tab}"]`), ind = $('#tabInd'); ind.style.left = b.offsetLeft + 'px'; ind.style.width = b.offsetWidth + 'px'; }
+function renderView() {
+  const v = TABVIEW[tab], el = V[v], st = el.scrollTop;
+  ({ mat: renderMat, style: renderStyle, colors: renderColors, designs: renderDesigns, size: renderSize })[v]();
+  el.scrollTop = st;
+  initRanges(el);
 }
-$('#pose').onclick = () => setFraming(FR[(FR.indexOf(framing) + 1) % 3]);
+function setTab(t) {
+  const changed = t !== tab;
+  tab = t;
+  $$('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+  moveTabInd();
+  if (changed) V[TABVIEW[t]].scrollTop = 0;
+  renderView();
+  $$('.view').forEach((el) => el.classList.toggle('on', el.id === 'v-' + TABVIEW[t]));
+  if (t === 'DESIGNS') { const want = PLACES[selPlace].v; if (camView !== want) setView(want); }
+  else if (t === 'STYLE' && STYLE[sideItem].view && camView !== STYLE[sideItem].view) setView(STYLE[sideItem].view);
+}
+const STYLE = {
+  Collar: { icon: I.collar, view: 'front', groups: [{ k: 'collar', label: 'Collar style', opts: Object.keys(PR.collar), price: (o) => PR.collar[o] }] },
+  Pockets: { icon: I.pocket, view: 'front', groups: [{ k: 'pockets', label: 'Pockets style', opts: Object.keys(PR.pockets), price: (o) => PR.pockets[o] }, { k: 'chestPocket', label: 'Add chest pocket', bool: 1, price: () => PR.chestPocket }, { k: 'pocketPiping', label: 'Add pockets piping', bool: 1, price: () => PR.piping }] },
+  Knit: { icon: I.knit, view: 'front', note: 'Applies to the knit collar, cuffs and waistband.', groups: [{ k: 'knit', label: 'Knit style', opts: KNITS, price: () => 0 }] },
+  Cuffs: { icon: I.cuff, view: 'front', groups: [{ k: 'cuff', label: 'Cuff style', opts: Object.keys(PR.cuff), price: (o) => PR.cuff[o] }] },
+  Closure: { icon: I.zip, view: 'front', groups: [{ k: 'closure', label: 'Front closure', opts: Object.keys(PR.closure), price: (o) => PR.closure[o] }, { k: 'flap', label: 'Add flap (zip + buttons)', bool: 1, price: () => PR.flap, off: (s) => s.body === 'Polyester Satin' && 'Not available on a Polyester Satin body' }] },
+  Lining: { icon: I.lining, view: 'inside', groups: [{ k: 'lining', label: 'Inside lining', opts: Object.keys(PR.lining), price: (o) => PR.lining[o] }, { k: 'zipout', label: 'Add ½ zip-out lining', bool: 1, price: () => PR.zipout }] },
+  Shoulders: { icon: I.shoulder, view: 'front', groups: [{ k: 'inserts', label: 'Shoulder inserts', opts: Object.keys(PR.inserts), price: (o) => PR.inserts[o] }, { k: 'shoulderPiping', label: 'Add shoulder piping', bool: 1, price: () => PR.shoulderPiping }] },
+  Sleeves: { icon: I.sleeve, view: 'front', groups: [{ k: 'sleeveStyle', label: 'Sleeves style', opts: ['Set-In', 'Raglan'], price: (o) => sleeveCost(S, S.sleeves, o) - sleeveCost(S, S.sleeves, 'Set-In') }, { k: 'sleeveStripe', label: 'Add sleeves stripe', bool: 1, price: () => PR.sleeveStripe }] },
+};
+const BOOLS = new Set(['flap', 'zipout', 'chestPocket', 'pocketPiping', 'shoulderPiping', 'sleeveStripe']);
+$('#side').insertAdjacentHTML('beforeend', Object.entries(STYLE).map(([n, d]) => `<button class="sb" data-s="${n}">${d.icon}${n}</button>`).join(''));
+$$('#side .sb').forEach((b) => {
+  b.onclick = () => {
+    setSide(b.dataset.s);
+    if (tab !== 'STYLE') setTab('STYLE');
+  };
+});
+function moveSideInd() { const b = $(`#side .sb[data-s="${sideItem}"]`); $('#sideInd').style.top = b.offsetTop + 'px'; }
+function setSide(n) {
+  sideItem = n;
+  $$('#side .sb').forEach((b) => b.classList.toggle('on', b.dataset.s === n));
+  moveSideInd();
+  if (tab === 'STYLE') { V.style.scrollTop = 0; renderView(); }
+  const want = STYLE[n].view;
+  if (want && camView !== want) setView(want);
+}
+function posInd() { moveTabInd(); moveSideInd(); }
 
+/* ---------- views ---------- */
+const opt = (k, v, label, on, pr, extra = '') => `<button class="opt${on ? ' on' : ''}" data-k="${k}" data-v="${esc(v)}"${extra}>${label}${pr ? `<i>+${money(pr)}</i>` : ''}</button>`;
+const MCATS = [['all', 'All', I.grid], ['wool', 'Wool', I.wool], ['leather', 'Leather', I.leather], ['cotton', 'Cotton', I.cotton], ['synthetic', 'Synthetic', I.synth]];
+function renderMat() {
+  const list = Object.keys(MAT).filter((m) => matCat === 'all' || MAT[m].cat === matCat);
+  let h = `<h3>Body material<small>${list.length} of 9 · body price</small></h3>`;
+  h += `<div class="cats">${MCATS.map(([id, n, svg]) => `<button class="cat${id === matCat ? ' on' : ''}" data-mc="${id}"><span class="t">${svg}</span>${n}</button>`).join('')}</div>`;
+  h += `<div class="grid">${list.map((m) => `<button class="card${S.body === m ? ' on' : ''}" data-mat="${m}" title="${m}"><span class="im" style="background-image:url('${svgURL(swatchSVG(m, nearest(S.c.body, MAT[m].colors)))}')"></span><span class="nm">${SHORT[m]}<i>${money(MAT[m].body)}</i></span></button>`).join('')}</div>`;
+  const sl = SLEEVES_FOR(S.body);
+  h += `<div class="lbl">Sleeves material<b>${sl.length > 1 ? 'Melton Wool bodies can mix' : 'Matches the body'}</b></div>`;
+  h += `<div class="opts">${sl.map((m) => opt('sleeves', m, m, S.sleeves === m) .replace('</button>', `<i>${money(sleeveCost(S, m))}</i></button>`)).join('')}</div>`;
+  h += `<div class="lbl">Sleeves style</div><div class="opts">${['Set-In', 'Raglan'].map((o) => opt('sleeveStyle', o, o, S.sleeveStyle === o).replace('</button>', `<i>${money(sleeveCost(S, S.sleeves, o))}</i></button>`)).join('')}</div>`;
+  h += `<div class="acc" id="acc">${accHTML()}</div>`;
+  V.mat.innerHTML = h;
+}
+function accHTML() {
+  const pr = price();
+  const G2 = [['mat', 'Materials'], ['style', 'Style'], ['des', 'Designs'], ['size', 'Size']];
+  return G2.map(([g, t]) => {
+    const it = pr.items.filter((i) => i.g === g);
+    const body = it.length ? it.map((i) => `<div class="it"><span class="pc">${esc(i.label)}</span><span class="pr">${i.amt ? money(i.amt) : 'Included'}</span></div>`).join('') : `<div class="empty">${g === 'des' ? 'No designs yet — add one in Designs' : 'Pick a size in the Size tab'}</div>`;
+    return `<div class="row${accOpen === g ? ' open' : ''}" data-row="${g}"><button class="rh"><span>${t}<span class="cnt">· ${money(pr.sum(g))}</span></span>${I.chev}</button><div class="rbody"><div>${body}</div></div></div>`;
+  }).join('') + `<div class="tot"><span>Total</span><b>${money(pr.total)}</b></div>`;
+}
+function renderStyle() {
+  const d = STYLE[sideItem];
+  let h = `<h3>${sideItem}<small>changes re-render the jacket</small></h3>`;
+  if (d.note) h += `<p class="note" style="margin-top:-6px">${d.note}</p>`;
+  for (const g of d.groups) {
+    const off = g.off && g.off(S);
+    if (g.bool) {
+      h += `<div class="lbl">${g.label}${g.price() ? `<b>+${money(g.price())}</b>` : ''}</div>`;
+      h += off ? `<p class="note">${off}</p>` : `<div class="opts">${opt(g.k, '0', 'No', !S[g.k])}${opt(g.k, '1', 'Yes', S[g.k])}</div>`;
+    } else {
+      h += `<div class="lbl">${g.label}</div><div class="opts">${g.opts.map((o) => opt(g.k, o, o, S[g.k] === o, g.price(o))).join('')}</div>`;
+    }
+  }
+  const pr = price();
+  h += `<div class="tot" style="margin-top:auto"><span>Jacket total</span><b>${money(pr.total)}</b></div>`;
+  V.style.innerHTML = h;
+}
+function renderColors() {
+  const fields = FIELDS.filter((f) => !f[3] || f[3](S));
+  if (!fields.some((f) => f[0] === colOpen)) colOpen = fields[0][0];
+  let h = `<h3>Colors<small>${fields.length} parts · per-material palettes</small></h3>`;
+  h += `<div class="lbl" style="margin-top:0">Team presets</div><div class="opts">${PRESETS.map(([n, P], i) => `<button class="opt" data-preset="${i}"><span class="dot" style="background:${P.body};box-shadow:none;border:1px solid #fff"></span><span class="dot" style="background:${P.sleeves};box-shadow:none;border:1px solid #fff;margin-left:-4px"></span>${n}</button>`).join('')}</div>`;
+  h += `<div class="acc" style="margin-top:14px;padding-top:0">${fields.map(([k, label, list]) => {
+    const L = list(S), cur = S.c[k];
+    return `<div class="row${colOpen === k ? ' open' : ''}" data-crow="${k}"><button class="rh"><span><span class="cdot" style="background:${cur}"></span>${label}</span><span class="cname">${CN[cur]}</span>${I.chev}</button><div class="rbody"><div><div class="sws wrap">${L.map((c) => `<button class="sw${c === cur ? ' on' : ''}" data-ck="${k}" data-hex="${c}" title="${CN[c]}" style="background:${c}"></button>`).join('')}</div></div></div></div>`;
+  }).join('')}</div>`;
+  V.colors.innerHTML = h;
+}
+const swRow = (path, cur, list = ALL) => `<div class="sws wrap">${list.map((c) => `<button class="sw${c === cur ? ' on' : ''}" data-dk="${path}" data-hex="${c}" title="${CN[c]}" style="background:${c}"></button>`).join('')}</div>`;
+const dopt = (path, v, label, on, extra = '') => `<button class="opt${on ? ' on' : ''}" data-dk="${path}" data-v="${esc(v)}"${extra}>${label}</button>`;
+function renderDesigns() {
+  const P = PLACES[selPlace], pl = S.d[selPlace], n = Object.keys(PLACES).filter((k) => active(S.d[k])).length;
+  let h = `<h3>Designs<small>${n} of 10 placements used</small></h3>`;
+  const chip = (k) => `<button class="opt${k === selPlace ? ' on' : ''}" data-pl="${k}">${active(S.d[k]) ? '<span class="dot"></span>' : ''}${PLACES[k].n}<i>${money(PLACES[k].p)}</i></button>`;
+  h += `<div class="lbl" style="margin-top:0">Front &amp; sleeves</div><div class="opts">${Object.keys(PLACES).filter((k) => PLACES[k].v === 'front').map(chip).join('')}</div>`;
+  h += `<div class="lbl">Back</div><div class="opts">${Object.keys(PLACES).filter((k) => PLACES[k].v === 'back').map(chip).join('')}</div>`;
+  h += `<div class="hdr"><div class="lbl">${P.n} · ${active(pl) ? 'adds ' + money(P.p) : 'not used'}</div>${pl.mode ? '<button class="ob sm ghost" data-rm="1">Remove</button>' : ''}</div>`;
+  h += `<div class="opts">${P.modes.map((m) => `<button class="opt${pl.mode === m ? ' on' : ''}" data-mode="${m}">${MODES[m]}</button>`).join('')}</div>`;
+  const base = selPlace;
+  if (pl.mode === 'name') {
+    const x = pl.name;
+    h += `<input class="inp" data-din="${base}.name.text" maxlength="${Math.max(P.max, 14)}" placeholder="Type a name" value="${esc(x.text)}">`;
+    h += `<div class="sl"><div class="sll"><span>Letter size</span><b>${x.scale || 100}%</b></div><input type="range" data-lsize="${base}.name" min="40" max="170" value="${x.scale || 100}"></div>`;
+    if (P.g.arc) h += `<div class="lbl">Appearance</div><div class="opts">${['Straight', 'Arched'].map((o) => dopt(`${base}.name.appearance`, o, o, x.appearance === o)).join('')}</div>`;
+    h += `<div class="lbl">Font</div><div class="opts fonts">${FONTS.map(([f, css]) => dopt(`${base}.name.font`, f, f, x.font === f, ` style="font-family:${css.replace(/"/g, '')}"`)).join('')}</div>`;
+    h += `<div class="lbl">Fill colour<b>${CN[x.fill]}</b></div>${swRow(`${base}.name.fill`, x.fill)}`;
+    h += `<div class="lbl">Stroke colour<b>${CN[x.stroke]}</b></div>${swRow(`${base}.name.stroke`, x.stroke)}`;
+  } else if (pl.mode === 'letters') {
+    const x = pl.letters;
+    h += `<input class="inp" data-din="${base}.letters.text" maxlength="${P.max}" placeholder="Up to ${P.max} letters or numbers" value="${esc(x.text)}">`;
+    h += `<div class="sl"><div class="sll"><span>Letter size</span><b>${x.scale || 100}%</b></div><input type="range" data-lsize="${base}.letters" min="40" max="170" value="${x.scale || 100}"></div>`;
+    h += `<div class="lbl">Treatment</div><div class="opts">${['Felt Patch', 'Embroidery'].map((o) => dopt(`${base}.letters.treatment`, o, o === 'Felt Patch' ? 'Felt patch (chenille)' : 'Embroidery', x.treatment === o)).join('')}</div>`;
+    h += `<div class="lbl">Appearance</div><div class="opts">${['Straight', 'Staggered'].map((o) => dopt(`${base}.letters.appearance`, o, o, x.appearance === o)).join('')}</div>`;
+    h += `<div class="lbl">Font</div><div class="opts fonts">${FONTS.map(([f, css]) => dopt(`${base}.letters.font`, f, f, x.font === f, ` style="font-family:${css.replace(/"/g, '')}"`)).join('')}</div>`;
+    h += `<div class="lbl">Fill colour<b>${CN[x.fill]}</b></div>${swRow(`${base}.letters.fill`, x.fill)}`;
+    h += `<div class="lbl">Inner border<b>${CN[x.border]}</b></div>${swRow(`${base}.letters.border`, x.border)}`;
+    h += `<div class="lbl">Outer border<b>${CN[x.outer]}</b></div>${swRow(`${base}.letters.outer`, x.outer)}`;
+  } else if (pl.mode === 'symbol') {
+    const x = pl.symbol, types = SYMTYPES.filter(([t]) => !(t === 'editable' && /pocket/.test(base)));
+    h += `<div class="lbl">Artwork type</div><div class="opts">${types.map(([t, l]) => dopt(`${base}.symbol.type`, t, l, x.type === t)).join('')}</div>`;
+    h += `<div class="syms">${(SYMS[x.type] || []).map(([id, l]) => `<button class="sym${x.id === id ? ' on' : ''}" data-dk="${base}.symbol.id" data-v="${id}" title="${l}" style="background-image:url('${symURL({ ...x, id })}')"></button>`).join('')}</div>`;
+    if (x.type === 'editable') {
+      const two = x.id === 'crest' || x.id === 'shieldtext';
+      h += `<input class="inp" data-din="${base}.symbol.t1" maxlength="14" placeholder="${two ? 'Top text' : 'Text'}" value="${esc(x.t1)}">`;
+      if (two) h += `<input class="inp" data-din="${base}.symbol.t2" maxlength="4" placeholder="Centre text (e.g. 27)" value="${esc(x.t2)}">`;
+    }
+    if (x.type !== 'flags') {
+      h += `<div class="lbl">First colour<b>${CN[x.c1]}</b></div>${swRow(`${base}.symbol.c1`, x.c1)}`;
+      h += `<div class="lbl">Second colour<b>${CN[x.c2]}</b></div>${swRow(`${base}.symbol.c2`, x.c2)}`;
+      h += `<div class="lbl">Third colour<b>${CN[x.c3]}</b></div>${swRow(`${base}.symbol.c3`, x.c3)}`;
+    } else h += '<p class="note">Flags are stitched in their official colours.</p>';
+  } else if (pl.mode === 'upload') {
+    const x = pl.upload;
+    h += `<div class="upl"><span class="pv" style="${x.img ? `background-image:url('${x.img}')` : ''}"></span><div style="display:flex;flex-direction:column;gap:8px;flex:1"><button class="ob sm" data-upl="1">${x.img ? 'Replace image' : 'Upload image'}</button><span class="note" style="margin:0">PNG, JPG, WEBP or SVG. We redraw it for embroidery and send a proof.</span></div></div>`;
+    h += `<div class="lbl">Remove white background</div><div class="opts">${dopt(`${base}.upload.bg`, '0', 'Keep', !x.bg)}${dopt(`${base}.upload.bg`, '1', 'Remove', x.bg)}</div>`;
+    h += `<div class="sl"><div class="sll"><span>Artwork size</span><b id="uplV">${x.scale}%</b></div><input type="range" data-urange="${base}" min="40" max="120" value="${x.scale}"></div>`;
+  } else {
+    h += `<p class="note">Choose ${P.modes.length > 1 ? 'Name, Letters, Symbol or Upload' : 'Name'} to add artwork here. Each placement is priced once: ${money(P.p)}.</p>`;
+  }
+  V.designs.innerHTML = h;
+}
+function renderSize() {
+  const u = S.unit, pr = price();
+  let h = `<h3>Size<small>unisex · made to order</small></h3>`;
+  h += `<div class="opts" style="margin-top:0">${SIZES.map((z) => opt('size', z.n, z.n, S.size === z.n, z.p)).join('')}${opt('size', 'Custom', 'Custom measurements', S.size === 'Custom')}</div>`;
+  h += `<div class="lbl">Units</div><div class="opts">${opt('unit', 'in', 'Inches', u === 'in')}${opt('unit', 'cm', 'Centimetres', u === 'cm')}</div>`;
+  if (S.size === 'Custom') {
+    h += MEAS.map(([k, l, mn, mx], i) => {
+      const f = u === 'cm' ? 2.54 : 1, v = R1(S.custom[k] * f);
+      return `<div class="sl"><div class="sll"><span>${l}</span><b id="m-${k}">${v} ${u}</b></div><input type="range" data-meas="${k}" min="${R1(mn * f)}" max="${R1(mx * f)}" step="${u === 'cm' ? 0.5 : 0.25}" value="${v}"></div>`;
+    }).join('');
+    h += `<p class="note">Priced like the closest standard size that fits your chest and back length; past 6XL each extra ${u === 'cm' ? 'inch' : 'inch'} adds $1.</p>`;
+  } else if (S.size) {
+    const z = SIZES.find((x) => x.n === S.size), vals = u === 'cm' ? z.cm : z.in;
+    h += `<div class="mt">${MEAS.map(([, l], i) => `<div class="dr"><span>${l}</span><b>${vals[i]} ${u}</b></div>`).join('')}</div>`;
+  } else h += '<p class="note">Pick a size to see its garment measurements. Not sure? Lay your favourite jacket flat and compare, or use custom measurements.</p>';
+  h += `<div class="lbl">Special instructions</div><textarea class="inp" id="noteIn" maxlength="600" placeholder="Anything we should know: team name spelling, deadline, patch placement…">${esc(S.note)}</textarea>`;
+  h += `<div class="tot"><span>Total · ${S.size ? (S.size === 'Custom' ? 'custom fit' : 'size ' + S.size) : 'no size yet'}</span><b id="sizeTot">${money(pr.total)}</b></div>`;
+  h += `<button class="ob" id="addCart">Add to cart · ${money(pr.total)}</button>`;
+  h += '<p class="note">Production takes 2–4 weeks. We email a proof of your jacket and confirm before anything is cut. <a href="/size-guide">Size guide</a></p>';
+  V.size.innerHTML = h;
+}
+
+/* ---------- panel interactions ---------- */
+const getPath = (path) => { const [k, m, f] = path.split('.'); return [S.d[k][m], f]; };
+$('#panel').addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  const ds = t.dataset;
+  if (ds.mc) { matCat = ds.mc; renderMat(); $$('#v-mat .card').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(14px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: i * 45, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); return; }
+  if (ds.mat) { change((s) => { s.body = ds.mat; }); return; }
+  if (ds.k) {
+    const k = ds.k, v = BOOLS.has(k) ? ds.v === '1' : ds.v;
+    if (k === 'unit') { S.unit = v; renderSize(); initRanges(V.size); persist(); return; }
+    if (k === 'size') { change((s) => { s.size = v; }, { anim: false }); return; }
+    change((s) => { s[k] = v; });
+    if (k === 'lining' || k === 'zipout') { if (camView !== 'inside') setView('inside'); }
+    return;
+  }
+  if (ds.ck) { change((s) => { s.c[ds.ck] = ds.hex; }); return; }
+  if (ds.preset) {
+    const [n, P] = PRESETS[+ds.preset];
+    change((s) => { Object.assign(s.c, P); s.c.bandBase = P.body; s.c.hoodOut = P.body; s.c.collarOut = P.sleeves; s.c.inserts = P.sleeves; s.c.stripe = P.knitLines; }, { quiet: true });
+    toast(`${n} applied`);
+    return;
+  }
+  if (t.classList.contains('rh')) {
+    const row = t.parentElement;
+    if (row.dataset.row) { accOpen = accOpen === row.dataset.row ? null : row.dataset.row; $$('#acc .row').forEach((r) => r.classList.toggle('open', r.dataset.row === accOpen)); }
+    if (row.dataset.crow) { colOpen = colOpen === row.dataset.crow ? '' : row.dataset.crow; $$('#v-colors .row').forEach((r) => r.classList.toggle('open', r.dataset.crow === colOpen)); }
+    return;
+  }
+  if (ds.pl) { selPlace = ds.pl; renderDesigns(); const want = PLACES[selPlace].v; if (camView !== want) setView(want); return; }
+  if (ds.mode) {
+    change((s) => {
+      const pl = s.d[selPlace];
+      pl.mode = ds.mode;
+      if (ds.mode === 'name' && !pl.name.text) pl.name.text = /back/.test(selPlace) ? 'CREST' : 'Alex';
+      if (ds.mode === 'letters' && !pl.letters.text) pl.letters.text = selPlace === 'back_middle' ? '27' : 'S';
+    });
+    if (ds.mode === 'upload' && !S.d[selPlace].upload.img) $('#file').click();
+    return;
+  }
+  if (ds.rm) { change((s) => { s.d[selPlace].mode = ''; }); return; }
+  if (ds.upl) { $('#file').click(); return; }
+  if (ds.dk) {
+    const [obj, f] = getPath(ds.dk);
+    if (f === 'bg') { setUploadBg(ds.v === '1'); return; }
+    change(() => {
+      if (ds.hex) obj[f] = ds.hex;
+      else obj[f] = ds.v;
+      if (f === 'type') obj.id = SYMS[ds.v][0][0];
+    });
+    return;
+  }
+  if (t.id === 'addCart') addToCart();
+});
+$('#panel').addEventListener('input', (e) => {
+  const t = e.target, ds = t.dataset;
+  if (ds.din) { const [obj, f] = getPath(ds.din); live(() => { obj[f] = t.value; }); refreshChips(); return; }
+  if (ds.meas) {
+    const f = S.unit === 'cm' ? 2.54 : 1;
+    S.custom[ds.meas] = R1(+t.value / f * 100) / 100;
+    $('#m-' + ds.meas).textContent = `${t.value} ${S.unit}`;
+    refreshMeta();
+    clearTimeout(liveT);
+    liveT = setTimeout(commit, 500);
+    return;
+  }
+  if (ds.urange) { const v = +t.value; $('#uplV').textContent = v + '%'; live(() => { S.d[ds.urange].upload.scale = v; }); return; }
+  if (ds.lsize) {
+    const [k, m] = ds.lsize.split('.');
+    const v = +t.value;
+    const lab = t.parentElement.querySelector('b');
+    if (lab) lab.textContent = v + '%';
+    live(() => { S.d[k][m].scale = v; });
+  }
+  if (t.id === 'noteIn') { S.note = t.value; clearTimeout(liveT); liveT = setTimeout(commit, 800); }
+});
+function refreshChips() {
+  $$('#v-designs [data-pl]').forEach((b) => {
+    const k = b.dataset.pl, on = active(S.d[k]), dot = b.querySelector('.dot');
+    if (on && !dot) b.insertAdjacentHTML('afterbegin', '<span class="dot"></span>');
+    if (!on && dot) dot.remove();
+  });
+  const n = Object.keys(PLACES).filter((k) => active(S.d[k])).length;
+  const sm = $('#v-designs h3 small');
+  if (sm) sm.textContent = `${n} of 10 placements used`;
+  const l = $('#v-designs .hdr .lbl');
+  if (l) l.textContent = `${PLACES[selPlace].n} · ${active(S.d[selPlace]) ? 'adds ' + money(PLACES[selPlace].p) : 'not used'}`;
+}
+
+/* uploads */
+function readImage(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 480 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(im.width * k));
+        cv.height = Math.max(1, Math.round(im.height * k));
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        res(cv.toDataURL('image/png'));
+      };
+      im.onerror = rej;
+      im.src = r.result;
+    };
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+function knockout(url) {
+  return new Promise((res) => {
+    const im = new Image();
+    im.onload = () => {
+      const cv = document.createElement('canvas');
+      cv.width = im.width;
+      cv.height = im.height;
+      const g = cv.getContext('2d');
+      g.drawImage(im, 0, 0);
+      const d = g.getImageData(0, 0, cv.width, cv.height), a = d.data;
+      for (let i = 0; i < a.length; i += 4) {
+        const m = Math.min(a[i], a[i + 1], a[i + 2]);
+        if (m > 238) a[i + 3] = 0;
+        else if (m > 215) a[i + 3] = Math.round(a[i + 3] * (238 - m) / 23);
+      }
+      g.putImageData(d, 0, 0);
+      res(cv.toDataURL('image/png'));
+    };
+    im.src = url;
+  });
+}
+$('#file').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  if (f.size > 12 * 1024 * 1024) { toast('That image is over 12 MB'); return; }
+  try {
+    const raw = await readImage(f), pl = S.d[selPlace];
+    const img = pl.upload.bg ? await knockout(raw) : raw;
+    change((s) => { const u = s.d[selPlace].upload; u.raw = raw; u.img = img; s.d[selPlace].mode = 'upload'; });
+    toast('Artwork added');
+  } catch (err) { toast('Could not read that image'); }
+});
+async function setUploadBg(on) {
+  const u = S.d[selPlace].upload;
+  const img = u.raw ? (on ? await knockout(u.raw) : u.raw) : '';
+  change((s) => { s.d[selPlace].upload.bg = on; s.d[selPlace].upload.img = img; });
+}
+
+/* ---------- view + zoom ---------- */
+const VIEWS = ['front', 'back', 'inside'], VLABEL = { front: 'Front', back: 'Back', inside: 'Inside' };
+function setView(v) {
+  camView = v;
+  $('#view').innerHTML = I.view + VLABEL[v];
+  showJacket(true);
+}
+$('#view').onclick = () => setView(VIEWS[(VIEWS.indexOf(camView) + 1) % 3]);
+function setZoom(z) {
+  zoomed = z;
+  modelWrap.className = z ? 'mid' : 'full';
+  $('#zoom').innerHTML = I.zoom + (z ? 'Fit' : 'Zoom');
+  $('#zoom').classList.toggle('on', z);
+}
+$('#zoom').onclick = () => setZoom(!zoomed);
+$('#figs').addEventListener('dblclick', () => setZoom(!zoomed));
 $('#reset').onclick = () => {
-  const prev = S.look;
-  S = { ...DEF };
-  setFraming('full');
-  applyAll(prev);
+  const keep = { name: S.name };
+  S = { ...DEF(), ...keep };
+  setZoom(false);
+  camView = 'front';
+  $('#view').innerHTML = I.view + 'Front';
+  showJacket(true);
+  applyGrade();
+  applyReal();
   commit();
-  toast('Reset to default');
+  refresh();
+  toast('Reset to the classic varsity');
 };
 
-addEventListener('keydown', (e) => {
-  const t = e.target;
-  if (t.isContentEditable) {
-    if (t === nameEl && e.key === 'Enter') { e.preventDefault(); endEdit(); }
-    return;
-  }
-  if (/INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
-  const mod = e.metaKey || e.ctrlKey;
-  if (mod && e.key.toLowerCase() === 'z') {
-    e.preventDefault();
-    if (e.shiftKey) redo(); else undo();
-    return;
-  }
-  if (e.key === 'ArrowLeft') pickLook((S.look + LOOKS.length - 1) % LOOKS.length);
-  if (e.key === 'ArrowRight') pickLook((S.look + 1) % LOOKS.length);
-});
+/* ---------- profile ---------- */
+$('#pEdit').innerHTML = I.pencil;
+$('#pShuf').innerHTML = I.shuffle;
+$('#pTag').innerHTML = I.tag;
+function startEdit() {
+  nameEl.contentEditable = 'true';
+  nameEl.classList.add('editing');
+  nameEl.focus();
+  const r = document.createRange();
+  r.selectNodeContents(nameEl);
+  const sel = getSelection();
+  sel.removeAllRanges();
+  sel.addRange(r);
+}
+function endEdit() {
+  nameEl.contentEditable = 'false';
+  nameEl.classList.remove('editing');
+  getSelection().removeAllRanges();
+  const v = nameEl.textContent.trim().slice(0, 40) || 'Jacket #1';
+  nameEl.textContent = v;
+  if (v !== S.name) { S.name = v; commit(); toast('Name updated'); }
+}
+$('#pEdit').onclick = () => (nameEl.isContentEditable ? endEdit() : startEdit());
+nameEl.addEventListener('blur', () => { if (nameEl.isContentEditable) endEdit(); });
+let shufRot = 0, lastPreset = -1;
+$('#pShuf').onclick = () => {
+  shufRot += 180;
+  $('#pShuf').style.transform = `rotate(${shufRot}deg)`;
+  let i;
+  do { i = Math.random() * PRESETS.length | 0; } while (i === lastPreset);
+  lastPreset = i;
+  const [n, P] = PRESETS[i];
+  change((s) => { Object.assign(s.c, P); s.c.bandBase = P.body; s.c.hoodOut = P.body; s.c.collarOut = P.sleeves; s.c.inserts = P.sleeves; s.c.stripe = P.knitLines; }, { quiet: true });
+  toast(`Team colours: ${n}`);
+};
 
-/* realism */
+/* ---------- realism -> material detail ---------- */
 const realIn = $('#realIn');
 function applyReal() {
-  const v = S.real;
-  const k = Math.max(0, (80 - v) / 80);
-  modelWrap.style.setProperty('--real', `saturate(${1 + k * 0.9}) contrast(${1 + k * 0.25}) blur(${k * 1.4}px) brightness(${1 + k * 0.05})`);
-  bgEl.style.filter = `blur(${k * 5}px) saturate(${1 + k * 0.5})`;
+  const v = S.detail;
+  figs.style.setProperty('--tex', v / 100);
+  const k = Math.max(0, (50 - v) / 50);
+  bgEl.style.filter = `blur(${k * 4}px) saturate(${1 + k * 0.4})`;
   $('#realVal').textContent = v + '%';
   setRange(realIn, v);
 }
-realIn.addEventListener('input', () => { S.real = +realIn.value; applyReal(); });
+realIn.addEventListener('input', () => { S.detail = +realIn.value; applyReal(); });
 realIn.addEventListener('change', commit);
 
-/* filters */
+/* ---------- filters ---------- */
 const ddw = $('#ddw');
 $('#ddBtn').insertAdjacentHTML('beforeend', I.chev);
 $('#ddList').innerHTML = FILTERS.map((F, j) => `<button data-f="${j}">${F.n}</button>`).join('');
 $('#ddBtn').onclick = (e) => { e.stopPropagation(); ddw.classList.toggle('open'); };
-$$('#ddList button').forEach((b) => {
-  b.onclick = () => { ddw.classList.remove('open'); setGrade(+b.dataset.f); };
-});
-document.addEventListener('click', (e) => { if (!ddw.contains(e.target)) ddw.classList.remove('open'); });
-function setGrade(j) {
-  if (j === S.grade) return;
-  S.grade = j;
-  applyGrade();
-  commit();
-}
+$$('#ddList button').forEach((b) => { b.onclick = () => { ddw.classList.remove('open'); setGrade(+b.dataset.f); }; });
+function setGrade(j) { if (j === S.grade) return; S.grade = j; applyGrade(); commit(); }
 function applyGrade() {
   const F = FILTERS[S.grade];
   gradeEl.style.filter = F.f;
@@ -801,16 +1593,15 @@ function applyGrade() {
 }
 const thumbsEl = $('#thumbs');
 function renderThumbs() {
+  const url = svgURL(jacketSVG(S, 'front', [150, 120, 200, 200]));
   thumbsEl.innerHTML = '';
   for (let j = 0; j < 5; j++) {
-    const fi = (thumbStart + j) % FILTERS.length;
-    const F = FILTERS[fi];
-    const b = document.createElement('button');
+    const fi = (thumbStart + j) % FILTERS.length, F = FILTERS[fi], b = document.createElement('button');
     b.className = 'th' + (fi === S.grade ? ' on' : '');
     b.dataset.f = fi;
     b.title = F.n;
     b.style.filter = F.f;
-    face(b, S.look, 64);
+    b.style.backgroundImage = `url("${url}")`;
     b.innerHTML = `<i style="background:${F.t}"></i>`;
     b.onclick = () => setGrade(fi);
     thumbsEl.appendChild(b);
@@ -822,274 +1613,216 @@ $('#nx').onclick = () => {
   thumbsEl.animate([{ transform: 'translateX(-14px)' }, { transform: 'translateX(0)' }], { duration: 350, easing: 'cubic-bezier(.2,.7,.2,1)' });
 };
 
-/* tune view */
-const TUNE = {
-  Face: { sliders: [['Smile', 35], ['Jawline', 50], ['Freckles', 10]], presets: ['Soft', 'Defined', 'Natural', 'Sculpted'] },
-  Hair: { sw: ['#14110f', '#3b2a20', '#6b4a35', '#a07c5a', '#d9c3a1'], sliders: [['Volume', 60], ['Shine', 70]], presets: ['High bun', 'Low bun', 'Long straight', 'Bob', 'Ponytail'] },
-  Makeup: { sw: ['#e8b4a8', '#d98c8c', '#b5525e', '#8e3c4a'], sliders: [['Blush', 30], ['Lip tint', 45], ['Glow', 55]], presets: ['No-makeup', 'Glass skin', 'Soft glam', 'Editorial'] },
-  Accessories: { multi: true, label: 'Add items', presets: ['Gold hoops', 'Silver chain', 'Shoulder bag', 'Sunglasses', 'Watch', 'Hair clip'] },
-  Tattoos: { sliders: [['Opacity', 40]], presets: ['None', 'Fine line', 'Floral', 'Script', 'Minimal dots'] },
-  Details: { sliders: [['Skin texture', 70], ['Fabric detail', 80], ['Lighting softness', 60]], presets: ['Studio', 'Natural', 'Cinematic'] },
-};
-const TST = {};
-function tst(n) {
-  if (!TST[n]) {
-    const d = TUNE[n];
-    TST[n] = { preset: d.multi ? new Set(['Gold hoops']) : 0, sw: 0, vals: (d.sliders || []).map((s) => s[1]) };
-  }
-  return TST[n];
-}
-const vTune = $('#v-tune');
-function renderTune(n) {
-  const d = TUNE[n], st = tst(n);
-  let h = `<h3>${n}<small>changes re-render the model</small></h3>`;
-  if (d.sw) h += `<div class="sws">${d.sw.map((c, j) => `<button class="sw${st.sw === j ? ' on' : ''}" data-sw="${j}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>`;
-  if (d.multi) h += `<div class="lbl">${d.label}</div>`;
-  h += `<div class="opts">${d.presets.map((p, j) => {
-    const on = d.multi ? st.preset.has(p) : st.preset === j;
-    return `<button class="opt${on ? ' on' : ''}" data-p="${j}">${p}</button>`;
-  }).join('')}</div>`;
-  (d.sliders || []).forEach(([lab], j) => { h += sliderHTML('tn' + j, lab, 0, 100, st.vals[j]); });
-  vTune.innerHTML = h;
-  vTune.dataset.item = n;
-  initRanges(vTune);
-}
-vTune.addEventListener('click', (e) => {
-  const n = vTune.dataset.item, d = TUNE[n], st = tst(n);
-  const sw = e.target.closest('.sw');
-  if (sw) {
-    st.sw = +sw.dataset.sw;
-    $$('#v-tune .sw').forEach((b) => b.classList.toggle('on', +b.dataset.sw === st.sw));
-    rescan();
-    return;
-  }
-  const opt = e.target.closest('.opt');
-  if (opt) {
-    const j = +opt.dataset.p, p = d.presets[j];
-    if (d.multi) {
-      if (st.preset.has(p)) st.preset.delete(p); else st.preset.add(p);
-      opt.classList.toggle('on', st.preset.has(p));
-    } else {
-      st.preset = j;
-      $$('#v-tune .opt').forEach((b) => b.classList.toggle('on', +b.dataset.p === j));
-    }
-    rescan();
-    toast(`${n}: ${p}`);
-  }
-});
-vTune.addEventListener('input', (e) => {
-  if (e.target.type !== 'range') return;
-  const n = vTune.dataset.item, j = +e.target.id.slice(2);
-  tst(n).vals[j] = +e.target.value;
-  $('#' + e.target.id + 'V').textContent = e.target.value;
-});
-vTune.addEventListener('change', (e) => { if (e.target.type === 'range') rescan(); });
-
-/* DNA view */
-const vDna = $('#v-dna');
-vDna.innerHTML = `<h3>DNA<small>identity seed</small></h3>
-<svg id="helix" width="300" height="120" viewBox="0 0 300 120"></svg>
-<div class="dr"><span>Seed</span><b id="dSeed">VL-0423-KR</b></div>
-<div class="dr"><span>Heritage</span><b>Korean</b></div>
-<div class="dr"><span>Age</span><b id="dAge">23</b></div>
-<div class="dr"><span>Eye colour</span><b>Dark brown</b></div>
-<div class="dr"><span>Hair</span><b>Black · high bun</b></div>
-<button class="ob" id="reseed">Re-seed identity</button>`;
-$$('#v-dna .dr b').forEach((b) => { b.style.fontWeight = '400'; });
-$('#reseed').onclick = () => { shuffleId(); rescan(); };
-const helixEl = $('#helix');
-let dnaOn = false, ht = 0;
-function drawHelix() {
-  let s = '';
-  for (let i = 0; i < 26; i++) {
-    const a = i * 0.42 + ht, x = 12 + i * 11, sn = Math.sin(a), d = (Math.cos(a) + 1) / 2;
-    const y1 = 60 + sn * 38, y2 = 60 - sn * 38;
-    s += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="rgba(255,255,255,${0.15 + d * 0.25})" stroke-width="1.2"/>`;
-    s += `<circle cx="${x}" cy="${y1}" r="${2 + d * 2.4}" fill="rgba(255,255,255,${0.4 + d * 0.6})"/>`;
-    s += `<circle cx="${x}" cy="${y2}" r="${2 + (1 - d) * 2.4}" fill="rgba(255,255,255,${0.4 + (1 - d) * 0.6})"/>`;
-  }
-  helixEl.innerHTML = s;
-}
-(function loop() {
-  requestAnimationFrame(loop);
-  if (!dnaOn) return;
-  ht += 0.03;
-  drawHelix();
-})();
-drawHelix();
-
-/* Body view */
-const vBody = $('#v-body');
-vBody.innerHTML = `<h3>Body</h3>
-${sliderHTML('hIn', 'Height (cm)', 150, 185, 168)}
-${sliderHTML('bIn', 'Build', 0, 100, 50)}
-<div class="lbl">Posture</div>
-<div class="opts" id="posture"><button class="opt on">Relaxed</button><button class="opt">Confident</button><button class="opt">Editorial</button></div>
-<div class="lbl">Framing</div>
-<div class="opts"><button class="opt" data-frame="full">Full body</button><button class="opt" data-frame="mid">Mid shot</button><button class="opt" data-frame="portrait">Portrait</button></div>`;
-initRanges(vBody);
-const hIn = $('#hIn'), bIn = $('#bIn');
-function applyBody() {
-  modelInner.style.setProperty('--height', 1 + (S.height - 168) / 168 * 0.9);
-  modelInner.style.setProperty('--build', 1 + (S.build - 50) / 50 * 0.07);
-  setRange(hIn, S.height);
-  setRange(bIn, S.build);
-  $('#hInV').textContent = S.height;
-  $('#bInV').textContent = S.build;
-}
-hIn.addEventListener('input', () => { S.height = +hIn.value; applyBody(); });
-bIn.addEventListener('input', () => { S.build = +bIn.value; applyBody(); });
-hIn.addEventListener('change', commit);
-bIn.addEventListener('change', commit);
-$$('#posture .opt').forEach((b) => {
-  b.onclick = () => { $$('#posture .opt').forEach((x) => x.classList.toggle('on', x === b)); rescan(); };
-});
-$$('#v-body [data-frame]').forEach((b) => { b.onclick = () => setFraming(b.dataset.frame); });
-
-/* Personality view */
-const TRAITS = ['Curious', 'Bold', 'Calm', 'Witty', 'Romantic', 'Driven', 'Playful', 'Gentle', 'Creative', 'Loyal'];
-const AX = ['Openness', 'Energy', 'Warmth', 'Focus', 'Humour'];
-let traits = ['Curious', 'Creative', 'Gentle'];
-let rad = [];
-const vPers = $('#v-pers');
-vPers.innerHTML = `<h3>Personality<small>pick up to 3</small></h3>
-<div class="opts" id="traits">${TRAITS.map((t) => `<button class="opt" data-tr="${t}">${t}</button>`).join('')}</div>
-<svg id="radar" width="250" height="210" viewBox="0 0 250 210"></svg>
-${sliderHTML('oIn', 'Openness', 0, 100, 50)}
-${sliderHTML('eIn', 'Energy', 0, 100, 50)}`;
-const oIn = $('#oIn'), eIn = $('#eIn');
-function calcRad() {
-  const sorted = [...traits].sort();
-  rad = AX.map((a, ai) => {
-    let h = 7 + ai * 13;
-    sorted.forEach((t) => { for (const ch of t) h = (h * 31 + ch.charCodeAt(0) * (ai + 3)) % 9973; });
-    return 30 + (h % 65);
-  });
-}
-function drawRadar() {
-  const cx = 125, cy = 112, R = 78;
-  const pt = (ai, r) => {
-    const a = (-90 + ai * 72) * Math.PI / 180;
-    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
-  };
-  let s = '';
-  for (let g = 1; g <= 4; g++) {
-    s += `<polygon points="${AX.map((_, ai) => pt(ai, R * g / 4).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>`;
-  }
-  AX.forEach((a, ai) => {
-    const [x, y] = pt(ai, R);
-    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.22)" stroke-width="1"/>`;
-    const [lx, ly] = pt(ai, R + 14);
-    const anchor = Math.abs(lx - cx) < 4 ? 'middle' : lx > cx ? 'start' : 'end';
-    s += `<text x="${lx}" y="${ly + 4}" font-size="11" fill="rgba(255,255,255,.72)" text-anchor="${anchor}" font-family="Figtree,sans-serif">${a}</text>`;
-  });
-  s += `<polygon points="${rad.map((v, ai) => pt(ai, R * v / 100).join(',')).join(' ')}" fill="rgba(255,255,255,.28)" stroke="#fff" stroke-width="1.5"/>`;
-  $('#radar').innerHTML = s;
-}
-function syncTraits() {
-  $$('#traits .opt').forEach((b) => b.classList.toggle('on', traits.includes(b.dataset.tr)));
-  calcRad();
-  setRange(oIn, rad[0]); $('#oInV').textContent = rad[0];
-  setRange(eIn, rad[1]); $('#eInV').textContent = rad[1];
-  drawRadar();
-}
-$$('#traits .opt').forEach((b) => {
-  b.onclick = () => {
-    const t = b.dataset.tr;
-    if (traits.includes(t)) traits = traits.filter((x) => x !== t);
-    else { traits.push(t); if (traits.length > 3) traits.shift(); }
-    syncTraits();
-  };
-});
-oIn.addEventListener('input', () => { rad[0] = +oIn.value; $('#oInV').textContent = oIn.value; drawRadar(); });
-eIn.addEventListener('input', () => { rad[1] = +eIn.value; $('#eInV').textContent = eIn.value; drawRadar(); });
-syncTraits();
-
-/* Story view */
-const vStory = $('#v-story');
-vStory.innerHTML = `<h3>Story<small>auto-written from your choices</small></h3><div class="story" id="storyBox"></div><button class="ob" id="rewrite">Rewrite story</button>`;
-let typeT;
-function typeStory(tr) {
-  const t = [...tr];
-  while (t.length < 3) t.push(TRAITS.find((x) => !t.includes(x)));
-  const name = nameEl.textContent.trim();
-  const city = $('#pCity').textContent.split(',')[0];
-  const txt = `${name} is ${S.height} cm of ${t[0].toLowerCase()} energy from ${city}. Mornings start with a long walk along the river in her ${LOOKS[S.look].n.toLowerCase()} look; friends call her ${t[1].toLowerCase()} and a little ${t[2].toLowerCase()}. She collects film cameras, keeps a sketchbook of strangers' outfits, and is saving for a studio of her own.`;
-  const box = $('#storyBox');
-  clearInterval(typeT);
-  let n = 0;
-  box.innerHTML = '<span class="caret"></span>';
-  typeT = setInterval(() => {
-    n = Math.min(txt.length, n + 2);
-    box.textContent = txt.slice(0, n);
-    box.insertAdjacentHTML('beforeend', '<span class="caret"></span>');
-    if (n >= txt.length) clearInterval(typeT);
-  }, 22);
-}
-$('#rewrite').onclick = () => {
-  const pool = [...TRAITS];
-  const pick = [];
-  while (pick.length < 3) pick.push(pool.splice(Math.random() * pool.length | 0, 1)[0]);
-  typeStory(pick);
+/* ---------- favourites ---------- */
+$('#b-heart').onclick = () => {
+  const k = dKey(), i = FAVS.indexOf(k);
+  if (i >= 0) { FAVS.splice(i, 1); toast('Removed from favourites'); }
+  else { FAVS.push(k); if (FAVS.length > 40) FAVS.shift(); toast('Added to favourites'); }
+  setBadge('heart', FAVS.length);
+  refreshMeta();
+  persist();
 };
 
-/* library + save */
+/* ---------- library ---------- */
 const libEl = $('#lib'), libRow = $('#libRow'), bagBtn = $('#b-bag'), saveBox = $('#save'), saveBtn = $('#saveBtn');
 function openLib(o) { libEl.classList.toggle('open', o); }
 bagBtn.onclick = () => openLib(!libEl.classList.contains('open'));
-document.addEventListener('click', (e) => {
-  if (!libEl.classList.contains('open')) return;
-  if (libEl.contains(e.target) || bagBtn.contains(e.target) || saveBox.contains(e.target)) return;
-  openLib(false);
-});
+function renderLib() {
+  libRow.innerHTML = LIB.length ? LIB.map((s, i) => `<button class="ls" data-i="${i}" title="${esc(s.name)} · ${money(price(s).total)}" style="background-image:url('${svgURL(jacketSVG(s, 'front'))}')"><span class="x" data-del="${i}">×</span></button>`).join('') : '<div class="lempty">Save a design to start your library.</div>';
+  $('#libNote').textContent = `${LIB.length} saved`;
+  setBadge('bag', LIB.length, false);
+}
 libRow.addEventListener('click', (e) => {
+  const del = e.target.closest('[data-del]');
+  if (del) { e.stopPropagation(); LIB.splice(+del.dataset.del, 1); renderLib(); persist(); toast('Removed from library'); return; }
   const c = e.target.closest('.ls');
-  if (c && c.dataset.i) pickLook(+c.dataset.i);
+  if (c && c.dataset.i) { applySnap(LIB[+c.dataset.i]); commit(); toast(`Loaded ${S.name}`); }
 });
-saveBtn.onclick = () => {
+function flyTo(x1, y1, w1, h1, done) {
+  const sr = stage.getBoundingClientRect(), sc = sr.width / 1600, mr = modelWrap.getBoundingClientRect();
+  const mw = mr.width / sc, x0 = (mr.left - sr.left) / sc + mw * 0.15, y0 = (mr.top - sr.top) / sc, w0 = mw * 0.7, h0 = mr.height / sc;
+  const fl = document.createElement('div');
+  fl.className = 'flyer';
+  fl.style.cssText = `left:${x0}px;top:${y0}px;width:${w0}px;height:${h0}px;background-image:url("${svgURL(jacketSVG(S, 'front'))}");filter:${FILTERS[S.grade].f}`;
+  stage.appendChild(fl);
+  void fl.offsetWidth;
+  requestAnimationFrame(() => { Object.assign(fl.style, { left: x1 + 'px', top: y1 + 'px', width: w1 + 'px', height: h1 + 'px' }); });
+  setTimeout(() => { fl.remove(); done(); }, 860);
+}
+function saveToLib(msg = 'Saved to library') {
   saveBtn.classList.remove('shine');
   void saveBtn.offsetWidth;
   saveBtn.classList.add('shine');
   openLib(true);
-  const look = S.look, gf = FILTERS[S.grade].f;
-  $('#libEmpty')?.remove();
+  $('.lempty')?.remove();
   const slot = document.createElement('button');
   slot.className = 'ls pending';
   libRow.appendChild(slot);
   libRow.scrollLeft = libRow.scrollWidth;
-
-  const sr = stage.getBoundingClientRect(), sc = sr.width / 1600;
-  const mr = modelWrap.getBoundingClientRect();
-  const mw = mr.width / sc;
-  const x0 = (mr.left - sr.left) / sc + mw * 0.25, y0 = (mr.top - sr.top) / sc, w0 = mw * 0.5, h0 = mr.height / sc;
-  const x1 = 504 + 1 + slot.offsetLeft - libRow.scrollLeft, y1 = 560 + 1 + slot.offsetTop;
-
-  const fl = document.createElement('div');
-  fl.className = 'flyer';
-  fl.style.cssText = `left:${x0}px;top:${y0}px;width:${w0}px;height:${h0}px;background-image:url("${IMGS[look].src}");filter:${gf}`;
-  stage.appendChild(fl);
-  void fl.offsetWidth;
-  requestAnimationFrame(() => {
-    fl.style.left = x1 + 'px';
-    fl.style.top = y1 + 'px';
-    fl.style.width = '72px';
-    fl.style.height = '104px';
+  const snap = clone(S);
+  flyTo(504 + 1 + slot.offsetLeft - libRow.scrollLeft, 560 + 1 + slot.offsetTop, 72, 104, () => {
+    LIB.push(snap);
+    renderLib();
+    libRow.lastElementChild.classList.add('pop');
+    libRow.scrollLeft = libRow.scrollWidth;
+    setBadge('bag', LIB.length);
+    persist();
+    toast(msg);
   });
-  setTimeout(() => {
-    fl.remove();
-    slot.classList.remove('pending');
-    slot.classList.add('pop');
-    slot.dataset.i = look;
-    slot.title = LOOKS[look].n;
-    slot.style.backgroundImage = `url("${H(LOOKS[look].f, 360)}")`;
-    lib.push(look);
-    setBadge('bag', lib.length);
-    $('#libNote').textContent = `${lib.length} saved`;
-    toast('Saved to library');
-  }, 860);
-};
+}
+saveBtn.onclick = () => saveToLib();
 
-/* randomize */
+/* ---------- cart ---------- */
+const cartP = $('#cartP');
+function spec(s) {
+  const c = s.c, L = [];
+  L.push(`${s.name}`);
+  L.push(`Body: ${s.body}, ${CN[c.body]} | Sleeves: ${s.sleeves} ${s.sleeveStyle}, ${CN[c.sleeves]}`);
+  L.push(`Collar: ${s.collar} | Pockets: ${s.pockets} (${CN[c.pockets]})${s.chestPocket ? ' + chest pocket' : ''}${s.pocketPiping ? ' + piping' : ''}`);
+  L.push(`Knit: ${s.knit} (base ${CN[c.knitBase]}${s.knit !== 'Plain Knit' ? ', lines ' + CN[c.knitLines] : ''}${/Border/.test(s.knit) ? ', border ' + CN[c.knitBorder] : ''}) | Cuffs: ${s.cuff}`);
+  L.push(`Closure: ${s.closure}${s.flap ? ' + flap' : ''} (${s.closure === 'Zipper' && !s.flap ? 'zip ' + CN[c.zip] : 'buttons ' + CN[c.buttons]}) | Lining: ${s.lining}, ${CN[c.lining]}${s.zipout ? ' + 1/2 zip-out' : ''}`);
+  const ex = [];
+  if (s.inserts !== 'None') ex.push(`${s.inserts} shoulder inserts (${CN[c.inserts]})`);
+  if (s.shoulderPiping) ex.push('shoulder piping');
+  if (s.sleeveStripe) ex.push(`sleeve stripes (${CN[c.stripe]})`);
+  if (s.pocketPiping || s.shoulderPiping) ex.push(`piping ${CN[c.piping]}`);
+  if (/Hood/.test(s.collar)) ex.push(`hood ${CN[c.hoodOut]} / inside ${CN[c.hoodIn]}`);
+  if (s.collar === 'Pro (Shirt) Collar') ex.push(`collar ${CN[c.collarOut]} / inside ${CN[c.collarIn]}`);
+  if (/^Band Collar/.test(s.collar)) ex.push(`band ${CN[c.bandBase]}${s.collar === 'Band Collar with Stripe' ? ' / stripe ' + CN[c.bandStripe] : ''}`);
+  if (ex.length) L.push('Extras: ' + ex.join(', '));
+  for (const k in PLACES) {
+    const pl = s.d[k];
+    if (!active(pl)) continue;
+    let d = '';
+    if (pl.mode === 'name') d = `Name "${pl.name.text}" (${pl.name.font}, ${CN[pl.name.fill]} / ${CN[pl.name.stroke]} stroke${PLACES[k].g.arc ? ', ' + pl.name.appearance : ''})`;
+    if (pl.mode === 'letters') d = `Letters "${pl.letters.text}" (${pl.letters.font}, ${pl.letters.treatment}, ${pl.letters.appearance}, ${CN[pl.letters.fill]} / ${CN[pl.letters.border]} / ${CN[pl.letters.outer]})`;
+    if (pl.mode === 'symbol') d = `Symbol ${describe(pl)}${pl.symbol.type === 'editable' ? ` "${[pl.symbol.t1, pl.symbol.t2].filter(Boolean).join(' / ')}"` : ''}${pl.symbol.type !== 'flags' ? ` (${CN[pl.symbol.c1]}, ${CN[pl.symbol.c2]}, ${CN[pl.symbol.c3]})` : ''}`;
+    if (pl.mode === 'upload') d = 'Uploaded artwork (please attach the file when you reply)';
+    L.push(`${PLACES[k].n}: ${d}`);
+  }
+  L.push(s.size === 'Custom' ? `Size: custom, ${MEAS.map(([k, l]) => `${l.split(' · ')[1].toLowerCase()} ${s.custom[k]} in`).join(', ')}` : `Size: ${s.size}`);
+  if (s.note.trim()) L.push(`Notes: ${s.note.trim()}`);
+  return L.join('\n');
+}
+function renderCart() {
+  const tot = CART.reduce((a, i) => a + i.price, 0);
+  $('#cartList').innerHTML = CART.length ? CART.map((it, i) => `<div class="ci"><span class="th2" style="background-image:url('${svgURL(jacketSVG(merge(it.s), 'front'))}')"></span><div class="tx">${esc(it.s.name)} · <b>${money(it.price)}</b><small>${esc(it.s.body)} · ${it.s.size === 'Custom' ? 'custom fit' : 'size ' + esc(it.s.size)}</small></div><button class="x" data-ci="${i}" aria-label="Remove">×</button></div>`).join('') : '<div class="lempty" style="padding:8px 0 4px">Your cart is empty. Pick a size in the Size tab, then add your jacket.</div>';
+  $('#cartTot').textContent = money(tot);
+  $('#cartNote').textContent = `${CART.length} jacket${CART.length === 1 ? '' : 's'}`;
+  $('#checkout').disabled = !CART.length;
+  $('#checkout').style.opacity = CART.length ? 1 : 0.4;
+  setBadge('cart', CART.length, false);
+}
+$('#b-cart').onclick = (e) => { e.stopPropagation(); renderCart(); cartP.classList.toggle('open'); $('#more').classList.remove('open'); };
+$('#cartList').addEventListener('click', (e) => { const b = e.target.closest('[data-ci]'); if (!b) return; CART.splice(+b.dataset.ci, 1); renderCart(); persist(); toast('Removed from cart'); });
+$('#checkout').onclick = () => {
+  if (!CART.length) return;
+  const tot = CART.reduce((a, i) => a + i.price, 0);
+  const body = `Hi Seam & Crest,\n\nI'd like to order ${CART.length === 1 ? 'this custom varsity jacket' : 'these custom varsity jackets'}:\n\n${CART.map((it, i) => `#${i + 1} — ${money(it.price)}\n${spec(it.s)}`).join('\n\n')}\n\nTotal: ${money(tot)}\n\nName:\nPhone / WhatsApp:\nShipping city & country:\n`;
+  location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`Varsity jacket order (${CART.length}) — ${money(tot)}`)}&body=${encodeURIComponent(body)}`;
+};
+function addToCart() {
+  if (!S.size) {
+    toast('Pick a size first');
+    const o = $('#v-size .opts');
+    if (o) { o.classList.remove('err'); void o.offsetWidth; o.classList.add('err'); }
+    V.size.scrollTop = 0;
+    return;
+  }
+  const it = { s: clone(S), price: price().total };
+  const cart = $('#b-cart'), sr = stage.getBoundingClientRect(), sc = sr.width / 1600, r = cart.getBoundingClientRect();
+  flyTo((r.left - sr.left) / sc, (r.top - sr.top) / sc, 50, 50, () => {
+    CART.push(it);
+    setBadge('cart', CART.length);
+    persist();
+    toast(`Added to cart · ${money(it.price)}`);
+  });
+}
+
+/* ---------- more menu: share, export, duplicate ---------- */
+$('#b-more').onclick = (e) => { e.stopPropagation(); $('#more').classList.toggle('open'); cartP.classList.remove('open'); };
+async function share() {
+  const lite = clone(S);
+  let dropped = false;
+  for (const k in lite.d) {
+    const pl = lite.d[k];
+    if (pl.upload.img) dropped = true;
+    if (!active(pl) || pl.mode === 'upload') { delete lite.d[k]; continue; }
+    for (const m of ['name', 'letters', 'symbol', 'upload']) if (m !== pl.mode) delete pl[m];
+  }
+  const url = location.origin + location.pathname + '#d=' + btoa(unescape(encodeURIComponent(JSON.stringify(lite))));
+  history.replaceState(null, '', url);
+  try { await navigator.clipboard.writeText(url); toast(dropped ? 'Link copied — uploaded images stay on this device' : 'Share link copied'); }
+  catch (e) { toast('Link is in the address bar — copy it from there'); }
+}
+async function fontCSS(fams) {
+  if (!fams.length) return '';
+  try {
+    const css = await (await fetch('https://fonts.googleapis.com/css2?' + fams.map((f) => 'family=' + f.replace(/ /g, '+')).join('&') + '&display=block')).text();
+    const blocks = css.split('/*').filter((b) => b.startsWith(' latin */')).map((b) => b.slice(b.indexOf('@font-face')));
+    const out = await Promise.all(blocks.map(async (b) => {
+      const m = b.match(/url\((https:[^)]+)\)/);
+      if (!m) return '';
+      const blob = await (await fetch(m[1])).blob();
+      const data = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+      return b.replace(m[1], data);
+    }));
+    return out.join('\n');
+  } catch (e) { return ''; }
+}
+async function exportPNG() {
+  toast('Preparing your image…', 4000);
+  const v = camView === 'inside' ? 'inside' : camView;
+  const used = new Set(['Graduate']);
+  for (const k in PLACES) { const pl = S.d[k]; if (!active(pl)) continue; if (pl.mode === 'name') used.add(FONT[pl.name.font].g); if (pl.mode === 'letters') used.add(FONT[pl.letters.font].g); }
+  const css = await fontCSS([...used].filter(Boolean));
+  let svg = jacketSVG(S, v, VB, ` width="1200" height="1500" style="--tex:${S.detail / 100}"`);
+  if (css) svg = svg.replace(/(<svg[^>]*>)/, `$1<style>${css}</style>`);
+  const img = new Image();
+  img.onload = () => {
+    const cv = document.createElement('canvas');
+    cv.width = 1200;
+    cv.height = 1500;
+    const g = cv.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 1500);
+    gr.addColorStop(0, '#eceef0');
+    gr.addColorStop(1, '#cfd2d4');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 1200, 1500);
+    g.drawImage(img, 0, 0, 1200, 1500);
+    g.fillStyle = 'rgba(20,20,24,.55)';
+    g.font = '600 28px Figtree, Arial, sans-serif';
+    g.fillText(`${S.name} · ${money(price().total)} · Seam & Crest`, 48, 1460);
+    cv.toBlob((b) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = (S.name || 'varsity-jacket').replace(/[^\w-]+/g, '-').toLowerCase() + '-' + v + '.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('Image downloaded');
+    }, 'image/png');
+  };
+  img.onerror = () => toast('Export failed — try again');
+  img.src = svgURL(svg);
+}
+$$('#more button').forEach((b) => {
+  b.onclick = () => {
+    $('#more').classList.remove('open');
+    const m = b.dataset.m;
+    if (m === 'share') share();
+    if (m === 'export') exportPNG();
+    if (m === 'dup') saveToLib('Duplicated to library');
+    if (m === 'guide') window.open('/size-guide', '_blank');
+  };
+});
+document.addEventListener('click', (e) => {
+  if (!ddw.contains(e.target)) ddw.classList.remove('open');
+  if (!$('#more').contains(e.target)) $('#more').classList.remove('open');
+  if (!cartP.contains(e.target) && !$('#b-cart').contains(e.target)) cartP.classList.remove('open');
+  if (libEl.classList.contains('open') && !libEl.contains(e.target) && !bagBtn.contains(e.target) && !saveBox.contains(e.target) && !$('#more').contains(e.target)) openLib(false);
+});
+
+/* ---------- randomize ---------- */
 const randIc = $('#randIc');
 randIc.innerHTML = I.rand;
 let randRot = 0, rolling = false;
@@ -1098,43 +1831,71 @@ $('#rand').onclick = () => {
   rolling = true;
   randRot += 360;
   randIc.firstElementChild.style.transform = `rotate(${randRot}deg)`;
-  const vis = cards.filter((c) => c.style.display !== 'none' && !c.classList.contains('out'));
-  let target;
-  do { target = Math.random() * LOOKS.length | 0; } while (target === S.look);
+  const items = $$('#side .sb');
   let step = 0, delay = 50;
   const tick = () => {
-    cards.forEach((c) => c.classList.remove('roul'));
-    if (step < 12 && vis.length) {
-      vis[step % vis.length].classList.add('roul');
-      step++;
-      setTimeout(tick, delay);
-      delay += 8;
-      return;
-    }
+    items.forEach((c) => c.classList.remove('roul'));
+    if (step < 14) { items[step % items.length].classList.add('roul'); step++; setTimeout(tick, delay); delay += 8; return; }
     rolling = false;
-    S.look = target;
-    S.grade = Math.random() * 4 | 0;
-    S.real = 55 + (Math.random() * 45 | 0);
-    showLook(target);
+    change((s) => {
+      s.body = Math.random() < 0.55 ? 'Melton Wool' : pick(Object.keys(MAT));
+      s.sleeves = pick(SLEEVES_FOR(s.body));
+      s.sleeveStyle = Math.random() < 0.75 ? 'Set-In' : 'Raglan';
+      s.collar = Math.random() < 0.6 ? pick(['Classic Standup Collar', 'Overlap Standup Collar']) : pick(Object.keys(PR.collar));
+      s.pockets = pick(Object.keys(PR.pockets));
+      s.knit = pick(KNITS);
+      s.cuff = Math.random() < 0.8 ? 'Classic Knit Cuff' : 'Pro Cuff';
+      s.closure = Math.random() < 0.7 ? 'Button' : 'Zipper';
+      s.flap = false;
+      s.inserts = Math.random() < 0.75 ? 'None' : pick(['Single', 'Double']);
+      s.sleeveStripe = Math.random() < 0.25;
+      s.pocketPiping = Math.random() < 0.2;
+      s.shoulderPiping = false;
+      const [, P] = pick(PRESETS);
+      Object.assign(s.c, P);
+      s.c.bandBase = P.body; s.c.hoodOut = P.body; s.c.collarOut = P.sleeves; s.c.inserts = P.sleeves; s.c.stripe = P.knitLines; s.c.piping = P.knitLines;
+      s.grade = Math.random() * 4 | 0;
+    }, { quiet: true });
     applyGrade();
-    applyReal();
-    commit();
+    toast('Fresh jacket rolled — undo brings the last one back');
   };
   tick();
 };
 
-/* init */
-showLook(0, false);
+/* ---------- keyboard ---------- */
+addEventListener('keydown', (e) => {
+  const t = e.target;
+  if (t.isContentEditable) { if (t === nameEl && e.key === 'Enter') { e.preventDefault(); endEdit(); } return; }
+  if (/INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
+  const mod = e.metaKey || e.ctrlKey;
+  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+  if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+  if (e.key === 'ArrowRight') setView(VIEWS[(VIEWS.indexOf(camView) + 1) % 3]);
+  if (e.key === 'ArrowLeft') setView(VIEWS[(VIEWS.indexOf(camView) + 2) % 3]);
+  if (e.key === 'Escape') { cartP.classList.remove('open'); $('#more').classList.remove('open'); openLib(false); }
+});
+
+/* ---------- init ---------- */
+load();
+HIST = [clone(S)];
+hi = 0;
+nameEl.textContent = S.name;
+$('#view').innerHTML = I.view + 'Front';
+setZoom(false);
+showJacket(false);
 applyGrade();
 applyReal();
-applyBody();
-setFraming('full');
 updUndo();
-setSide('Outfits');
-setTab('STYLE');
+renderLib();
+setBadge('heart', FAVS.length, false);
+setBadge('cart', CART.length, false);
+setSide('Collar');
+setTab('MATERIALS');
+refreshMeta();
+updMinis();
 requestAnimationFrame(posInd);
 addEventListener('load', posInd);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(posInd);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { posInd(); showJacket(false); });
 })();
 </script>
 </body>
