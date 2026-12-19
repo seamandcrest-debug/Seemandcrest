@@ -3,8 +3,8 @@ import Footer from './Footer';
 import Reveal from './Reveal';
 import CategoryGrid from './CategoryGrid';
 import { CATEGORIES, CATEGORY_LIST } from '../lib/categories';
+import { SITE, socialMeta } from '../lib/seo';
 
-const SITE = 'https://atelier7.com';
 const DESIGN = '/design-your-own/varsity-jackets';
 const MAIL = 'hello@atelier7.com';
 
@@ -24,8 +24,7 @@ export function categoryMetadata(slug) {
     description: c.description,
     keywords: c.keywords,
     alternates: { canonical: path },
-    openGraph: { title: `${c.title} | Seam & Crest`, description: c.description, url: `${SITE}${path}`, type: 'website' },
-    twitter: { card: 'summary_large_image', title: `${c.title} | Seam & Crest`, description: c.description },
+    ...socialMeta(c.title, c.description, path),
   };
 }
 
@@ -59,6 +58,7 @@ export default function CategoryPage({ slug }) {
             item: {
               '@type': 'Product',
               name: p.name,
+              url: `${SITE}/products/${p.slug}`,
               color: p.colorName,
               material: p.mat,
               brand: { '@type': 'Brand', name: 'Seam & Crest' },

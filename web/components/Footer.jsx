@@ -1,4 +1,5 @@
 import { DESIGN, menu } from '../lib/menus';
+import NewsletterForm from './NewsletterForm';
 
 const WA = process.env.NEXT_PUBLIC_WHATSAPP || '';
 const mail = 'hello@atelier7.com';
@@ -8,6 +9,24 @@ const others = menu('Other Styles');
 const design = menu('Design Your Own');
 const support = menu('Support');
 
+const HELP = [
+  ['Shipping', '/shipping'],
+  ['Returns', '/returns'],
+  ['Size Guide', '/size-guide'],
+  ['Track Order', '/track-order'],
+  ['About', '/about'],
+  ['Contact', '/contact-us'],
+  ['Privacy', '/privacy'],
+  ['Terms', '/terms'],
+];
+
+const SOCIAL = [
+  ['Instagram', 'https://instagram.com/'],
+  ['Facebook', 'https://facebook.com/'],
+  ['TikTok', 'https://tiktok.com/'],
+  ['YouTube', 'https://youtube.com/'],
+];
+
 function Links({ items }) {
   return (
     <ul>
@@ -15,6 +34,15 @@ function Links({ items }) {
         <li key={href}><a href={href}>{label}</a></li>
       ))}
     </ul>
+  );
+}
+
+function PayIcon({ name, children }) {
+  return (
+    <span className="ft-pay-icon" title={name}>
+      {children}
+      <span className="sr-only">{name}</span>
+    </span>
   );
 }
 
@@ -33,6 +61,14 @@ export default function Footer() {
           </div>
         </div>
 
+        <section className="ft-news" aria-labelledby="newsletter-heading">
+          <div>
+            <h2 id="newsletter-heading">Get 10% off your first order</h2>
+            <p>Leave your email and we will send the first-order offer. No spam, and you can ask us to remove it anytime.</p>
+          </div>
+          <NewsletterForm />
+        </section>
+
         <div className="ft">
           <div className="ft-brand">
             <a className="logo" href="/">
@@ -47,7 +83,9 @@ export default function Footer() {
               <li><a href="/contact-us">Contact form →</a></li>
             </ul>
             <div className="ft-social">
-              <a href="https://instagram.com/" rel="noopener noreferrer">Instagram</a>
+              {SOCIAL.map(([label, href]) => (
+                <a key={label} href={href} rel="noopener noreferrer" aria-label={label}>{label}</a>
+              ))}
             </div>
           </div>
 
@@ -70,9 +108,35 @@ export default function Footer() {
           </nav>
         </div>
 
+        <div className="ft-pay" aria-label="Payment methods">
+          <PayIcon name="Visa">
+            <svg viewBox="0 0 48 16" width="42" height="14" aria-hidden="true">
+              <text x="0" y="13" fill="currentColor" fontSize="13" fontWeight="800" fontFamily="Arial, sans-serif">VISA</text>
+            </svg>
+          </PayIcon>
+          <PayIcon name="Mastercard">
+            <svg viewBox="0 0 36 22" width="32" height="20" aria-hidden="true">
+              <circle cx="13" cy="11" r="8" fill="#eb001b" />
+              <circle cx="23" cy="11" r="8" fill="#f79e1b" />
+            </svg>
+          </PayIcon>
+          <PayIcon name="Bank transfer">
+            <span>Bank transfer</span>
+          </PayIcon>
+          <PayIcon name="Cash on delivery">
+            <span>COD</span>
+          </PayIcon>
+        </div>
+
+        <nav className="ft-help" aria-label="Help and policies">
+          {HELP.map(([label, href]) => (
+            <a key={href} href={href}>{label}</a>
+          ))}
+        </nav>
+
         <div className="fb">
           <span>© {new Date().getFullYear()} Seam & Crest. All rights reserved.</span>
-          <span>Made to order · Production 2–4 weeks</span>
+          <span>Made to order · Production 10–12 days</span>
         </div>
       </div>
     </footer>

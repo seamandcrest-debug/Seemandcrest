@@ -39,15 +39,6 @@ export default function Nav({ variant = 'home', current }) {
         <a className="logo" href="/" onClick={close}>
           <img src="/images/logo.png" alt="Seam & Crest" />
         </a>
-        <button
-          className="nav-toggle"
-          type="button"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span />
-        </button>
         <nav className="links" aria-label="Primary">
           {MENUS.map((m) => {
             const items = m.items || [];
@@ -118,6 +109,15 @@ export default function Nav({ variant = 'home', current }) {
             Design your jacket
           </a>
         )}
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span />
+        </button>
       </div>
     </header>
   );

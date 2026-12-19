@@ -171,7 +171,7 @@ export const CATEGORIES = {
       ['Are leather bomber jackets warm?', 'Yes. Lambskin, cowhide and goatskin hold body heat and block wind, and every leather bomber has a quilted satin lining for cold days.'],
       ['Can I customize my bomber jacket?', 'Yes. Add names, numbers, embroidered or chenille patches and a printed lining. Tell us in the order notes and we send a design proof before production.'],
       ['How should a bomber jacket fit?', 'It should sit at the waist with sleeves ending at the wrist and allow a light layer underneath. If you are between sizes, choose the larger one.'],
-      ['How long does delivery take?', 'Production usually takes 2–4 weeks after you approve the proof. Shipping then takes 3–10 business days with FedEx, DHL or UPS.'],
+      ['How long does delivery take?', 'Production usually takes 10–12 days after you approve the proof. Shipping then takes 3–10 business days with FedEx, DHL or UPS.'],
     ],
   },
 
@@ -211,7 +211,7 @@ export const CATEGORIES = {
       ['Are your puffer jackets waterproof?', 'The shells are water-resistant with a DWR coating, so they handle light rain and snow. They are not fully seam-sealed rainwear.'],
       ['Can I add a logo to a puffer jacket?', 'Yes. Chest and sleeve embroidery are stitched directly; back graphics are applied as a patch so the baffles stay sealed.'],
       ['How do I wash a puffer jacket?', 'Machine wash cold on a gentle cycle with the zip closed, then tumble dry low with a couple of clean tennis balls to restore the loft.'],
-      ['How long does delivery take?', 'Production usually takes 2–4 weeks after you approve the proof. Shipping then takes 3–10 business days with FedEx, DHL or UPS.'],
+      ['How long does delivery take?', 'Production usually takes 10–12 days after you approve the proof. Shipping then takes 3–10 business days with FedEx, DHL or UPS.'],
     ],
   },
 
@@ -251,7 +251,7 @@ export const CATEGORIES = {
       ['Will the denim shrink?', 'The fabric is pre-washed, so shrinkage is minimal. Wash cold and hang dry to keep the fit and colour.'],
       ['Can I add embroidery or patches?', 'Yes. Chain-stitch names, large back embroidery and sew-on patches all work; we send a proof before production.'],
       ['How should a denim jacket fit?', 'It should end at the hip with sleeves at the wrist bone and allow a tee or light sweater underneath.'],
-      ['How long does delivery take?', 'Production usually takes 2–4 weeks after you approve the proof. Shipping then takes 3–10 business days with FedEx, DHL or UPS.'],
+      ['How long does delivery take?', 'Production usually takes 10–12 days after you approve the proof. Shipping then takes 3–10 business days with FedEx, DHL or UPS.'],
     ],
   },
 };
@@ -265,7 +265,7 @@ const V = (slug, name, color, sleeve, trim, colorName, price, rating, reviews, e
 
 const VARSITY_FAQ = [
   ['Can I add my school name, letter and number?', 'Yes. Chenille letters, embroidered names, sleeve numbers and back arch lettering are available on every varsity jacket. We send a free design proof before production.'],
-  ['How long does a custom varsity jacket take?', 'Production usually takes 2–4 weeks after you approve the proof, then 3–10 business days for tracked shipping.'],
+  ['How long does a custom varsity jacket take?', 'Production usually takes 10–12 days after you approve the proof, then 3–10 business days for tracked shipping.'],
   ['What sizes are available?', 'Unisex XS to 6XL, plus made-to-measure if you send us your chest, sleeve and length measurements.'],
 ];
 

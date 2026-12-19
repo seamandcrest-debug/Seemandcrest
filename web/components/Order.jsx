@@ -91,7 +91,7 @@ export default function Order() {
           <h2>Order your design</h2>
           <p>
             Review the live total, confirm fit, and place the order. Made to order — typical production
-            2–4 weeks.
+            10–12 days.
           </p>
         </div>
         <div id="ord">

@@ -1,15 +1,19 @@
 const STEPS = [
   {
-    title: 'Choose a base',
-    body: 'Select a varsity silhouette and a starting colorway from the shop — or jump straight into the design lab.',
+    title: 'Choose a style',
+    body: 'Pick varsity, bomber, or another silhouette, then set wool, leather, satin, or fleece.',
   },
   {
-    title: 'Build every detail',
-    body: 'Set body and sleeve materials, rib colors, chenille or embroidery, names, and numbers with a live preview.',
+    title: 'Set the colors',
+    body: 'Body, sleeves, collar, cuffs, and hem each take their own color.',
   },
   {
-    title: 'Order with clarity',
-    body: 'See the real total as you add options. Production is made to order with tracked shipping and size guidance.',
+    title: 'Add identity',
+    body: 'Chenille letters, names, numbers, and logos go on before anything is cut.',
+  },
+  {
+    title: 'Preview and order',
+    body: 'The live jacket and the total update together. One jacket or a full team set.',
   },
 ];
 
@@ -18,16 +22,20 @@ export default function HowItWorks() {
     <section id="how" className="section rv" aria-labelledby="how-heading">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="how-heading">How custom ordering works</h2>
-          <p>A straight path from idea to jacket — without promo banners getting in the way.</p>
+          <span className="kicker">Online builder</span>
+          <h2 id="how-heading">Design your own jacket</h2>
+          <p>The same path for one person, a class, or a brand.</p>
         </div>
         <div className="steps">
           {STEPS.map((s) => (
-            <div className="step" key={s.title}>
+            <div className="step glass" key={s.title}>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
             </div>
           ))}
+        </div>
+        <div className="more-link">
+          <a className="btn acc" href="/design-your-own/varsity-jackets">Open the builder</a>
         </div>
       </div>
     </section>

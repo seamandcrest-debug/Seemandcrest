@@ -22,6 +22,7 @@ export const MENUS = [
       ['Embroidery & Patches', '/patches-embroidery'],
       ['How to Customize', '/how-to-customize'],
       ['FAQs', '/faqs'],
+      ['Customer Reviews', '/reviews'],
       ['Photo Gallery', '/customer-photos'],
       ['Track Your Order', '/track-order'],
       ['Contact Us', '/contact-us'],

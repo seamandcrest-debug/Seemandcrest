@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: 'How long does production take?',
-    a: 'Most made-to-order varsity jackets take about 2–4 weeks in production, plus courier transit.',
+    a: 'Most made-to-order varsity jackets take about 10–12 days in production, plus courier transit.',
   },
 ];
 
@@ -57,7 +57,7 @@ export default function JsonLd() {
       '@type': 'ListItem',
       position: i + 1,
       name: p.name,
-      url: `${DESIGN}?start=${p.slug}`,
+      url: `${SITE}/products/${p.slug}`,
     })),
   };
 
@@ -82,7 +82,7 @@ export default function JsonLd() {
       priceCurrency: 'USD',
       price: String(p.price),
       availability: 'https://schema.org/PreOrder',
-      url: `${DESIGN}?start=${p.slug}`,
+      url: `${SITE}/products/${p.slug}`,
     },
     aggregateRating: {
       '@type': 'AggregateRating',

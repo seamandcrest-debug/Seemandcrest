@@ -3,15 +3,17 @@ import Footer from '../../../components/Footer';
 import DesignLab from '../../../components/DesignLab';
 import Reveal from '../../../components/Reveal';
 import { BRAND } from '../../../lib/jacket';
+import { SITE, socialMeta } from '../../../lib/seo';
 
-const SITE = 'https://atelier7.com';
 const PATH = '/design-your-own/varsity-jackets';
 const URL = `${SITE}${PATH}`;
+const TITLE = 'Design Your Own Varsity Jacket';
+const DESCRIPTION =
+  'Design a custom varsity or letterman jacket online. Melton wool, leather sleeves, live preview, honest pricing — no fake discounts. Made to order.';
 
 export const metadata = {
-  title: 'Design Your Own Varsity Jacket',
-  description:
-    'Design a custom varsity or letterman jacket online. Melton wool, leather sleeves, live preview, honest pricing — no fake discounts. Made to order.',
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     'design your own varsity jacket',
     'custom letterman jacket builder',
@@ -20,18 +22,7 @@ export const metadata = {
     'letterman jacket online',
   ],
   alternates: { canonical: PATH },
-  openGraph: {
-    title: 'Design Your Own Varsity Jacket | ATELIER 7',
-    description:
-      'Live varsity design lab — materials, colours, patches, size, and checkout. Honest prices.',
-    url: URL,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Design Your Own Varsity Jacket | ATELIER 7',
-    description: 'Locked varsity design lab with live preview and honest totals.',
-  },
+  ...socialMeta(TITLE, DESCRIPTION, PATH),
 };
 
 const LAB_JSON = {

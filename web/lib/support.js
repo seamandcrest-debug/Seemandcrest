@@ -73,7 +73,7 @@ export const CUSTOMIZE_STEPS = [
   ['Add names & patches', 'Place chenille letters, embroidered names, sleeve numbers and back lettering.'],
   ['Pick your size', 'Use the size guide or choose made-to-measure and send us your measurements.'],
   ['Approve your proof', 'We email a detailed digital proof within 24–48 hours. Production starts only after you approve it.'],
-  ['Production & delivery', 'Your jacket is cut and sewn in 2–4 weeks, then shipped with tracking in 3–10 business days.'],
+  ['Production & delivery', 'Your jacket is cut and sewn in 10–12 days, then shipped with tracking in 3–10 business days.'],
 ];
 
 export const FAQ_GROUPS = [
@@ -94,7 +94,7 @@ export const FAQ_GROUPS = [
     ['Are sizes unisex?', 'Yes, all jackets are cut in unisex sizes from XS to 6XL.'],
   ]],
   ['Production & shipping', [
-    ['How long does production take?', 'Usually 2–4 weeks after proof approval. Rush production is available on request.'],
+    ['How long does production take?', 'Usually 10–12 days after proof approval. Rush production is available on request.'],
     ['How long does shipping take?', '3–10 business days with FedEx, DHL or UPS. You receive a tracking number when your jacket ships.'],
     ['Do you ship internationally?', 'Yes, we ship worldwide. Import duties, if any, are charged by your local customs office.'],
   ]],

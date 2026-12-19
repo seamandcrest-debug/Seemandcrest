@@ -13,7 +13,7 @@ const POINTS = [
 export default function ProductDev() {
   return (
     <section id="product-dev" className="section product-dev rv" aria-labelledby="product-dev-heading">
-      <div className="wrap product-dev-grid">
+      <div className="wrap product-dev-grid glass">
         <div className="product-dev-copy">
           <p className="product-dev-kicker">Product development</p>
           <h2 id="product-dev-heading">From sketch to finished letterman — no guesswork</h2>

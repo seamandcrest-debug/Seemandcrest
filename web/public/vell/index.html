@@ -1345,7 +1345,7 @@ function renderSize() {
   h += `<div class="lbl">Special instructions</div><textarea class="inp" id="noteIn" maxlength="600" placeholder="Anything we should know: team name spelling, deadline, patch placement…">${esc(S.note)}</textarea>`;
   h += `<div class="tot"><span>Total · ${S.size ? (S.size === 'Custom' ? 'custom fit' : 'size ' + S.size) : 'no size yet'}</span><b id="sizeTot">${money(pr.total)}</b></div>`;
   h += `<button class="ob" id="addCart">Add to cart · ${money(pr.total)}</button>`;
-  h += '<p class="note">Production takes 2–4 weeks. We email a proof of your jacket and confirm before anything is cut. <a href="/size-guide">Size guide</a></p>';
+  h += '<p class="note">Production takes 10–12 days. We email a proof of your jacket and confirm before anything is cut. <a href="/size-guide">Size guide</a></p>';
   V.size.innerHTML = h;
 }
 

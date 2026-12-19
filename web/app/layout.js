@@ -1,16 +1,19 @@
 import './globals.css';
 import { DEFS } from '../lib/defs';
+import WhatsAppButton from '../components/WhatsAppButton';
+import { SITE, socialMeta } from '../lib/seo';
 
-const SITE = 'https://atelier7.com';
+const HOME_TITLE = 'ATELIER 7 | Custom Varsity & Letterman Jackets';
+const HOME_DESCRIPTION =
+  'Design custom varsity and letterman jackets in melton wool and leather. Honest pricing, no fake discounts, made to order for schools, teams, and individuals. Ships worldwide.';
 
 export const metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: 'ATELIER 7 | Custom Varsity & Letterman Jackets',
+    default: HOME_TITLE,
     template: '%s | ATELIER 7',
   },
-  description:
-    'Design custom varsity and letterman jackets in melton wool and leather. Honest pricing, no fake discounts, made to order for schools, teams, and individuals. Ships worldwide.',
+  description: HOME_DESCRIPTION,
   keywords: [
     'custom varsity jacket',
     'letterman jacket',
@@ -22,19 +25,10 @@ export const metadata = {
   ],
   authors: [{ name: 'ATELIER 7' }],
   creator: 'ATELIER 7',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: SITE,
-    siteName: 'ATELIER 7',
-    title: 'ATELIER 7 | Custom Varsity & Letterman Jackets',
-    description:
-      'Custom varsity and letterman jackets — wool, leather, and your colors. Design online. Made to order.',
-  },
+  icons: { icon: '/images/logo.png', apple: '/images/logo.png' },
+  ...socialMeta(HOME_TITLE, 'Custom varsity and letterman jackets — wool, leather, and your colors. Design online. Made to order.', '/'),
   twitter: {
-    card: 'summary_large_image',
-    title: 'ATELIER 7 | Custom Varsity & Letterman Jackets',
-    description: 'Design a custom varsity jacket online. Melton wool, leather sleeves, honest pricing.',
+    ...socialMeta(HOME_TITLE, 'Design a custom varsity jacket online. Melton wool, leather sleeves, honest pricing.', '/').twitter,
   },
   robots: {
     index: true,
@@ -60,6 +54,7 @@ export default function RootLayout({ children }) {
       <body>
         <div dangerouslySetInnerHTML={{ __html: DEFS }} />
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );

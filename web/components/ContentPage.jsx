@@ -1,8 +1,7 @@
 import Nav from './Nav';
 import Footer from './Footer';
 import Reveal from './Reveal';
-
-const SITE = 'https://atelier7.com';
+import { SITE, socialMeta } from '../lib/seo';
 
 export function pageMetadata(path, title, description, keywords = []) {
   return {
@@ -10,8 +9,7 @@ export function pageMetadata(path, title, description, keywords = []) {
     description,
     keywords,
     alternates: { canonical: path },
-    openGraph: { title: `${title} | Seam & Crest`, description, url: `${SITE}${path}`, type: 'website' },
-    twitter: { card: 'summary_large_image', title: `${title} | Seam & Crest`, description },
+    ...socialMeta(title, description, path),
   };
 }
 

@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: 'How long does production take?',
-    a: 'Most made-to-order varsity jackets take about 2–4 weeks in production, plus courier transit. Rush options may be available depending on capacity — ask before you order if you have a hard deadline.',
+    a: 'Most made-to-order varsity jackets take about 10–12 days in production, plus courier transit. Rush options may be available depending on capacity — ask before you order if you have a hard deadline.',
   },
   {
     q: 'Can schools and teams order together?',
