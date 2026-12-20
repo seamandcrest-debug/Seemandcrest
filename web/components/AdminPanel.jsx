@@ -481,6 +481,14 @@ export default function AdminPanel() {
           />
         </label>
         {error ? <p className="pp-order-error" role="alert">{error}</p> : null}
+        <p className="auth-forgot">
+          <a
+            className="btn ghost"
+            href={email.trim() ? `/forgot-password?email=${encodeURIComponent(email.trim())}&next=/admin` : '/forgot-password?next=/admin'}
+          >
+            Forgot password
+          </a>
+        </p>
         <button className="btn acc" type="submit" disabled={busy || !email.trim() || !password}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>

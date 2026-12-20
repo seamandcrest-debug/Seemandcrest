@@ -50,7 +50,7 @@ npm install && npm run dev           # http://localhost:3000
 ```
 If the API is unreachable the homepage, category grids, and product pages fall back to the local catalog. Place order posts to the API.
 
-Customer pages: `/login`, `/signup`, `/cart`, `/profile`. An account is optional. Guests can add to cart and order. Guest carts stay in localStorage. Signed-in carts save to the database. The profile page lists orders for that account, including earlier guest orders with the same email. If the tables are missing, run `supabase/accounts.sql`.
+Customer pages: `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/cart`, `/profile`. An account is optional. Guests can add to cart and order. Guest carts stay in localStorage. Signed-in carts save to the database. The profile page lists orders for that account, including earlier guest orders with the same email. If the tables are missing, run `supabase/accounts.sql`.
 
 Owner page: `http://localhost:3000/admin`. It is not linked in the store nav. Sign in with the Supabase Auth Gmail and password for an email listed in `ADMIN_EMAILS`. From that page the owner can add, edit, and delete catalog products, and upload product photos. Catalog orders use the live database price. Products without photos keep the generated jacket drawing.
 

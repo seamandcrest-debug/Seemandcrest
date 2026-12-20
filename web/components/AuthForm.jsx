@@ -1,6 +1,7 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
+import { watchSession } from '../lib/account';
 import { syncCartForSession } from '../lib/cart';
 
 export default function AuthForm({ mode }) {
@@ -11,6 +12,18 @@ export default function AuthForm({ mode }) {
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(!signup);
+
+  useEffect(() => {
+    if (signup) return undefined;
+    return watchSession((session) => {
+      if (session) {
+        window.location.replace('/profile');
+        return;
+      }
+      setChecking(false);
+    });
+  }, [signup]);
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -53,10 +66,15 @@ export default function AuthForm({ mode }) {
       setError(
         message === 'Invalid login credentials' ? 'Email or password is wrong.'
           : message === 'Email not confirmed' ? 'Confirm your email first, then sign in.'
-            : message,
+            : /rate limit/i.test(message) ? 'Too many emails were sent just now. Wait a few minutes, then try again.'
+              : message,
       );
     }
     setBusy(false);
+  }
+
+  if (!signup && checking) {
+    return <p>Checking sign-in…</p>;
   }
 
   return (
@@ -87,6 +105,16 @@ export default function AuthForm({ mode }) {
           minLength={6}
         />
       </label>
+      {!signup ? (
+        <p className="auth-forgot">
+          <a
+            className="btn ghost"
+            href={email.trim() ? `/forgot-password?email=${encodeURIComponent(email.trim())}` : '/forgot-password'}
+          >
+            Forgot password
+          </a>
+        </p>
+      ) : null}
       {error ? <p className="pp-order-error" role="alert">{error}</p> : null}
       {note ? <p className="pp-order-ok" role="status">{note}</p> : null}
       <button className="btn acc" type="submit" disabled={busy}>
