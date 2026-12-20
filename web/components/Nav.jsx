@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore, store } from '../lib/store';
 import { MENUS, DESIGN } from '../lib/menus';
+import AccountNav from './AccountNav';
 
 const canHover = () => matchMedia('(hover: hover) and (min-width: 1081px)').matches;
 
@@ -109,6 +110,7 @@ export default function Nav({ variant = 'home', current }) {
             Design your jacket
           </a>
         )}
+        <AccountNav lab={lab} />
         <button
           className="nav-toggle"
           type="button"

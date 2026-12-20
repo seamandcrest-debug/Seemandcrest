@@ -2,9 +2,13 @@
 import { useMemo, useState } from 'react';
 import { SIZES } from '../lib/categories';
 import { recommendSize, toCm, toKg } from '../lib/size-from-body';
+import { postOrder } from '../lib/api';
+import { addCatalogItem } from '../lib/cart';
 
 const MAIL = 'hello@atelier7.com';
 const WA = process.env.NEXT_PUBLIC_WHATSAPP || '';
+const PAYMENTS = ['Cash on delivery', 'Bank transfer', 'Card'];
+const RX = { email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/, phone: /^\+?[\d\s()-]{7,20}$/ };
 
 function Stars({ value }) {
   return (
@@ -22,6 +26,16 @@ export default function ProductView({ product }) {
   const [heightUnit, setHeightUnit] = useState('cm');
   const [weightUnit, setWeightUnit] = useState('kg');
   const [note, setNote] = useState('');
+  const [qty, setQty] = useState(1);
+  const [pay, setPay] = useState(PAYMENTS[0]);
+  const [ack, setAck] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [placed, setPlaced] = useState(null);
+  const [cartNote, setCartNote] = useState('');
+  const [customer, setCustomer] = useState({
+    name: '', phone: '', email: '', country: '', city: '', address: '',
+  });
 
   const heightCm = toCm(height, heightUnit);
   const weightKg = toKg(weight, weightUnit);
@@ -55,21 +69,90 @@ export default function ProductView({ product }) {
     setWeightUnit(next);
   }
 
-  function order(e) {
-    e.preventDefault();
+  const fieldError = (key) => {
+    const value = customer[key].trim();
+    if (!value) return 'Required';
+    if (key === 'email' && !RX.email.test(value)) return 'Enter a valid email';
+    if (key === 'phone' && !RX.phone.test(value)) return 'Enter a valid phone';
+    if (key === 'address' && value.length < 5) return 'Enter the full address';
+    if ((key === 'name' || key === 'country' || key === 'city') && value.length < 2) return 'Required';
+    return '';
+  };
+  const formReady = size && ack && Object.keys(customer).every((key) => !fieldError(key));
+
+  async function addToCart() {
     if (!size) {
-      setNote((n) => n);
       document.getElementById('pp-size-error')?.focus();
       return;
     }
-    window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Order request — ' + product.name)}&body=${encodeURIComponent(orderMessage)}`;
+    await addCatalogItem({
+      slug: product.slug,
+      name: product.name,
+      size,
+      quantity: qty,
+      price: product.price,
+      colorName: product.colorName,
+      image: product.views.find((item) => item.src)?.src || '',
+    });
+    setCartNote('Added to cart. You can check out as a guest.');
+  }
+
+  function focusCheckout() {
+    if (!size) {
+      document.getElementById('pp-size-error')?.focus();
+      return;
+    }
+    document.getElementById('pp-checkout')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('pp-name')?.focus();
+  }
+
+  async function placeOrder(e) {
+    e?.preventDefault();
+    if (!size) {
+      document.getElementById('pp-size-error')?.focus();
+      return;
+    }
+    if (!formReady) {
+      focusCheckout();
+      setErr('Fill in your details, choose a payment method, and confirm this is made to order.');
+      return;
+    }
+    setBusy(true);
+    setErr('');
+    try {
+      const result = await postOrder({
+        customer: {
+          name: customer.name.trim(),
+          phone: customer.phone.trim(),
+          email: customer.email.trim(),
+          country: customer.country.trim(),
+          city: customer.city.trim(),
+          address: customer.address.trim(),
+        },
+        product: { slug: product.slug, size },
+        quantity: qty,
+        payment: pay,
+        notes: note.trim(),
+        ack: true,
+      });
+      setPlaced(result);
+    } catch (x) {
+      setErr(x.message || 'Could not place the order');
+    }
+    setBusy(false);
   }
 
   return (
     <div className="pp">
       <div className="wrap pp-grid">
         <div className="pp-gallery">
-          <div className="pp-stage" dangerouslySetInnerHTML={{ __html: current.svg }} />
+          <div className="pp-stage">
+            {current.src ? (
+              <img src={current.src} alt={current.alt || product.name} />
+            ) : (
+              <div dangerouslySetInnerHTML={{ __html: current.svg }} />
+            )}
+          </div>
           {product.views.length > 1 ? (
             <div className="pp-thumbs" role="group" aria-label="Product views">
               {product.views.map((item, i) => (
@@ -81,7 +164,11 @@ export default function ProductView({ product }) {
                   aria-label={item.label}
                   onClick={() => setView(i)}
                 >
-                  <span dangerouslySetInnerHTML={{ __html: item.svg }} />
+                  {item.src ? (
+                    <img src={item.src} alt="" />
+                  ) : (
+                    <span dangerouslySetInnerHTML={{ __html: item.svg }} />
+                  )}
                 </button>
               ))}
             </div>
@@ -115,6 +202,12 @@ export default function ProductView({ product }) {
               ))}
             </div>
             {!size ? <p id="pp-size-error" className="pp-hint" tabIndex={-1}>Choose a size, or use height and weight below.</p> : null}
+            <div className="pp-cart-actions">
+              <button type="button" className="btn" onClick={addToCart} disabled={!size}>Add to cart</button>
+              <a className="btn" href="/cart">View cart</a>
+            </div>
+            {cartNote ? <p className="pp-order-ok" role="status">{cartNote} <a href="/cart">Open cart</a></p> : null}
+            <p className="pp-hint">No account needed to add to cart or place an order.</p>
           </div>
 
           <ul className="pp-bullets">
@@ -178,20 +271,68 @@ export default function ProductView({ product }) {
             </div>
           </form>
 
-          <label className="pp-note">
-            Notes <small>(optional)</small>
-            <input
-              type="text"
-              maxLength={160}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              placeholder="Name, number, or patch idea"
-            />
-          </label>
-
-          <button type="button" className="btn acc pp-order" onClick={order} disabled={!size}>
-            Order this jacket
-          </button>
+          <form id="pp-checkout" className="pp-checkout" onSubmit={placeOrder}>
+            <h2>Place this order</h2>
+            <p>We save the order, then send a design proof before production. Typical production is 10–12 days.</p>
+            <div className="pp-checkout-grid">
+              {[
+                ['name', 'Full name', 'pp-name'],
+                ['phone', 'Phone / WhatsApp', 'pp-phone'],
+                ['email', 'Email', 'pp-email'],
+                ['country', 'Country', 'pp-country'],
+                ['city', 'City', 'pp-city'],
+                ['address', 'Full address', 'pp-address'],
+              ].map(([key, label, id]) => (
+                <label key={key} className={key === 'address' ? 'wide' : undefined}>
+                  {label}
+                  <input
+                    id={id}
+                    type={key === 'email' ? 'email' : 'text'}
+                    autoComplete={key === 'address' ? 'street-address' : key}
+                    value={customer[key]}
+                    onChange={(e) => setCustomer((c) => ({ ...c, [key]: e.target.value }))}
+                  />
+                </label>
+              ))}
+            </div>
+            <div className="pp-qty">
+              Quantity
+              <button type="button" onClick={() => setQty((n) => Math.max(1, n - 1))} aria-label="Decrease quantity">−</button>
+              <b>{qty}</b>
+              <button type="button" onClick={() => setQty((n) => Math.min(10, n + 1))} aria-label="Increase quantity">+</button>
+            </div>
+            <label className="pp-note">
+              Notes <small>(optional)</small>
+              <input
+                type="text"
+                maxLength={160}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Name, number, or patch idea"
+              />
+            </label>
+            <div className="pp-pay" role="radiogroup" aria-label="Payment method">
+              {PAYMENTS.map((method) => (
+                <label key={method}>
+                  <input type="radio" name="pay" checked={pay === method} onChange={() => setPay(method)} />
+                  {method}
+                </label>
+              ))}
+            </div>
+            <label className="pp-ack">
+              <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} />
+              I understand this jacket is made to order
+            </label>
+            {err ? <p className="pp-order-error" role="alert">{err}</p> : null}
+            {placed ? (
+              <p className="pp-order-ok" role="status">
+                Order saved. Your order number is <strong>{placed.id}</strong>. Total ${placed.total}. Track it with this number and your email.
+              </p>
+            ) : null}
+            <button type="submit" className="btn acc pp-order" disabled={!size || busy}>
+              {busy ? 'Placing…' : 'Place order'}
+            </button>
+          </form>
           {WA ? (
             <a
               className={'btn pp-order' + (!size ? ' is-disabled' : '')}
@@ -203,7 +344,16 @@ export default function ProductView({ product }) {
             >
               Order on WhatsApp
             </a>
-          ) : null}
+          ) : (
+            <a
+              className={'btn pp-order' + (!size ? ' is-disabled' : '')}
+              href={size ? `mailto:${MAIL}?subject=${encodeURIComponent('Order request — ' + product.name)}&body=${encodeURIComponent(orderMessage)}` : undefined}
+              aria-disabled={!size}
+              onClick={(e) => { if (!size) e.preventDefault(); }}
+            >
+              Email this order
+            </a>
+          )}
 
           <ul className="pp-trust">
             <li>Ships worldwide</li>
@@ -229,7 +379,10 @@ export default function ProductView({ product }) {
           <strong>${product.price}</strong>
           <span>{size ? `Size ${size}` : 'Choose a size'}</span>
         </div>
-        <button type="button" className="btn acc" onClick={order} disabled={!size}>Order this jacket</button>
+        <button type="button" className="btn" onClick={addToCart} disabled={!size}>Add to cart</button>
+        <button type="button" className="btn acc" onClick={formReady ? placeOrder : focusCheckout} disabled={!size || busy}>
+          {busy ? 'Placing…' : 'Place order'}
+        </button>
       </div>
     </div>
   );

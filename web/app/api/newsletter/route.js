@@ -1,19 +1,5 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import path from 'node:path';
-
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const FILE = path.join(process.cwd(), '.newsletter-signups.json');
-
-async function readSignups() {
-  try {
-    const raw = await readFile(FILE, 'utf8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    if (err && err.code === 'ENOENT') return [];
-    throw err;
-  }
-}
 
 export async function POST(request) {
   let body;
@@ -29,17 +15,23 @@ export async function POST(request) {
   }
 
   try {
-    const signups = await readSignups();
-    if (!signups.some((row) => row.email === email)) {
-      signups.push({ email, createdAt: new Date().toISOString(), offer: 'first-order-10' });
-      await mkdir(path.dirname(FILE), { recursive: true });
-      await writeFile(FILE, JSON.stringify(signups, null, 2));
+    const res = await fetch(`${API}/api/newsletter`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return Response.json(
+        { error: data.error || 'Could not save your email. Write to hello@atelier7.com and we will send the offer.' },
+        { status: res.status === 400 ? 400 : 503 },
+      );
     }
     return Response.json({ ok: true });
   } catch {
     return Response.json(
       { error: 'Could not save your email. Write to hello@atelier7.com and we will send the offer.' },
-      { status: 500 },
+      { status: 503 },
     );
   }
 }

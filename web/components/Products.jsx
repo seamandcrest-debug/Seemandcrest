@@ -40,10 +40,10 @@ export default function Products() {
   const [list, setList] = useState(SEED);
 
   useEffect(() => {
-    fetchProducts()
+    fetchProducts({ featured: '1' })
       .then((p) => {
-        const varsity = (p || []).filter((x) => x.style === 'varsity');
-        if (varsity.length) setList(varsity);
+        const featured = (p || []).filter((x) => x.featured !== false);
+        if (featured.length) setList(featured);
       })
       .catch(() => {});
   }, []);
@@ -59,6 +59,7 @@ export default function Products() {
         <div className="pgrid">
           {list.slice(0, 8).map((p) => {
             const design = toDesign(p);
+            const photo = Array.isArray(p.images) ? p.images[0] : '';
             return (
               <article key={p.slug} className="product">
                 <a
@@ -66,15 +67,21 @@ export default function Products() {
                   href={productHref(p.slug)}
                   aria-label={`View ${p.name}`}
                 >
-                  <div
-                    className="pv product-front"
-                    dangerouslySetInnerHTML={{ __html: jsvg(design) }}
-                  />
-                  <div
-                    className="pv product-back"
-                    aria-hidden="true"
-                    dangerouslySetInnerHTML={{ __html: jsvg(design, { back: true }) }}
-                  />
+                  {photo ? (
+                    <img className="product-photo" src={photo} alt="" />
+                  ) : (
+                    <>
+                      <div
+                        className="pv product-front"
+                        dangerouslySetInnerHTML={{ __html: jsvg(design) }}
+                      />
+                      <div
+                        className="pv product-back"
+                        aria-hidden="true"
+                        dangerouslySetInnerHTML={{ __html: jsvg(design, { back: true }) }}
+                      />
+                    </>
+                  )}
                 </a>
                 <h3 className="product-name"><a href={productHref(p.slug)}>{p.name}</a></h3>
                 <p className="product-meta">{p.leather_label} · {p.color_name}</p>

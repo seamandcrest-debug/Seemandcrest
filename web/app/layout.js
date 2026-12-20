@@ -1,6 +1,7 @@
 import './globals.css';
 import { DEFS } from '../lib/defs';
 import WhatsAppButton from '../components/WhatsAppButton';
+import CartBoot from '../components/CartBoot';
 import { SITE, socialMeta } from '../lib/seo';
 
 const HOME_TITLE = 'ATELIER 7 | Custom Varsity & Letterman Jackets';
@@ -31,9 +32,10 @@ export const metadata = {
     ...socialMeta(HOME_TITLE, 'Design a custom varsity jacket online. Melton wool, leather sleeves, honest pricing.', '/').twitter,
   },
   robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
   },
   alternates: { canonical: '/' },
 };
@@ -53,6 +55,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <div dangerouslySetInnerHTML={{ __html: DEFS }} />
+        <CartBoot />
         {children}
         <WhatsAppButton />
       </body>

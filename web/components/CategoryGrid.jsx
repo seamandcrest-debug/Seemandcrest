@@ -1,7 +1,8 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CATEGORIES } from '../lib/categories';
-import { productHref } from '../lib/products';
+import { catalogCard, productHref } from '../lib/products';
+import { fetchProducts } from '../lib/api';
 
 const SORTS = [
   ['featured', 'Featured'],
@@ -22,20 +23,44 @@ export default function CategoryGrid({ slug }) {
   const cat = CATEGORIES[slug];
   const [mat, setMat] = useState('All');
   const [sort, setSort] = useState('featured');
+  const [live, setLive] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const params = slug === 'varsity-jackets' ? { style: 'varsity' } : { category: slug };
+    fetchProducts(params)
+      .then((rows) => {
+        if (!cancelled) setLive(Object.fromEntries((rows || []).map((row) => [row.slug, row])));
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [slug]);
+
+  const products = useMemo(() => {
+    if (!live) return cat.products;
+    const localBySlug = Object.fromEntries(cat.products.map((p) => [p.slug, p]));
+    const hubSlugs = new Set(cat.products.map((p) => p.slug));
+    const rows = Object.values(live).filter((row) => (
+      slug === 'varsity-jackets'
+        ? hubSlugs.has(row.slug) || row.category === 'varsity-jackets'
+        : true
+    ));
+    return rows.map((row) => catalogCard(row, localBySlug[row.slug]));
+  }, [cat, live, slug]);
 
   const mats = useMemo(() => {
     const m = {};
-    cat.products.forEach((p) => { m[p.mat] = (m[p.mat] || 0) + 1; });
-    return [['All', cat.products.length], ...Object.entries(m)];
-  }, [cat]);
+    products.forEach((p) => { m[p.mat] = (m[p.mat] || 0) + 1; });
+    return [['All', products.length], ...Object.entries(m)];
+  }, [products]);
 
   const list = useMemo(() => {
-    const l = cat.products.filter((p) => mat === 'All' || p.mat === mat);
+    const l = products.filter((p) => mat === 'All' || p.mat === mat);
     if (sort === 'low') return [...l].sort((a, b) => a.price - b.price);
     if (sort === 'high') return [...l].sort((a, b) => b.price - a.price);
     if (sort === 'rating') return [...l].sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
     return l;
-  }, [cat, mat, sort]);
+  }, [products, mat, sort]);
 
   return (
     <section className="cg" aria-labelledby="cg-heading">
@@ -74,7 +99,11 @@ export default function CategoryGrid({ slug }) {
               aria-label={`View ${p.name}`}
             >
               <span className="cg-tag">{p.mat}</span>
-              <div className="pv" dangerouslySetInnerHTML={{ __html: cat.render(p) }} />
+              {p.images?.[0] ? (
+                <img className="product-photo" src={p.images[0]} alt="" />
+              ) : (
+                <div className="pv" dangerouslySetInnerHTML={{ __html: cat.render(p) }} />
+              )}
             </a>
             <h3 className="product-name"><a href={productHref(p.slug)}>{p.name}</a></h3>
             <p className="product-meta">{p.mat} · {p.colorName} · XS–6XL</p>

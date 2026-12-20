@@ -61,7 +61,8 @@
   padding: 4px 8px;
 }
 .home-glass .mbtn,
-.home-glass .mtog { color: #4a453e; }
+.home-glass .mtog,
+.home-glass .nav-link { color: #4a453e; }
 .home-glass .mnu:hover .mbtn,
 .home-glass .mnu:hover .mtog,
 .home-glass .mnu.open .mbtn,

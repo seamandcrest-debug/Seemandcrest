@@ -2,6 +2,72 @@ import { CATEGORIES } from './categories';
 import { SEED } from './seed';
 import { COL, DEF, jsvg } from './jacket';
 
+export function productImages(live) {
+  return Array.isArray(live?.images) ? live.images.filter((url) => typeof url === 'string' && url) : [];
+}
+
+function photoViews(images, name) {
+  return images.map((src, i) => ({
+    id: `photo-${i}`,
+    label: i === 0 ? 'Photo' : `Photo ${i + 1}`,
+    src,
+    alt: name,
+  }));
+}
+
+export function catalogCard(live, local) {
+  return {
+    ...(local || {}),
+    slug: live.slug,
+    name: live.name || local?.name,
+    price: live.price ?? local?.price,
+    rating: Number(live.rating ?? local?.rating ?? 4.5),
+    reviews: live.reviews ?? local?.reviews ?? 0,
+    colorName: live.color_name || local?.colorName,
+    mat: live.leather_label || local?.mat,
+    leather: live.leather || local?.leather,
+    color: local?.color || COL[live.color_name] || '#14110f',
+    images: productImages(live),
+  };
+}
+
+function categoryForLive(live) {
+  if (live.category && CATEGORIES[live.category]) return CATEGORIES[live.category];
+  if (live.style === 'bomber') return CATEGORIES['bomber-jackets'];
+  if (live.style === 'puffer') return CATEGORIES['puffer-jackets'];
+  if (live.style === 'denim') return CATEGORIES['denim-jackets'];
+  return CATEGORIES['varsity-jackets'];
+}
+
+export function productFromLive(live) {
+  const local = findProduct(live.slug);
+  if (local) return applyLiveProduct(local, live);
+  const category = categoryForLive(live);
+  const card = catalogCard(live);
+  const href = `/${category.slug}`;
+  return {
+    slug: live.slug,
+    name: live.name,
+    price: live.price,
+    rating: Number(live.rating ?? 4.5),
+    reviews: live.reviews ?? 0,
+    material: card.mat,
+    colorName: card.colorName,
+    categoryName: category.name,
+    categoryHref: href,
+    parent: category.parent || null,
+    designHref: category.design || (String(category.slug).startsWith('varsity') ? '/design-your-own/varsity-jackets' : null),
+    bullets: [
+      card.mat,
+      `${card.colorName} colourway`,
+      'Made to order, sizes XS–6XL',
+    ],
+    views: productImages(live).length
+      ? photoViews(productImages(live), live.name)
+      : [{ id: 'front', label: 'Front', svg: category.render(card) }],
+  };
+}
+
 const DESIGN = '/design-your-own/varsity-jackets';
 
 function seedDesign(product) {
@@ -19,6 +85,28 @@ function seedDesign(product) {
 
 export function productHref(slug) {
   return `/products/${slug}`;
+}
+
+export function applyLiveProduct(product, live) {
+  if (!product || !live) return product;
+  const material = live.leather_label || product.material;
+  const colorName = live.color_name || product.colorName;
+  return {
+    ...product,
+    name: live.name || product.name,
+    price: live.price ?? product.price,
+    rating: Number(live.rating ?? product.rating),
+    reviews: live.reviews ?? product.reviews,
+    material,
+    colorName,
+    bullets: [
+      material,
+      `${colorName} colourway`,
+      'Made to order, sizes XS–6XL',
+    ],
+    images: productImages(live),
+    views: productImages(live).length ? photoViews(productImages(live), live.name || product.name) : product.views,
+  };
 }
 
 export function findProduct(slug) {

@@ -4,7 +4,7 @@ import TrackOrder from '../../components/TrackOrder';
 const PATH = '/track-order';
 export const metadata = {
   ...pageMetadata(PATH, 'Track Your Order', 'Check the status of your Seam & Crest order with your order number and email.'),
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function TrackOrderPage() {

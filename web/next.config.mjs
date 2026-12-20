@@ -6,4 +6,10 @@ export default {
   async rewrites() {
     return [{ source: '/favicon.ico', destination: '/icon.png' }];
   },
+  async headers() {
+    return [{
+      source: '/:path*',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
+    }];
+  },
 };
